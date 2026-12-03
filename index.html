@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    
+
     <style>
         :root {
             --primary: #FF8C00;
@@ -35,7 +35,6 @@
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Pyidaungsu, sans-serif; }
         body { background: var(--bg); color: var(--text); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
 
-        /* Top Header */
         header {
             background: var(--card);
             border-bottom: 1px solid var(--border);
@@ -45,11 +44,13 @@
             align-items: center;
             z-index: 100;
             box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+            gap: 10px;
+            flex-wrap: wrap;
         }
         .brand { display: flex; align-items: center; gap: 12px; }
         .brand-icon { background: var(--primary); color: white; width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
         header h1 { font-size: 1.25rem; color: var(--dark); font-weight: 700; }
-        
+
         .top-nav { display: flex; gap: 8px; }
         .nav-tab {
             padding: 8px 16px; border-radius: 10px; border: none; background: transparent;
@@ -59,17 +60,21 @@
         .nav-tab:hover { background: var(--bg); color: var(--dark); }
         .nav-tab.active { background: var(--primary-light); color: var(--primary); }
 
+        .header-right { display: flex; gap: 8px; align-items: center; }
+        .spin-link-btn {
+            background: #ea580c; color: white; border: none; padding: 8px 14px;
+            border-radius: 10px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+        }
         .install-btn { background: var(--primary); color: white; border: none; padding: 8px 14px; border-radius: 10px; font-size: 0.85rem; font-weight: 600; cursor: pointer; display: none; }
 
-        /* Main Workspace */
         .main-wrapper { flex: 1; overflow-y: auto; padding: 20px; max-width: 1400px; width: 100%; margin: 0 auto; }
 
-        /* POS Split Layout for Laptop */
         .pos-grid {
             display: grid;
             grid-template-columns: 1.2fr 0.9fr;
             gap: 20px;
-            height: calc(100vh - 105px);
+            min-height: calc(100vh - 115px);
         }
 
         .panel {
@@ -86,7 +91,6 @@
         .panel-title { font-size: 1rem; font-weight: 700; color: var(--dark); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
         .panel-title i { color: var(--primary); }
 
-        /* Quick Actions Grid */
         .quick-actions {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
@@ -109,7 +113,6 @@
         .q-btn .q-name { font-weight: 600; font-size: 0.85rem; color: var(--dark); margin-bottom: 4px; }
         .q-btn .q-price { font-weight: 700; font-size: 0.8rem; color: var(--primary); }
 
-        /* Forms & Inputs */
         .form-row { display: flex; gap: 12px; margin-bottom: 12px; }
         .form-group { flex: 1; margin-bottom: 12px; }
         label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--muted); }
@@ -126,7 +129,6 @@
         }
         .btn-add:hover { background: var(--primary-dark); }
 
-        /* Customer Point UI */
         .point-helper {
             margin-top: 8px;
             font-size: 0.8rem;
@@ -149,7 +151,6 @@
         }
         .btn-use-point:hover { background: var(--primary-dark); }
 
-        /* Right Panel: Cart & Checkout */
         .cart-list { flex: 1; overflow-y: auto; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin: 10px 0; padding: 8px 0; min-height: 150px; }
         .empty-cart { text-align: center; color: var(--muted); padding: 40px 0; font-size: 0.9rem; }
         .bill-item {
@@ -159,7 +160,7 @@
         .bill-item:last-child { border-bottom: none; }
         .item-info b { font-size: 0.95rem; color: var(--dark); display: block; }
         .item-info small { color: var(--muted); font-size: 0.8rem; }
-        
+
         .qty-controls { display: flex; align-items: center; gap: 8px; }
         .qty-btn { width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); cursor: pointer; font-weight: bold; }
         .qty-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
@@ -188,7 +189,7 @@
         .grand-total-row { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #fdba74; }
         .grand-total-row span:first-child { font-weight: 700; color: var(--dark); font-size: 1.1rem; }
         .grand-total-val { font-size: 1.6rem; font-weight: 800; color: #c2410c; }
-        
+
         .btn-checkout {
             background: var(--dark); color: white; border: none; padding: 14px; width: 100%;
             border-radius: 12px; font-weight: 700; margin-top: 12px; cursor: pointer; font-size: 1.05rem;
@@ -196,8 +197,7 @@
         }
         .btn-checkout:hover { background: #0f172a; }
 
-        /* Other Views (History, Vouchers, Settings) */
-        .sub-container { max-width: 900px; margin: 0 auto; }
+        .sub-container { max-width: 980px; margin: 0 auto; }
         .sales-summary-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -223,11 +223,7 @@
             align-items: center;
             justify-content: space-between;
         }
-        .sales-stat-val {
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: var(--dark);
-        }
+        .sales-stat-val { font-size: 1.5rem; font-weight: 800; color: var(--dark); }
 
         .customer-board, .monthly-breakdown-board {
             background: white;
@@ -244,119 +240,51 @@
             flex-wrap: wrap;
             margin-bottom: 14px;
         }
-        .board-header h4 { margin-bottom: 0 !important; }
-        .customer-board h4, .monthly-breakdown-board h4 {
-            color: var(--dark);
-            font-size: 1rem;
-            margin-bottom: 14px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
         .customer-table-wrap { overflow-x: auto; }
-        .customer-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.88rem;
-        }
-        .customer-table th, .customer-table td {
-            padding: 10px 12px;
-            text-align: left;
-            border-bottom: 1px solid var(--border);
-        }
-        .customer-table th {
-            background: var(--bg);
-            color: var(--dark);
-            font-weight: 700;
-        }
+        .customer-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+        .customer-table th, .customer-table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+        .customer-table th { background: var(--bg); color: var(--dark); font-weight: 700; }
+
         .point-badge {
-            background: var(--primary-light);
-            color: #c2410c;
-            padding: 3px 9px;
-            border-radius: 999px;
-            font-weight: 700;
-            font-size: 0.78rem;
-            border: 1px solid #fed7aa;
+            background: var(--primary-light); color: #c2410c; padding: 3px 9px;
+            border-radius: 999px; font-weight: 700; font-size: 0.78rem; border: 1px solid #fed7aa;
         }
         .month-pill {
-            background: #ecfdf5;
-            color: #047857;
-            padding: 3px 9px;
-            border-radius: 999px;
-            font-weight: 700;
-            font-size: 0.78rem;
-            border: 1px solid #a7f3d0;
+            background: #ecfdf5; color: #047857; padding: 3px 9px;
+            border-radius: 999px; font-weight: 700; font-size: 0.78rem; border: 1px solid #a7f3d0;
         }
         .pay-pill {
-            background: #eff6ff;
-            color: #1d4ed8;
-            padding: 3px 9px;
-            border-radius: 999px;
-            font-weight: 700;
-            font-size: 0.78rem;
-            border: 1px solid #bfdbfe;
+            background: #eff6ff; color: #1d4ed8; padding: 3px 9px;
+            border-radius: 999px; font-weight: 700; font-size: 0.78rem; border: 1px solid #bfdbfe;
         }
         .status-paid {
-            background: #ecfdf5;
-            color: #047857;
-            padding: 2px 8px;
-            border-radius: 999px;
-            font-weight: 700;
-            font-size: 0.75rem;
-            border: 1px solid #a7f3d0;
+            background: #ecfdf5; color: #047857; padding: 2px 8px;
+            border-radius: 999px; font-weight: 700; font-size: 0.75rem; border: 1px solid #a7f3d0;
         }
         .status-credit {
-            background: #fef2f2;
-            color: #b91c1c;
-            padding: 2px 8px;
-            border-radius: 999px;
-            font-weight: 700;
-            font-size: 0.75rem;
-            border: 1px solid #fecaca;
+            background: #fef2f2; color: #b91c1c; padding: 2px 8px;
+            border-radius: 999px; font-weight: 700; font-size: 0.75rem; border: 1px solid #fecaca;
         }
+
         .btn-settle {
-            background: var(--success);
-            color: white;
-            border: none;
-            padding: 5px 10px;
-            border-radius: 8px;
-            font-size: 0.78rem;
-            font-weight: 600;
-            cursor: pointer;
+            background: var(--success); color: white; border: none; padding: 5px 10px;
+            border-radius: 8px; font-size: 0.78rem; font-weight: 600; cursor: pointer;
         }
-        .btn-settle:hover { background: #059669; }
         .btn-mini-view {
-            background: #e0f2fe;
-            color: #0284c7;
-            border: none;
-            padding: 5px 10px;
-            border-radius: 8px;
-            font-size: 0.78rem;
-            font-weight: 600;
-            cursor: pointer;
+            background: #e0f2fe; color: #0284c7; border: none; padding: 5px 10px;
+            border-radius: 8px; font-size: 0.78rem; font-weight: 600; cursor: pointer;
         }
-        .btn-mini-view:hover { background: #bae6fd; }
         .btn-closing {
-            background: var(--dark);
-            color: white;
-            border: none;
-            padding: 7px 12px;
-            border-radius: 9px;
-            font-size: 0.82rem;
-            font-weight: 600;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
+            background: var(--dark); color: white; border: none; padding: 7px 12px;
+            border-radius: 9px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 6px;
         }
-        .btn-closing:hover { background: #0f172a; }
 
         .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 15px; }
         .report-card { background: white; padding: 16px; border-radius: 14px; border: 1px solid var(--border); border-left: 4px solid var(--primary); }
         .report-card.has-due { border-left-color: var(--danger); }
-        .card-actions-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
-        
-        .pdf-item { display: flex; align-items: center; justify-content: space-between; background: white; padding: 16px; border-radius: 14px; border: 1px solid var(--border); }
+
+        .pdf-item { display: flex; align-items: center; justify-content: space-between; background: white; padding: 16px; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 10px; }
         .pdf-actions { display: flex; gap: 8px; }
         .pdf-btn { padding: 7px 10px; border-radius: 8px; border: none; cursor: pointer; font-size: 0.82rem; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
         .btn-view { background: #e0f2fe; color: #0284c7; }
@@ -364,46 +292,31 @@
         .btn-del { background: #fee2e2; color: #dc2626; }
 
         .settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-        .setting-card { background: white; padding: 24px; border-radius: 16px; border: 1px solid var(--border); }
+        .setting-card { background: white; padding: 24px; border-radius: 16px; border: 1px solid var(--border); margin-bottom: 16px; }
         .setting-card h4 { margin-bottom: 16px; color: var(--dark); font-size: 1.1rem; display: flex; align-items: center; gap: 8px; }
 
-        /* Inline Item Price Edit Rows in Settings */
-        .edit-item-row {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 0;
-            border-bottom: 1px dashed var(--border);
-        }
-        .edit-item-row:last-child { border-bottom: none; }
+        .edit-item-row { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px dashed var(--border); }
         .edit-name-input { flex: 1.5; padding: 7px 10px; font-size: 0.88rem; }
         .edit-price-input { width: 95px; padding: 7px 10px; font-size: 0.88rem; text-align: right; }
         .btn-save-row { background: var(--success); color: white; padding: 7px 10px; border-radius: 8px; border: none; cursor: pointer; font-size: 0.85rem; font-weight: 600; }
-        .btn-save-row:hover { background: #059669; }
 
-        /* Backup / Restore Buttons */
         .backup-actions { display: flex; gap: 10px; margin-top: 10px; }
         .btn-backup {
             flex: 1; background: #0f172a; color: white; border: none; padding: 11px 14px;
             border-radius: 12px; font-weight: 600; cursor: pointer; font-size: 0.9rem;
-            display: flex; align-items: center; justify-content: center; gap: 7px; transition: background 0.2s;
+            display: flex; align-items: center; justify-content: center; gap: 7px;
         }
-        .btn-backup:hover { background: #1e293b; }
         .btn-restore {
             flex: 1; background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; padding: 11px 14px;
             border-radius: 12px; font-weight: 600; cursor: pointer; font-size: 0.9rem;
-            display: flex; align-items: center; justify-content: center; gap: 7px; transition: background 0.2s;
+            display: flex; align-items: center; justify-content: center; gap: 7px;
         }
-        .btn-restore:hover { background: #bae6fd; }
 
         .hidden { display: none !important; }
 
-        /* Voucher Modal Overlay */
         .overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(4px); z-index: 2000; justify-content: center; align-items: center; padding: 20px; }
         .voucher-modal { background: white; width: 100%; max-width: 400px; max-height: 92vh; border-radius: 20px; position: relative; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); }
         .close-v { position: absolute; top: 10px; right: 16px; font-size: 28px; color: var(--muted); cursor: pointer; z-index: 10; line-height: 1; }
-        .close-v:hover { color: var(--dark); }
-        
         #vCaptureWrapper { overflow-y: auto; padding: 25px 20px; background: #fff; }
         #vCapture { font-family: 'Courier New', Courier, monospace; color: #000; background: #fff; width: 100%; }
         .v-header { text-align: center; border-bottom: 2px dashed #000; padding-bottom: 12px; margin-bottom: 12px; }
@@ -412,84 +325,32 @@
         .voucher-actions { padding: 14px; background: var(--bg); border-top: 1px solid var(--border); display: flex; gap: 10px; }
         .v-act-btn { flex: 1; padding: 12px; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 0.95rem; }
         .btn-direct-print { background: var(--success); color: white; }
-        .btn-direct-print:hover { background: #059669; }
         .btn-pdf-download { background: #2563eb; color: white; }
-        .btn-pdf-download:hover { background: #1d4ed8; }
 
-        /* Action Modals (Edit Voucher, Customer Detail, Daily Closing) */
         .action-modal-box {
-            background: white;
-            width: 100%;
-            max-width: 520px;
-            max-height: 90vh;
-            border-radius: 18px;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+            background: white; width: 100%; max-width: 520px; max-height: 90vh;
+            border-radius: 18px; position: relative; display: flex; flex-direction: column; overflow: hidden;
         }
-        .action-modal-header {
-            padding: 16px 20px;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .action-modal-header h3 { font-size: 1.05rem; color: var(--dark); font-weight: 700; }
+        .action-modal-header { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
         .action-modal-body { padding: 18px 20px; overflow-y: auto; }
-        .action-modal-footer {
-            padding: 12px 20px;
-            background: var(--bg);
-            border-top: 1px solid var(--border);
-            display: flex;
-            justify-content: flex-end;
-            gap: 10px;
-        }
-        .closing-summary-box {
-            background: var(--bg);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 14px;
-            font-size: 0.9rem;
-            line-height: 1.8;
-            margin-top: 12px;
-        }
+        .action-modal-footer { padding: 12px 20px; background: var(--bg); border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 10px; }
+        .closing-summary-box { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px; font-size: 0.9rem; line-height: 1.8; margin-top: 12px; }
 
-        /* Responsive Mobile Adjustment */
         @media (max-width: 850px) {
             body { height: auto; overflow: auto; padding-bottom: 70px; }
             .pos-grid { grid-template-columns: 1fr; height: auto; }
-            .sales-summary-grid { grid-template-columns: 1fr; }
-            .settings-grid { grid-template-columns: 1fr; }
+            .sales-summary-grid, .settings-grid { grid-template-columns: 1fr; }
             .top-nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; border-top: 1px solid var(--border); justify-content: space-around; padding: 8px; z-index: 1000; }
             .nav-tab { flex-direction: column; gap: 4px; font-size: 0.75rem; padding: 6px; }
         }
 
-        /* =========================================
-           THERMAL & DESKTOP PRINT OPTIMIZATION
-           ========================================= */
         @media print {
             @page { margin: 0; size: auto; }
             body { background: white !important; margin: 0 !important; padding: 0 !important; height: auto !important; overflow: visible !important; }
             header, .main-wrapper, .top-nav, .close-v, .voucher-actions, #actionOverlay { display: none !important; }
-            
-            .overlay {
-                display: block !important;
-                position: static !important;
-                background: white !important;
-                padding: 0 !important;
-            }
-            .voucher-modal {
-                box-shadow: none !important;
-                max-width: 100% !important;
-                width: 80mm !important;
-                margin: 0 auto !important;
-                border-radius: 0 !important;
-                max-height: none !important;
-            }
+            .overlay { display: block !important; position: static !important; background: white !important; padding: 0 !important; }
+            .voucher-modal { box-shadow: none !important; max-width: 100% !important; width: 80mm !important; margin: 0 auto !important; border-radius: 0 !important; max-height: none !important; }
             #vCaptureWrapper { padding: 5mm !important; overflow: visible !important; }
-            #vCapture { color: #000 !important; }
         }
     </style>
 </head>
@@ -508,13 +369,17 @@
         <button class="nav-tab" onclick="switchTab('settings')"><i class="fas fa-sliders-h"></i> <span>ဆက်တင်</span></button>
     </nav>
 
-    <button id="btnInstall" class="install-btn" onclick="installApp()"><i class="fas fa-download"></i> Install App</button>
+    <div class="header-right">
+        <button type="button" class="spin-link-btn" onclick="window.open('spin.html', '_blank')">
+            <i class="fas fa-dharmachakra"></i> Spin & Win
+        </button>
+        <button id="btnInstall" class="install-btn" onclick="installApp()"><i class="fas fa-download"></i> Install App</button>
+    </div>
 </header>
 
 <div class="main-wrapper">
     <!-- 1. POS SPLIT VIEW -->
     <div id="posView" class="pos-grid">
-        <!-- Left Panel: Items & Quick Select -->
         <div class="panel">
             <div class="panel-title"><i class="fas fa-bolt"></i> အမြန်ရွေးချယ်ရန် (Quick Items)</div>
             <div class="quick-actions" id="quickButtons"></div>
@@ -525,7 +390,7 @@
                 <input type="text" id="itemName" list="items" placeholder="ပစ္စည်းအမည် ရွေးပါ သို့မဟုတ် ရိုက်ထည့်ပါ..." oninput="autoPrice()" onkeypress="handleEnter(event)">
                 <datalist id="items"></datalist>
             </div>
-            
+
             <div class="form-row">
                 <div class="form-group" style="flex: 2;">
                     <label>တစ်ခုနှုန်း (KS)</label>
@@ -536,7 +401,7 @@
                     <input type="number" id="itemQty" value="1" min="1" onkeypress="handleEnter(event)">
                 </div>
             </div>
-            
+
             <button class="btn-add" onclick="addToCart()"><i class="fas fa-cart-plus"></i> ဘောင်ချာထဲထည့်မည်</button>
 
             <hr style="border: none; border-top: 1px solid var(--border); margin: 20px 0;">
@@ -564,7 +429,6 @@
             </div>
         </div>
 
-        <!-- Right Panel: Current Bill & Checkout -->
         <div class="panel">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
                 <div class="panel-title" style="margin-bottom: 0;"><i class="fas fa-shopping-basket"></i> လက်ရှိစာရင်း</div>
@@ -632,26 +496,15 @@
 
         <div class="sales-summary-grid">
             <div class="sales-stat-card">
-                <div class="sales-stat-label">
-                    <span>နေ့စဉ် (ဒီနေ့ ရောင်းရငွေ)</span>
-                    <i class="fas fa-calendar-day" style="color:var(--primary);"></i>
-                </div>
+                <div class="sales-stat-label"><span>နေ့စဉ် (ဒီနေ့ ရောင်းရငွေ)</span><i class="fas fa-calendar-day" style="color:var(--primary);"></i></div>
                 <div id="statDaily" class="sales-stat-val">0 KS</div>
             </div>
-
             <div class="sales-stat-card weekly">
-                <div class="sales-stat-label">
-                    <span>အပတ်စဉ် (ဒီအပတ် ရောင်းရငွေ)</span>
-                    <i class="fas fa-calendar-week" style="color:#2563eb;"></i>
-                </div>
+                <div class="sales-stat-label"><span>အပတ်စဉ် (ဒီအပတ် ရောင်းရငွေ)</span><i class="fas fa-calendar-week" style="color:#2563eb;"></i></div>
                 <div id="statWeekly" class="sales-stat-val">0 KS</div>
             </div>
-
             <div class="sales-stat-card monthly">
-                <div class="sales-stat-label">
-                    <span>လစဉ် (ဒီလ ရောင်းရငွေ)</span>
-                    <i class="fas fa-calendar-alt" style="color:var(--success);"></i>
-                </div>
+                <div class="sales-stat-label"><span>လစဉ် (ဒီလ ရောင်းရငွေ)</span><i class="fas fa-calendar-alt" style="color:var(--success);"></i></div>
                 <div id="statMonthly" class="sales-stat-val">0 KS</div>
             </div>
         </div>
@@ -661,13 +514,7 @@
             <div class="customer-table-wrap">
                 <table class="customer-table">
                     <thead>
-                        <tr>
-                            <th>ဘောင်ချာ</th>
-                            <th>ဝယ်ယူသူ / ဖုန်း</th>
-                            <th>ကျသင့်ငွေ</th>
-                            <th>ကျန်ငွေ</th>
-                            <th>လုပ်ဆောင်ချက်</th>
-                        </tr>
+                        <tr><th>ဘောင်ချာ</th><th>ဝယ်ယူသူ / ဖုန်း</th><th>ကျသင့်ငွေ</th><th>ကျန်ငွေ</th><th>လုပ်ဆောင်ချက်</th></tr>
                     </thead>
                     <tbody id="creditListBody"></tbody>
                 </table>
@@ -678,13 +525,7 @@
             <h4><i class="fas fa-calendar-check" style="color:var(--success);"></i> လအလိုက် ဝင်ငွေမှတ်တမ်း (Monthly Breakdown)</h4>
             <div class="customer-table-wrap">
                 <table class="customer-table">
-                    <thead>
-                        <tr>
-                            <th>လ / နှစ်</th>
-                            <th>ဘောင်ချာအရေအတွက်</th>
-                            <th>လစဉ် ဝင်ငွေ စုစုပေါင်း</th>
-                        </tr>
-                    </thead>
+                    <thead><tr><th>လ / နှစ်</th><th>ဘောင်ချာအရေအတွက်</th><th>လစဉ် ဝင်ငွေ စုစုပေါင်း</th></tr></thead>
                     <tbody id="monthlyBreakdownBody"></tbody>
                 </table>
             </div>
@@ -694,1006 +535,575 @@
             <h4><i class="fas fa-wallet" style="color:#2563eb;"></i> ငွေပေးချေမှုနည်းလမ်းအလိုက် ဝင်ငွေ</h4>
             <div class="customer-table-wrap">
                 <table class="customer-table">
-                    <thead>
-                        <tr>
-                            <th>ငွေပေးချေမှု</th>
-                            <th>ဘောင်ချာအရေအတွက်</th>
-                            <th>စုစုပေါင်း ဝင်ငွေ</th>
-                        </tr>
-                    </thead>
+                    <thead><tr><th>ငွေပေးချေမှု</th><th>ဘောင်ချာအရေအတွက်</th><th>စုစုပေါင်း ဝင်ငွေ</th></tr></thead>
                     <tbody id="paymentBreakdownBody"></tbody>
                 </table>
             </div>
         </div>
 
         <div class="customer-board">
-            <h4><i class="fas fa-crown" style="color:#f59e0b;"></i> အဝယ်အများဆုံး Customer များနှင့် Point မှတ်တမ်း</h4>
+            <h4><i class="fas fa-users" style="color:var(--primary);"></i> ထိပ်တန်း Customer များ (Points)</h4>
             <div class="customer-table-wrap">
                 <table class="customer-table">
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>ဝယ်ယူသူ / ဖုန်း</th>
-                            <th>အကြိမ်ရေ</th>
-                            <th>စုစုပေါင်း ဝယ်ယူငွေ</th>
-                            <th>လက်ရှိ Point</th>
-                            <th>မှတ်တမ်း</th>
-                        </tr>
-                    </thead>
+                    <thead><tr><th>စဉ်</th><th>ဝယ်ယူသူ</th><th>အကြိမ်</th><th>စုစုပေါင်းသုံးငွေ</th><th>Points</th><th>မှတ်တမ်း</th></tr></thead>
                     <tbody id="topCustomersBody"></tbody>
                 </table>
             </div>
         </div>
 
-        <div id="historyList" class="grid-cards"></div>
+        <div class="monthly-breakdown-board">
+            <h4><i class="fas fa-history" style="color:var(--dark);"></i> ဘောင်ချာမှတ်တမ်းအားလုံး</h4>
+            <div id="historyList" class="grid-cards"></div>
+        </div>
     </div>
 
-    <!-- 3. VOUCHERS VIEW -->
+    <!-- 3. PDF / VOUCHERS VIEW -->
     <div id="pdfView" class="sub-container hidden">
-        <h3 style="margin-bottom: 16px; color: var(--dark);"><i class="fas fa-folder-open" style="color:var(--primary);"></i> သိမ်းဆည်းထားသော Voucher များ</h3>
-        <div id="pdfList" class="grid-cards"></div>
+        <div class="monthly-breakdown-board">
+            <h4><i class="fas fa-receipt" style="color:var(--primary);"></i> သိမ်းဆည်းထားသော Voucher များ</h4>
+            <div id="pdfList"></div>
+        </div>
     </div>
 
     <!-- 4. SETTINGS VIEW -->
     <div id="settingsView" class="sub-container hidden">
         <div class="settings-grid">
-            <div class="setting-card">
-                <h4><i class="fas fa-store" style="color:var(--primary);"></i> ဆိုင်အချက်အလက် ပြင်ဆင်ရန်</h4>
-                <div class="form-group"><label>ဆိုင်အမည်</label><input type="text" id="setShopName"></div>
-                <div class="form-group"><label>လိပ်စာ</label><input type="text" id="setShopAddress"></div>
-                <div class="form-group"><label>ဖုန်းနံပါတ်</label><input type="text" id="setShopPhone"></div>
-                <div class="form-group"><label>ကျေးဇူးတင်စကား (Voucher အောက်ခြေ)</label><input type="text" id="setThanksMsg"></div>
-                <button type="button" class="btn-add" onclick="saveShopSettings()"><i class="fas fa-save"></i> ပြောင်းလဲမှုများ သိမ်းမည်</button>
-
-                <hr style="border: none; border-top: 1px solid var(--border); margin: 18px 0 14px;">
-                <h4 style="margin-bottom: 8px; font-size: 1rem;"><i class="fas fa-database" style="color:var(--primary);"></i> Data Backup / Restore</h4>
-                <p style="font-size: 0.8rem; color: var(--muted); margin-bottom: 10px;">မှတ်တမ်းများ မပျောက်စေရန် ဖိုင်သိမ်းထားနိုင်ပြီး လိုအပ်လျှင် ပြန်သွင်းနိုင်ပါသည်။</p>
-                <div class="backup-actions">
-                    <button type="button" class="btn-backup" onclick="exportBackup()"><i class="fas fa-file-export"></i> Backup သိမ်းမည်</button>
-                    <button type="button" class="btn-restore" onclick="document.getElementById('restoreFileInput').click()"><i class="fas fa-file-import"></i> Restore ပြန်သွင်းမည်</button>
+            <div>
+                <div class="setting-card">
+                    <h4><i class="fas fa-store"></i> ဆိုင်အချက်အလက်</h4>
+                    <div class="form-group"><label>ဆိုင်အမည်</label><input type="text" id="setShopName"></div>
+                    <div class="form-group"><label>လိပ်စာ</label><input type="text" id="setShopAddress"></div>
+                    <div class="form-group"><label>ဖုန်းနံပါတ်</label><input type="text" id="setShopPhone"></div>
+                    <div class="form-group"><label>ကျေးဇူးတင်စာ</label><input type="text" id="setThanksMsg"></div>
+                    <div class="form-row">
+                        <div class="form-group" style="margin-bottom:0;"><label>Point ရရှိမှု (KS တစ်ခုချင်း)</label><input type="number" id="setPointEarnStep" min="100" step="100"></div>
+                        <div class="form-group" style="margin-bottom:0;"><label>1 Point တန်ဖိုး (KS)</label><input type="number" id="setPointValueKs" min="1" step="1"></div>
+                    </div>
+                    <button class="btn-add" style="margin-top:14px;" onclick="saveShopSettings()"><i class="fas fa-save"></i> ဆိုင်ဆက်တင် သိမ်းမည်</button>
                 </div>
-                <input type="file" id="restoreFileInput" accept=".json,application/json" style="display:none;" onchange="importBackup(event)">
+
+                <div class="setting-card">
+                    <h4><i class="fas fa-database"></i> Backup & Restore</h4>
+                    <div class="backup-actions">
+                        <button type="button" class="btn-backup" onclick="exportBackup()"><i class="fas fa-file-export"></i> Backup ထုတ်မည်</button>
+                        <label class="btn-restore" style="margin:0; cursor:pointer;">
+                            <i class="fas fa-file-import"></i> Backup ပြန်ထည့်မည်
+                            <input type="file" accept=".json" style="display:none;" onchange="importBackup(event)">
+                        </label>
+                    </div>
+                </div>
             </div>
 
             <div class="setting-card">
-                <h4><i class="fas fa-tags" style="color:var(--primary);"></i> ပစ္စည်းနှင့် စျေးနှုန်းများ စီမံရန်</h4>
+                <h4><i class="fas fa-tags"></i> ပစ္စည်း / ဝန်ဆောင်မှု ဈေးနှုန်းများ</h4>
                 <div class="form-row">
-                    <div class="form-group" style="flex:2;"><label>ပစ္စည်းအမည်</label><input type="text" id="newIName" placeholder="ဥပမာ - Laminate A4"></div>
-                    <div class="form-group" style="flex:1;"><label>စျေးနှုန်း</label><input type="number" id="newIPrice" placeholder="500"></div>
+                    <input type="text" id="newIName" placeholder="ပစ္စည်းအမည်သစ်">
+                    <input type="number" id="newIPrice" placeholder="ဈေးနှုန်း (KS)" style="max-width:130px;">
+                    <button type="button" class="btn-save-row" onclick="saveNewItem()"><i class="fas fa-plus"></i> ထည့်</button>
                 </div>
-                <button type="button" class="btn-add" onclick="saveNewItem()"><i class="fas fa-plus"></i> ပစ္စည်းအသစ် ထည့်မည်</button>
-                <div id="manageItemsList" style="margin-top:16px; max-height: 340px; overflow-y: auto;"></div>
-            </div>
-
-            <div class="setting-card" style="grid-column: 1 / -1;">
-                <h4><i class="fas fa-award" style="color:var(--primary);"></i> Point ရရှိနှုန်းနှင့် လျှော့ဈေးနှုန်းထား သတ်မှတ်ရန်</h4>
-                <div class="form-row">
-                    <div class="form-group" style="margin-bottom: 0;">
-                        <label>ဘယ်နှစ်ကျပ်ဖိုး ဝယ်လျှင် 1 Point ရမလဲ (KS)</label>
-                        <input type="number" id="setPointEarnStep" min="1" placeholder="1000">
-                    </div>
-                    <div class="form-group" style="margin-bottom: 0;">
-                        <label>1 Point လျှင် ဘယ်နှစ်ကျပ် လျှော့ပေးမလဲ (KS)</label>
-                        <input type="number" id="setPointValueKs" min="1" placeholder="100">
-                    </div>
-                </div>
-                <p id="pointRatePreview" style="font-size: 0.82rem; color: var(--muted); margin: 10px 0 12px;"></p>
-                <button type="button" class="btn-add" onclick="savePointSettings()"><i class="fas fa-save"></i> Point နှုန်းထား သိမ်းမည်</button>
+                <div id="manageItemsList" style="margin-top:12px;"></div>
             </div>
         </div>
     </div>
 </div>
 
-<!-- VOUCHER PRINT & PREVIEW MODAL -->
+<!-- VOUCHER MODAL -->
 <div id="vOverlay" class="overlay" onclick="closeVoucherIfOutside(event)">
-    <div class="voucher-modal" onclick="event.stopPropagation()">
+    <div class="voucher-modal">
         <span class="close-v" onclick="closeVoucher()">&times;</span>
         <div id="vCaptureWrapper">
             <div id="vCapture">
                 <div class="v-header">
-                    <img id="vLogoImg" class="v-logo" src="443.png" onerror="this.style.display='none'">
-                    <h2 id="vShopName" style="font-size: 18px; margin-bottom: 4px;"></h2>
-                    <p id="vShopInfo" style="font-size:11px; line-height: 1.4;"></p>
+                    <img src="443.png" alt="Logo" class="v-logo" onerror="this.style.display='none'">
+                    <div id="vShopName" style="font-weight:800; font-size:1.1rem;"></div>
+                    <div id="vShopAddr" style="font-size:0.78rem;"></div>
+                    <div id="vShopPhone" style="font-size:0.78rem;"></div>
                 </div>
-                <div id="vCustInfo" style="font-size:11px; margin-bottom:8px; display:none; border-bottom:1px dashed #000; padding-bottom:6px;">
-                    Customer: <b id="vnName"></b> | Ph: <b id="vnPhone"></b>
-                </div>
-                <div style="font-size:11px; display:flex; justify-content: space-between; margin-bottom: 6px;">
-                    <span id="vnNo" style="font-weight:bold;"></span>
-                    <span id="vdDate"></span>
-                </div>
-                <table style="width:100%; border-collapse: collapse; font-size:12px; margin:10px 0;">
-                    <thead>
-                        <tr style="border-top: 1px solid #000; border-bottom: 1px solid #000;">
-                            <th align="left" style="padding: 5px 0;">Item</th>
-                            <th align="center" style="padding: 5px 0;">Qty</th>
-                            <th align="right" style="padding: 5px 0;">Amount</th>
-                        </tr>
-                    </thead>
-                    <tbody id="vtBody"></tbody>
-                </table>
-                <div style="text-align:right; font-size: 12px; line-height:1.7; border-top:1px solid #000; padding-top:8px;">
-                    Subtotal: <span id="vsSub">0</span> KS<br>
-                    Extra/Disc: <span id="vedExtra">0</span> KS<br>
-                    <div style="font-size:16px; font-weight:bold; margin: 4px 0; border-top: 1px dashed #000; padding-top: 4px;">
-                        TOTAL: <span id="vgGrand">0</span> KS
-                    </div>
-                    Payment: <b id="vpPay"></b> (<span id="vpStatusText">Paid</span>)<br>
-                    <span id="vDueLine" style="display:none; font-weight:bold;">Due Credit: <span id="vpDue">0</span> KS</span>
-                </div>
-                <div id="vQRBox" style="text-align:center; margin-top:12px; display:none; border-top:1px dashed #000; padding-top:10px;">
-                    <p id="vQRLabel" style="font-size:11px; margin-bottom:5px; font-weight: bold;"></p>
-                    <img id="vQRImg" style="width:120px; height:120px; object-fit: contain; border: 1px solid #ddd; padding: 4px;">
-                </div>
-                <div style="text-align:center; margin-top:15px; border-top:1px dashed #000; padding-top:8px;">
-                    <p id="vThanksText" style="font-size:11px; font-weight:bold;"></p>
-                </div>
+                <div id="vMeta" style="font-size:0.8rem; margin-bottom:10px; border-bottom:1px dashed #000; padding-bottom:8px;"></div>
+                <div id="vItems" style="font-size:0.82rem; border-bottom:1px dashed #000; padding-bottom:8px;"></div>
+                <div id="vSummary" style="font-size:0.84rem; margin-top:8px;"></div>
+                <div id="vThanks" style="text-align:center; font-size:0.8rem; margin-top:14px; border-top:1px dashed #000; padding-top:8px;"></div>
             </div>
         </div>
         <div class="voucher-actions">
-            <button class="v-act-btn btn-direct-print" onclick="triggerPrint()"><i class="fas fa-print"></i> Print ထုတ်မည်</button>
-            <button class="v-act-btn btn-pdf-download" onclick="downloadPDF()"><i class="fas fa-file-pdf"></i> PDF သိမ်းမည်</button>
+            <button type="button" class="v-act-btn btn-direct-print" onclick="triggerPrint()"><i class="fas fa-print"></i> Print</button>
+            <button type="button" class="v-act-btn btn-pdf-download" onclick="downloadPDF()"><i class="fas fa-file-pdf"></i> PDF</button>
         </div>
     </div>
 </div>
 
-<!-- ACTION MODAL (Edit Voucher / Customer Detail / Daily Closing) -->
-<div id="actionOverlay" class="overlay" onclick="closeActionModalIfOutside(event)">
-    <div class="action-modal-box" onclick="event.stopPropagation()">
+<!-- DAILY CLOSING MODAL -->
+<div id="closingOverlay" class="overlay">
+    <div class="action-modal-box">
         <div class="action-modal-header">
-            <h3 id="actionModalTitle">မှတ်တမ်း</h3>
-            <span class="close-v" style="position:static; font-size:24px;" onclick="closeActionModal()">&times;</span>
+            <h3><i class="fas fa-file-invoice-dollar"></i> နေ့စဉ် စာရင်းပိတ် (Daily Closing)</h3>
+            <span class="close-v" style="position:static;" onclick="closeDailyClosingModal()">&times;</span>
         </div>
-        <div id="actionModalBody" class="action-modal-body"></div>
-        <div id="actionModalFooter" class="action-modal-footer">
-            <button type="button" class="pdf-btn btn-del" onclick="closeActionModal()">ပိတ်မည်</button>
+        <div class="action-modal-body">
+            <div class="form-group">
+                <label>ရက်စွဲ ရွေးချယ်ပါ</label>
+                <input type="date" id="closingDateInput" onchange="renderDailyClosingSummary()">
+            </div>
+            <div id="closingSummaryContent" class="closing-summary-box"></div>
+        </div>
+        <div class="action-modal-footer">
+            <button type="button" class="btn-mini-view" onclick="copyDailyClosingText()"><i class="fas fa-copy"></i> ကူးယူမည်</button>
+            <button type="button" class="btn-settle" onclick="closeDailyClosingModal()">ပိတ်မည်</button>
         </div>
     </div>
 </div>
 
 <script>
-    if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('sw.js').catch(err => console.log('SW Error:', err));
-    }
-
-    let deferredPrompt;
-    window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        deferredPrompt = e;
-        document.getElementById('btnInstall').style.display = 'block';
-    });
-
-    function installApp() {
-        if (deferredPrompt) {
-            deferredPrompt.prompt();
-            deferredPrompt.userChoice.then((choiceResult) => {
-                if (choiceResult.outcome === 'accepted') {
-                    document.getElementById('btnInstall').style.display = 'none';
-                }
-                deferredPrompt = null;
-            });
-        }
-    }
-
-    const DEFAULT_POINT_SETTINGS = {
-        earnStepKs: 1000,
-        valueKs: 100
-    };
-
-    let cart = [];
     let items = JSON.parse(localStorage.getItem('min_items')) || [
-        {name: "A4 တစ်ဖက်", price: 100},
-        {name: "A4 နှစ်ဖက်", price: 200},
-        {name: "A4 Color", price: 500},
-        {name: "Legal တစ်ဖက်", price: 300},
-        {name: "Legal နှစ်ဖက်", price: 500}
+        { name: "A4 Print (B&W)", price: 100 },
+        { name: "A4 Copy (B&W)", price: 100 },
+        { name: "A4 Color Print", price: 500 },
+        { name: "Passport Photo (8pcs)", price: 2500 },
+        { name: "Lamination (A4)", price: 800 }
     ];
 
     let shopSettings = JSON.parse(localStorage.getItem('min_shop_settings')) || {
         name: "Min Copy & Print",
-        address: "လှိုင်မြို့နယ်",
-        phone: "09964563388",
-        thanks: "အားပေးမှုကို အထူးကျေးဇူးတင်ရှိပါသည်။"
+        address: "Yangon",
+        phone: "09xxxxxxxxx",
+        thanks: "ဝယ်ယူအားပေးမှုအတွက် ကျေးဇူးတင်ပါသည်။",
+        pointEarnStep: 1000,
+        pointValueKs: 100
     };
 
-    let pointSettings = JSON.parse(localStorage.getItem('min_point_settings')) || { ...DEFAULT_POINT_SETTINGS };
-
-    const payMethods = [
-        { name: "Cash", qr: "" },
-        { name: "KPay", qr: "kpay.jpg" },
-        { name: "WavePay", qr: "wavepay.jpg" },
-        { name: "AYA Pay", qr: "ayapay.jpg" },
-        { name: "MM QR", qr: "cbpay.jpg" }
-    ];
-
-    let history = JSON.parse(localStorage.getItem('min_history')) || [];
-    let customersData = JSON.parse(localStorage.getItem('min_customers')) || {};
-    let vCount = parseInt(localStorage.getItem('min_vcount')) || 1;
+    let history = JSON.parse(localStorage.getItem('min_pos_history')) || [];
+    let customersData = JSON.parse(localStorage.getItem('min_pos_customers')) || {};
+    let cart = [];
     let currentVoucherNo = "";
     let isNewSale = false;
 
-    function getVoucherCollectedAmount(h) {
-        const total = Number(h.total) || 0;
-        if (h.dueAmt === undefined || h.dueAmt === null) {
-            return total;
-        }
-        const due = Math.max(0, Number(h.dueAmt) || 0);
-        return Math.max(0, total - due);
-    }
-
-    function getVoucherDueAmount(h) {
-        if (h.dueAmt === undefined || h.dueAmt === null) {
-            return 0;
-        }
-        return Math.max(0, Number(h.dueAmt) || 0);
-    }
+    const paymentMethods = ["Cash", "KBZPay", "WavePay", "AYA Pay", "uabpay", "Credit"];
 
     function getEarnStepKs() {
-        const val = parseInt(pointSettings.earnStepKs, 10);
-        return (!isNaN(val) && val > 0) ? val : DEFAULT_POINT_SETTINGS.earnStepKs;
+        return Math.max(100, parseInt(shopSettings.pointEarnStep, 10) || 1000);
     }
 
     function getPointValueKs() {
-        const val = parseInt(pointSettings.valueKs, 10);
-        return (!isNaN(val) && val > 0) ? val : DEFAULT_POINT_SETTINGS.valueKs;
+        return Math.max(1, parseInt(shopSettings.pointValueKs, 10) || 100);
+    }
+
+    function applyPointRateLabels() {
+        const lbl = document.getElementById('redeemPointsLabel');
+        if (lbl) {
+            lbl.innerText = `Point သုံးပြီး လျှော့မည့် Point အရေအတွက် (1 pt = ${getPointValueKs().toLocaleString()} KS)`;
+        }
+    }
+
+    function getCustomerKey(name, phone) {
+        const cleanPhone = (phone || "").trim();
+        const cleanName = (name || "").trim().toLowerCase();
+        if (cleanPhone) return "tel:" + cleanPhone;
+        if (cleanName) return "name:" + cleanName;
+        return "";
     }
 
     function recalculateCustomersFromHistory() {
-        const rebuilt = {};
-        const stepKs = getEarnStepKs();
-        const chronological = [...history].reverse();
+        const map = {};
+        const earnStep = getEarnStepKs();
+        const ptVal = getPointValueKs();
 
-        chronological.forEach(h => {
-            const cName = (h.cName || '').trim();
-            const cPhone = (h.cPhone || '').trim();
-            const key = getCustomerKey(cName, cPhone);
+        [...history].reverse().forEach(h => {
+            const key = getCustomerKey(h.cName, h.cPhone);
             if (!key) return;
-
-            const totalAmt = Math.max(0, Number(h.total) || 0);
-            const earned = Math.floor(totalAmt / stepKs);
-
-            if (!rebuilt[key]) {
-                rebuilt[key] = {
-                    name: cName || 'Customer',
-                    phone: cPhone || '',
+            if (!map[key]) {
+                map[key] = {
+                    name: (h.cName || "").trim() || "Customer",
+                    phone: (h.cPhone || "").trim(),
                     orders: 0,
                     totalSpent: 0,
                     points: 0
                 };
             }
-
-            const prevPts = rebuilt[key].points || 0;
-            const requestedUsed = Math.max(0, parseInt(h.usedPoints, 10) || 0);
-            const actualUsed = Math.min(prevPts, requestedUsed);
-
-            h.usedPoints = actualUsed;
-            h.earnedPoints = earned;
-
-            rebuilt[key].name = cName || rebuilt[key].name;
-            rebuilt[key].phone = cPhone || rebuilt[key].phone;
-            rebuilt[key].orders += 1;
-            rebuilt[key].totalSpent += totalAmt;
-            rebuilt[key].points = Math.max(0, prevPts - actualUsed + earned);
+            const collected = getVoucherCollectedAmount(h);
+            const earned = Math.floor(collected / earnStep);
+            const redeemed = parseInt(h.redeemedPoints, 10) || 0;
+            map[key].name = (h.cName || "").trim() || map[key].name;
+            map[key].phone = (h.cPhone || "").trim() || map[key].phone;
+            map[key].orders += 1;
+            map[key].totalSpent += collected;
+            map[key].points = Math.max(0, map[key].points + earned - redeemed);
         });
 
-        customersData = rebuilt;
-        localStorage.setItem('min_customers', JSON.stringify(customersData));
-        localStorage.setItem('min_history', JSON.stringify(history));
+        customersData = map;
+        localStorage.setItem('min_pos_customers', JSON.stringify(customersData));
+        localStorage.setItem('min_pos_history', JSON.stringify(history));
     }
 
-    function applyPointRateLabels() {
-        const step = getEarnStepKs();
-        const valKs = getPointValueKs();
+    function refreshCustomerPointUI() {
+        const name = document.getElementById('custName')?.value || "";
+        const phone = document.getElementById('custPhone')?.value || "";
+        const key = getCustomerKey(name, phone);
+        const bar = document.getElementById('custPointBar');
+        if (!bar) return;
 
-        const redeemLabel = document.getElementById('redeemPointsLabel');
-        if (redeemLabel) {
-            redeemLabel.innerText = `Point သုံးပြီး လျှော့မည့် Point အရေအတွက် (1 pt = ${valKs.toLocaleString()} KS)`;
-        }
-
-        const preview = document.getElementById('pointRatePreview');
-        if (preview) {
-            preview.innerText = `လက်ရှိသတ်မှတ်ချက် - ဝယ်ယူငွေ ${step.toLocaleString()} KS တိုင်း 1 Point ရရှိပြီး၊ 1 Point လျှင် ${valKs.toLocaleString()} KS လျှော့ပေးပါမည်။`;
+        if (key && customersData[key] && (customersData[key].points || 0) > 0) {
+            const pts = customersData[key].points;
+            bar.style.display = "flex";
+            document.getElementById('custAvailPoints').innerText = pts.toLocaleString();
+            document.getElementById('custMaxDisc').innerText = (pts * getPointValueKs()).toLocaleString();
+        } else {
+            bar.style.display = "none";
         }
     }
 
-    function savePointSettings() {
-        const stepInput = document.getElementById('setPointEarnStep');
-        const valInput = document.getElementById('setPointValueKs');
-        if (!stepInput || !valInput) return;
-
-        const newStep = parseInt(stepInput.value, 10);
-        const newVal = parseInt(valInput.value, 10);
-
-        if (isNaN(newStep) || newStep <= 0) {
-            alert("Point ရရှိမည့် ငွေပမာဏကို 0 ထက်ကြီးတဲ့ ဂဏန်းမှန် ထည့်ပေးပါ။");
-            stepInput.focus();
-            return;
-        }
-        if (isNaN(newVal) || newVal <= 0) {
-            alert("1 Point လျှော့ပေးမည့် ငွေပမာဏကို 0 ထက်ကြီးတဲ့ ဂဏန်းမှန် ထည့်ပေးပါ။");
-            valInput.focus();
-            return;
-        }
-
-        pointSettings = { earnStepKs: newStep, valueKs: newVal };
-        localStorage.setItem('min_point_settings', JSON.stringify(pointSettings));
-
-        recalculateCustomersFromHistory();
-        applyPointRateLabels();
-        refreshCustomerPointUI();
+    function applyMaxCustomerPoints() {
+        const name = document.getElementById('custName')?.value || "";
+        const phone = document.getElementById('custPhone')?.value || "";
+        const key = getCustomerKey(name, phone);
+        if (!key || !customersData[key]) return;
+        const pts = customersData[key].points || 0;
+        const subTotal = cart.reduce((s, i) => s + i.t, 0);
+        const extra = parseInt(document.getElementById('extra')?.value, 10) || 0;
+        const maxUsablePts = Math.min(pts, Math.floor(Math.max(0, subTotal + extra) / getPointValueKs()));
+        document.getElementById('redeemPoints').value = Math.max(0, maxUsablePts);
         onRedeemPointsChange();
-        alert(`Point နှုန်းထား (${newStep.toLocaleString()} KS = 1 pt, 1 pt = ${newVal.toLocaleString()} KS) သိမ်းဆည်းပြီးပါပြီ။`);
     }
 
-    function switchTab(tab) {
-        document.getElementById('posView').classList.add('hidden');
-        document.getElementById('historyView').classList.add('hidden');
-        document.getElementById('pdfView').classList.add('hidden');
-        document.getElementById('settingsView').classList.add('hidden');
-        
-        document.querySelectorAll('.nav-tab').forEach(n => n.classList.remove('active'));
-        document.getElementById(tab + 'View').classList.remove('hidden');
-        
-        const navIdx = {pos:0, history:1, pdf:2, settings:3}[tab];
-        document.querySelectorAll('.nav-tab')[navIdx].classList.add('active');
-        
-        if(tab === 'history') renderHistory();
-        if(tab === 'pdf') renderPdfList();
-        if(tab === 'settings') renderSettings();
-        if(tab === 'pos') initPOS();
+    function onRedeemPointsChange() {
+        const pts = Math.max(0, parseInt(document.getElementById('redeemPoints')?.value, 10) || 0);
+        const discEl = document.getElementById('disc');
+        if (discEl) {
+            discEl.value = pts * getPointValueKs();
+            calc();
+        }
+    }
+
+    function onPayStatusChange() {
+        const status = document.getElementById('payStatus')?.value || "Paid";
+        const box = document.getElementById('creditFields');
+        if (box) box.style.display = (status === "Partial" || status === "Unpaid") ? "block" : "none";
+        calc();
+    }
+
+    function getVoucherCollectedAmount(h) {
+        const total = Number(h.total) || 0;
+        if (h.payStatus === "Unpaid") return Number(h.paidAmount) || 0;
+        if (h.payStatus === "Partial") return Math.min(total, Math.max(0, Number(h.paidAmount) || 0));
+        return total;
+    }
+
+    function getVoucherDueAmount(h) {
+        const total = Number(h.total) || 0;
+        if (h.payStatus === "Unpaid" || h.payStatus === "Partial") {
+            return Math.max(0, total - getVoucherCollectedAmount(h));
+        }
+        return 0;
+    }
+
+    function settleCredit(idx) {
+        const h = history[idx];
+        if (!h) return;
+        if (!confirm(`V-${h.vNo} လက်ကျန်ငွေကို ငွေရှင်းပြီး (Paid) အဖြစ် ပြောင်းမှာ သေချာပါသလား?`)) return;
+        h.payStatus = "Paid";
+        h.paidAmount = Number(h.total) || 0;
+        recalculateCustomersFromHistory();
+        renderHistory();
+        renderPdfList();
+    }
+
+    function initPOS() {
+        document.getElementById('headerShopName').innerText = shopSettings.name || "Min Copy & Print";
+        applyPointRateLabels();
+
+        const qBox = document.getElementById('quickButtons');
+        const dl = document.getElementById('items');
+        qBox.innerHTML = "";
+        dl.innerHTML = "";
+
+        items.forEach(item => {
+            const btn = document.createElement('button');
+            btn.type = "button";
+            btn.className = "q-btn";
+            btn.innerHTML = `<span class="q-name">${item.name}</span><span class="q-price">${Number(item.price).toLocaleString()} KS</span>`;
+            btn.onclick = () => {
+                document.getElementById('itemName').value = item.name;
+                document.getElementById('itemPrice').value = item.price;
+                document.getElementById('itemQty').value = 1;
+                addToCart();
+            };
+            qBox.appendChild(btn);
+
+            const opt = document.createElement('option');
+            opt.value = item.name;
+            dl.appendChild(opt);
+        });
+
+        const pmSel = document.getElementById('pMethod');
+        const curPay = pmSel.value;
+        pmSel.innerHTML = paymentMethods.map(m => `<option value="${m}">${m}</option>`).join('');
+        if (curPay && paymentMethods.includes(curPay)) pmSel.value = curPay;
+
+        renderCart();
+        calc();
+        refreshCustomerPointUI();
+    }
+
+    function autoPrice() {
+        const val = document.getElementById('itemName').value.trim().toLowerCase();
+        const found = items.find(i => i.name.toLowerCase() === val);
+        if (found) document.getElementById('itemPrice').value = found.price;
+    }
+
+    function handleEnter(e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            addToCart();
+        }
+    }
+
+    function addToCart() {
+        const name = document.getElementById('itemName').value.trim() || "Service Item";
+        const price = Math.max(0, parseInt(document.getElementById('itemPrice').value, 10) || 0);
+        const qty = Math.max(1, parseInt(document.getElementById('itemQty').value, 10) || 1);
+        const total = price * qty;
+
+        cart.push({ name, price, qty, t: total });
+        document.getElementById('itemName').value = "";
+        document.getElementById('itemPrice').value = 0;
+        document.getElementById('itemQty').value = 1;
+        renderCart();
+        calc();
+    }
+
+    function changeQty(idx, delta) {
+        if (!cart[idx]) return;
+        cart[idx].qty += delta;
+        if (cart[idx].qty <= 0) cart.splice(idx, 1);
+        else cart[idx].t = cart[idx].qty * cart[idx].price;
+        renderCart();
+        calc();
+    }
+
+    function removeItem(idx) {
+        cart.splice(idx, 1);
+        renderCart();
+        calc();
+    }
+
+    function clearCart() {
+        cart = [];
+        document.getElementById('extra').value = 0;
+        document.getElementById('disc').value = 0;
+        document.getElementById('redeemPoints').value = 0;
+        document.getElementById('payStatus').value = "Paid";
+        document.getElementById('paidInput').value = 0;
+        onPayStatusChange();
+        renderCart();
+        calc();
+    }
+
+    function renderCart() {
+        const box = document.getElementById('billContainer');
+        if (!cart.length) {
+            box.innerHTML = `<div class="empty-cart"><i class="fas fa-receipt fa-2x" style="margin-bottom:10px; opacity:0.3;"></i><br>ပစ္စည်းများ မထည့်ရသေးပါ</div>`;
+            return;
+        }
+        box.innerHTML = cart.map((c, idx) => `
+            <div class="bill-item">
+                <div class="item-info">
+                    <b>${c.name}</b>
+                    <small>${c.price.toLocaleString()} KS x ${c.qty}</small>
+                </div>
+                <div class="qty-controls">
+                    <button type="button" class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
+                    <span>${c.qty}</span>
+                    <button type="button" class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+                    <span class="item-total">${c.t.toLocaleString()}</span>
+                    <i class="fas fa-trash-alt trash-btn" onclick="removeItem(${idx})"></i>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function calc() {
+        const sub = cart.reduce((s, i) => s + i.t, 0);
+        const extra = parseInt(document.getElementById('extra')?.value, 10) || 0;
+        const disc = parseInt(document.getElementById('disc')?.value, 10) || 0;
+        const grand = Math.max(0, sub + extra - disc);
+
+        document.getElementById('gTotal').innerText = grand.toLocaleString();
+
+        const status = document.getElementById('payStatus')?.value || "Paid";
+        const paidEl = document.getElementById('paidInput');
+        const dueEl = document.getElementById('duePreview');
+        if (status === "Unpaid") {
+            if (paidEl) { paidEl.value = 0; paidEl.disabled = true; }
+            if (dueEl) dueEl.innerText = grand.toLocaleString();
+        } else if (status === "Partial") {
+            if (paidEl) paidEl.disabled = false;
+            const paid = Math.min(grand, Math.max(0, parseInt(paidEl?.value, 10) || 0));
+            if (dueEl) dueEl.innerText = Math.max(0, grand - paid).toLocaleString();
+        } else {
+            if (paidEl) paidEl.disabled = false;
+            if (dueEl) dueEl.innerText = "0";
+        }
+        return grand;
+    }
+
+    function populateVoucherModal(v) {
+        document.getElementById('vShopName').innerText = shopSettings.name || "Min Copy & Print";
+        document.getElementById('vShopAddr').innerText = shopSettings.address || "";
+        document.getElementById('vShopPhone').innerText = shopSettings.phone ? "Tel: " + shopSettings.phone : "";
+
+        document.getElementById('vMeta').innerHTML = `
+            <div>Voucher: <b>#${v.vNo}</b> | Date: ${v.date}</div>
+            ${v.cName ? `<div>Customer: <b>${v.cName}</b>${v.cPhone ? " (" + v.cPhone + ")" : ""}</div>` : ""}
+            <div>Payment: <b>${v.pay}</b> (${v.payStatus || "Paid"})</div>
+        `;
+
+        document.getElementById('vItems').innerHTML = (v.items || []).map(i => `
+            <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+                <span>${i.name} x${i.qty}</span>
+                <span>${Number(i.t).toLocaleString()} KS</span>
+            </div>
+        `).join('');
+
+        const due = getVoucherDueAmount(v);
+        document.getElementById('vSummary').innerHTML = `
+            <div style="display:flex; justify-content:space-between;"><span>Service (+):</span><span>${Number(v.extra || 0).toLocaleString()} KS</span></div>
+            <div style="display:flex; justify-content:space-between;"><span>Discount (-):</span><span>${Number(v.disc || 0).toLocaleString()} KS</span></div>
+            <div style="display:flex; justify-content:space-between; font-weight:800; font-size:0.95rem; margin-top:4px;"><span>Total:</span><span>${Number(v.total || 0).toLocaleString()} KS</span></div>
+            ${due > 0 ? `<div style="display:flex; justify-content:space-between; color:#b91c1c; font-weight:700;"><span>Due:</span><span>${due.toLocaleString()} KS</span></div>` : ""}
+        `;
+
+        document.getElementById('vThanks').innerText = shopSettings.thanks || "ကျေးဇူးတင်ပါသည်။";
+        document.getElementById('vOverlay').style.display = 'flex';
+    }
+
+    function generateVoucher() {
+        if (!cart.length) {
+            alert("ဘောင်ချာထဲတွင် ပစ္စည်းအနည်းဆုံး (၁) ခု ထည့်ပေးပါ။");
+            return;
+        }
+
+        const cName = document.getElementById('custName').value.trim();
+        const cPhone = document.getElementById('custPhone').value.trim();
+        const extra = parseInt(document.getElementById('extra').value, 10) || 0;
+        const disc = parseInt(document.getElementById('disc').value, 10) || 0;
+        const pay = document.getElementById('pMethod').value || "Cash";
+        const payStatus = document.getElementById('payStatus').value || "Paid";
+        const grand = calc();
+
+        let paidAmount = grand;
+        if (payStatus === "Unpaid") paidAmount = 0;
+        else if (payStatus === "Partial") paidAmount = Math.min(grand, Math.max(0, parseInt(document.getElementById('paidInput').value, 10) || 0));
+
+        const redeemedPoints = Math.max(0, parseInt(document.getElementById('redeemPoints').value, 10) || 0);
+        const now = new Date();
+        const isoDate = now.toISOString().slice(0, 10);
+        const dateStr = now.toLocaleString();
+
+        const vCount = (parseInt(localStorage.getItem('min_vcount'), 10) || 0) + 1;
+        localStorage.setItem('min_vcount', String(vCount));
+        const vNo = String(vCount).padStart(4, '0');
+        currentVoucherNo = vNo;
+
+        const record = {
+            vNo,
+            date: dateStr,
+            isoDate,
+            cName,
+            cPhone,
+            items: JSON.parse(JSON.stringify(cart)),
+            extra,
+            disc,
+            total: grand,
+            pay,
+            payStatus,
+            paidAmount,
+            redeemedPoints
+        };
+
+        history.unshift(record);
+        recalculateCustomersFromHistory();
+
+        // Send active voucher & customer info to Spin & Win
+        sendOrderToSpinWheel(vNo, cName, cPhone);
+
+        isNewSale = true;
+        populateVoucherModal(record);
+        clearCart();
+        document.getElementById('custName').value = "";
+        document.getElementById('custPhone').value = "";
+        refreshCustomerPointUI();
+    }
+
+    function switchTab(tabName) {
+        ['pos', 'history', 'pdf', 'settings'].forEach(t => {
+            document.getElementById(t + 'View').classList.toggle('hidden', t !== tabName);
+        });
+        document.querySelectorAll('.nav-tab').forEach((btn, idx) => {
+            const map = ['pos', 'history', 'pdf', 'settings'];
+            btn.classList.toggle('active', map[idx] === tabName);
+        });
+        if (tabName === 'history') renderHistory();
+        if (tabName === 'pdf') renderPdfList();
+        if (tabName === 'settings') renderSettings();
     }
 
     function saveShopSettings() {
-        shopSettings.name = document.getElementById('setShopName').value.trim() || "Min Copy & Print";
-        shopSettings.address = document.getElementById('setShopAddress').value.trim();
-        shopSettings.phone = document.getElementById('setShopPhone').value.trim();
-        shopSettings.thanks = document.getElementById('setThanksMsg').value.trim() || "အားပေးမှုကို အထူးကျေးဇူးတင်ရှိပါသည်။";
+        shopSettings = {
+            name: document.getElementById('setShopName').value.trim() || "Min Copy & Print",
+            address: document.getElementById('setShopAddress').value.trim(),
+            phone: document.getElementById('setShopPhone').value.trim(),
+            thanks: document.getElementById('setThanksMsg').value.trim(),
+            pointEarnStep: Math.max(100, parseInt(document.getElementById('setPointEarnStep').value, 10) || 1000),
+            pointValueKs: Math.max(1, parseInt(document.getElementById('setPointValueKs').value, 10) || 100)
+        };
         localStorage.setItem('min_shop_settings', JSON.stringify(shopSettings));
-        applyShopSettings();
-        alert("ဆိုင်အချက်အလက်များ သိမ်းဆည်းပြီးပါပြီ။");
-    }
-
-    function applyShopSettings() {
-        document.getElementById('headerShopName').innerText = shopSettings.name;
-        document.getElementById('vShopName').innerText = shopSettings.name;
-        document.getElementById('vShopInfo').innerText = `${shopSettings.address}။ ဖုန်း-${shopSettings.phone}`;
-        document.getElementById('vThanksText').innerText = shopSettings.thanks;
+        recalculateCustomersFromHistory();
+        initPOS();
+        alert("ဆိုင်ဆက်တင်များ သိမ်းဆည်းပြီးပါပြီ။");
     }
 
     function exportBackup() {
-        const backupPayload = {
-            app: "Min Copy & Print POS",
-            exportedAt: new Date().toISOString(),
-            items: items,
-            shopSettings: shopSettings,
-            pointSettings: pointSettings,
-            history: history,
-            customersData: customersData,
-            vCount: vCount
-        };
-        const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: "application/json" });
+        const data = { items, shopSettings, history, customersData };
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
         const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        const dateStamp = new Date().toISOString().slice(0, 10);
+        const a = document.createElement('a');
         a.href = url;
-        a.download = `min-pos-backup-${dateStamp}.json`;
-        document.body.appendChild(a);
+        a.download = `min-pos-backup-${new Date().toISOString().slice(0, 10)}.json`;
         a.click();
-        document.body.removeChild(a);
         URL.revokeObjectURL(url);
     }
 
-    function importBackup(event) {
-        const file = event.target.files && event.target.files[0];
+    function importBackup(e) {
+        const file = e.target.files[0];
         if (!file) return;
-
         const reader = new FileReader();
-        reader.onload = function(e) {
+        reader.onload = () => {
             try {
-                const parsed = JSON.parse(e.target.result);
-                if (!parsed || !Array.isArray(parsed.history) || !Array.isArray(parsed.items)) {
-                    alert("မှန်ကန်သော Backup ဖိုင် မဟုတ်ပါ။");
-                    return;
-                }
-                if (!confirm("လက်ရှိ Data များကို Backup ဖိုင်ထဲက Data များဖြင့် အစားထိုးမှာ သေချာပါသလား?")) {
-                    return;
-                }
-
-                items = parsed.items;
-                history = parsed.history;
-                if (parsed.shopSettings && typeof parsed.shopSettings === "object") {
-                    shopSettings = { ...shopSettings, ...parsed.shopSettings };
-                }
-                if (parsed.pointSettings && typeof parsed.pointSettings === "object") {
-                    pointSettings = { ...DEFAULT_POINT_SETTINGS, ...parsed.pointSettings };
-                }
-                const nextCount = parseInt(parsed.vCount, 10);
-                vCount = (!isNaN(nextCount) && nextCount > 0) ? nextCount : (history.length + 1);
-
-                localStorage.setItem("min_items", JSON.stringify(items));
-                localStorage.setItem("min_shop_settings", JSON.stringify(shopSettings));
-                localStorage.setItem("min_point_settings", JSON.stringify(pointSettings));
-                localStorage.setItem("min_vcount", vCount.toString());
+                const d = JSON.parse(reader.result);
+                if (Array.isArray(d.items)) items = d.items;
+                if (d.shopSettings) shopSettings = { ...shopSettings, ...d.shopSettings };
+                if (Array.isArray(d.history)) history = d.history;
+                localStorage.setItem('min_items', JSON.stringify(items));
+                localStorage.setItem('min_shop_settings', JSON.stringify(shopSettings));
                 recalculateCustomersFromHistory();
-
-                applyShopSettings();
-                applyPointRateLabels();
-                renderSettings();
                 initPOS();
-                alert("Backup Data များကို အောင်မြင်စွာ ပြန်သွင်းပြီးပါပြီ။");
-            } catch (err) {
-                console.error(err);
-                alert("Backup ဖိုင်ကို ဖတ်၍မရပါ။ ဖိုင်ပျက်စီးနေနိုင်ပါသည်။");
-            } finally {
-                event.target.value = "";
+                renderSettings();
+                alert("Backup ပြန်ထည့်ပြီးပါပြီ။");
+            } catch {
+                alert("Backup ဖိုင်ပုံစံ မှားယွင်းနေပါသည်။");
             }
         };
         reader.readAsText(file);
     }
 
-    function getCustomerKey(name, phone) {
-        const cleanName = (name || '').trim();
-        const cleanPhone = (phone || '').trim();
-        if (!cleanName && !cleanPhone) return '';
-        return `${cleanName.toLowerCase()}|${cleanPhone}`;
-    }
-
-    function getCustomerPoints(name, phone) {
-        const key = getCustomerKey(name, phone);
-        if (!key || !customersData[key]) return 0;
-        return Math.max(0, parseInt(customersData[key].points, 10) || 0);
-    }
-
-    function refreshCustomerPointUI() {
-        const cName = document.getElementById('custName')?.value || '';
-        const cPhone = document.getElementById('custPhone')?.value || '';
-        const key = getCustomerKey(cName, cPhone);
-        const bar = document.getElementById('custPointBar');
-        const redeemInput = document.getElementById('redeemPoints');
-        if (!bar || !redeemInput) return;
-
-        if (!key || !customersData[key]) {
-            bar.style.display = 'none';
-            if (parseInt(redeemInput.value, 10) > 0) {
-                redeemInput.value = '0';
-                onRedeemPointsChange();
-            }
-            return;
-        }
-
-        const availPts = Math.max(0, parseInt(customersData[key].points, 10) || 0);
-        const pointVal = getPointValueKs();
-        bar.style.display = 'flex';
-        document.getElementById('custAvailPoints').innerText = availPts.toLocaleString();
-        document.getElementById('custMaxDisc').innerText = (availPts * pointVal).toLocaleString();
-    }
-
-    function applyMaxCustomerPoints() {
-        const cName = document.getElementById('custName')?.value || '';
-        const cPhone = document.getElementById('custPhone')?.value || '';
-        const availPts = getCustomerPoints(cName, cPhone);
-        const pointVal = getPointValueKs();
-        const sub = cart.reduce((x, i) => x + i.t, 0);
-        const extra = parseInt(document.getElementById('extra')?.value, 10) || 0;
-        const maxApplicableByBill = Math.floor(Math.max(0, sub + extra) / pointVal);
-        const usePts = Math.min(availPts, maxApplicableByBill);
-
-        const redeemInput = document.getElementById('redeemPoints');
-        if (redeemInput) {
-            redeemInput.value = usePts;
-            onRedeemPointsChange();
-        }
-    }
-
-    function onRedeemPointsChange() {
-        const cName = document.getElementById('custName')?.value || '';
-        const cPhone = document.getElementById('custPhone')?.value || '';
-        const availPts = getCustomerPoints(cName, cPhone);
-        const redeemInput = document.getElementById('redeemPoints');
-        const discInput = document.getElementById('disc');
-        if (!redeemInput || !discInput) return;
-
-        let pts = parseInt(redeemInput.value, 10);
-        if (isNaN(pts) || pts < 0) pts = 0;
-        if (availPts > 0 && pts > availPts) {
-            pts = availPts;
-            redeemInput.value = pts;
-        }
-
-        discInput.value = pts * getPointValueKs();
-        calc();
-    }
-
-    function onPayStatusChange() {
-        const status = document.getElementById('payStatus')?.value || 'Paid';
-        const creditBox = document.getElementById('creditFields');
-        const paidInput = document.getElementById('paidInput');
-        const gTotal = parseInt((document.getElementById('gTotal')?.innerText || '0').replace(/,/g, ''), 10) || 0;
-
-        if (!creditBox || !paidInput) return;
-
-        if (status === 'Paid') {
-            creditBox.style.display = 'none';
-            paidInput.value = gTotal;
-        } else if (status === 'Unpaid') {
-            creditBox.style.display = 'block';
-            paidInput.value = '0';
-        } else {
-            creditBox.style.display = 'block';
-            if (parseInt(paidInput.value, 10) >= gTotal) {
-                paidInput.value = '0';
-            }
-        }
-        calc();
-    }
-
-    function initPOS() {
-        applyShopSettings();
-        applyPointRateLabels();
-        const dl = document.getElementById('items');
-        const qb = document.getElementById('quickButtons');
-        const ps = document.getElementById('pMethod');
-        const prevPay = ps.value;
-        dl.innerHTML = ''; qb.innerHTML = ''; ps.innerHTML = '';
-        items.forEach(item => {
-            dl.innerHTML += `<option value="${item.name}">`;
-            qb.innerHTML += `<div class="q-btn" onclick="quickAdd('${item.name.replace(/'/g, "\\'")}', ${item.price})">
-                <span class="q-name">${item.name}</span>
-                <span class="q-price">${Number(item.price).toLocaleString()} KS</span>
-            </div>`;
-        });
-        payMethods.forEach(m => ps.innerHTML += `<option value="${m.name}">${m.name}</option>`);
-        if (prevPay) ps.value = prevPay;
-        refreshCustomerPointUI();
-        calc();
-    }
-
-    function quickAdd(n, p) {
-        const existing = cart.find(i => i.n === n && i.p === p);
-        if(existing) {
-            existing.q += 1;
-            existing.t = existing.p * existing.q;
-        } else {
-            cart.push({ n, p, q: 1, t: p });
-        }
-        renderCart();
-    }
-
-    function autoPrice() {
-        const item = items.find(i => i.name === document.getElementById('itemName').value);
-        if(item) document.getElementById('itemPrice').value = item.price;
-    }
-
-    function handleEnter(e) {
-        if(e.key === 'Enter') addToCart();
-    }
-
-    function addToCart() {
-        const n = document.getElementById('itemName').value.trim();
-        const p = parseInt(document.getElementById('itemPrice').value) || 0;
-        const q = parseInt(document.getElementById('itemQty').value) || 1;
-        if(n && p > 0) {
-            const existing = cart.find(i => i.n === n && i.p === p);
-            if(existing) {
-                existing.q += q;
-                existing.t = existing.p * existing.q;
-            } else {
-                cart.push({ n, p, q, t: p * q });
-            }
-            renderCart();
-            document.getElementById('itemName').value = '';
-            document.getElementById('itemPrice').value = '0';
-            document.getElementById('itemQty').value = '1';
-            document.getElementById('itemName').focus();
-        }
-    }
-
-    function updateQty(idx, delta) {
-        cart[idx].q += delta;
-        if(cart[idx].q <= 0) {
-            cart.splice(idx, 1);
-        } else {
-            cart[idx].t = cart[idx].p * cart[idx].q;
-        }
-        renderCart();
-    }
-
-    function renderCart() {
-        const container = document.getElementById('billContainer');
-        if(cart.length === 0) {
-            container.innerHTML = `<div class="empty-cart"><i class="fas fa-receipt fa-2x" style="margin-bottom:10px; opacity:0.3;"></i><br>ပစ္စည်းများ မထည့်ရသေးပါ</div>`;
-        } else {
-            container.innerHTML = cart.map((i, idx) => `
-                <div class="bill-item">
-                    <div class="item-info">
-                        <b>${i.n}</b>
-                        <small>${i.p.toLocaleString()} KS × ${i.q}</small>
-                    </div>
-                    <div class="qty-controls">
-                        <button class="qty-btn" onclick="updateQty(${idx}, -1)">-</button>
-                        <span style="font-weight:600; min-width:20px; text-align:center;">${i.q}</span>
-                        <button class="qty-btn" onclick="updateQty(${idx}, 1)">+</button>
-                        <div class="item-total">${i.t.toLocaleString()}</div>
-                        <i class="fas fa-times trash-btn" onclick="removeItem(${idx})"></i>
-                    </div>
-                </div>
-            `).join('');
-        }
-        calc();
-    }
-
-    function removeItem(idx) { cart.splice(idx, 1); renderCart(); }
-    function clearCart() { if(cart.length && confirm("စာရင်းအားလုံး ဖျက်မည်လား?")) { cart = []; renderCart(); } }
-
-    function calc() {
-        const s = cart.reduce((x, i) => x + i.t, 0);
-        const e = parseInt(document.getElementById('extra').value) || 0;
-        const d = parseInt(document.getElementById('disc').value) || 0;
-        const total = Math.max(0, s + e - d);
-        document.getElementById('gTotal').innerText = total.toLocaleString();
-
-        const status = document.getElementById('payStatus')?.value || 'Paid';
-        const paidInput = document.getElementById('paidInput');
-        const duePreview = document.getElementById('duePreview');
-
-        let paidAmt = total;
-        let dueAmt = 0;
-
-        if (status === 'Unpaid') {
-            paidAmt = 0;
-            dueAmt = total;
-            if (paidInput) paidInput.value = '0';
-        } else if (status === 'Partial') {
-            let rawPaid = parseInt(paidInput?.value, 10);
-            if (isNaN(rawPaid) || rawPaid < 0) rawPaid = 0;
-            if (rawPaid > total) {
-                rawPaid = total;
-                if (paidInput) paidInput.value = rawPaid;
-            }
-            paidAmt = rawPaid;
-            dueAmt = Math.max(0, total - paidAmt);
-        }
-
-        if (duePreview) {
-            duePreview.innerText = dueAmt.toLocaleString();
-        }
-
-        return { s, e, d, total, status, paidAmt, dueAmt };
-    }
-
-    function populateVoucherModal(vData) {
-        applyShopSettings();
-        document.getElementById('vnNo').innerText = 'V-' + vData.vNo;
-        document.getElementById('vdDate').innerText = vData.date;
-
-        const custBox = document.getElementById('vCustInfo');
-        if (vData.cName || vData.cPhone) {
-            custBox.style.display = 'block';
-            document.getElementById('vnName').innerText = vData.cName || '-';
-            document.getElementById('vnPhone').innerText = vData.cPhone || '-';
-        } else {
-            custBox.style.display = 'none';
-        }
-
-        document.getElementById('vtBody').innerHTML = vData.items.map(i => `
-            <tr>
-                <td style="padding: 4px 0;">${i.n}</td>
-                <td align="center" style="padding: 4px 0;">${i.q}</td>
-                <td align="right" style="padding: 4px 0;">${Number(i.t).toLocaleString()}</td>
-            </tr>
-        `).join('');
-
-        document.getElementById('vsSub').innerText = Number(vData.sub).toLocaleString();
-        const netAdj = (vData.extra || 0) - (vData.disc || 0);
-        document.getElementById('vedExtra').innerText = (netAdj >= 0 ? '+' : '') + netAdj.toLocaleString();
-        document.getElementById('vgGrand').innerText = Number(vData.total).toLocaleString();
-        document.getElementById('vpPay').innerText = vData.pay;
-        document.getElementById('vpStatusText').innerText = vData.payStatus || 'Paid';
-
-        const dueVal = getVoucherDueAmount(vData);
-        const dueLine = document.getElementById('vDueLine');
-        if (dueVal > 0) {
-            dueLine.style.display = 'inline';
-            document.getElementById('vpDue').innerText = dueVal.toLocaleString();
-        } else {
-            dueLine.style.display = 'none';
-        }
-
-        const pm = payMethods.find(p => p.name === vData.pay);
-        const qrBox = document.getElementById('vQRBox');
-        if (pm && pm.qr) {
-            qrBox.style.display = 'block';
-            document.getElementById('vQRLabel').innerText = pm.name + ' QR';
-            const qrImg = document.getElementById('vQRImg');
-            qrImg.src = pm.qr;
-            qrImg.onerror = () => { qrBox.style.display = 'none'; };
-        } else {
-            qrBox.style.display = 'none';
-        }
-
-        document.getElementById('vOverlay').style.display = 'flex';
-    }
-
-    function generateVoucher() {
-        if(cart.length === 0) {
-            alert("ဘောင်ချာထုတ်ရန် ပစ္စည်းအနည်းဆုံး တစ်ခုထည့်ပါ။");
-            return;
-        }
-        const res = calc();
-        const pay = document.getElementById('pMethod').value;
-        const cName = document.getElementById('custName').value.trim();
-        const cPhone = document.getElementById('custPhone').value.trim();
-
-        if ((res.status === 'Unpaid' || res.status === 'Partial') && !cName && !cPhone) {
-            alert("အကြွေးစာရင်း မှတ်သားရန် ဝယ်ယူသူအမည် သို့မဟုတ် ဖုန်းနံပါတ် ထည့်ပေးပါ။");
-            document.getElementById('custName').focus();
-            return;
-        }
-
-        const vNo = vCount.toString().padStart(4, '0');
-        const now = new Date();
-        const dStr = now.toLocaleDateString() + ' ' + now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
-        
-        currentVoucherNo = vNo;
-        isNewSale = true;
-
-        const usedPoints = Math.max(0, parseInt(document.getElementById('redeemPoints')?.value, 10) || 0);
-        const earnedPoints = Math.floor((res.total || 0) / getEarnStepKs());
-
-        const vData = {
-            vNo,
-            date: dStr,
-            isoDate: now.toISOString().slice(0, 10),
-            cName,
-            cPhone,
-            items: cart.map(i => ({ ...i })),
-            sub: res.s,
-            extra: res.e,
-            disc: res.d,
-            total: res.total,
-            pay,
-            payStatus: res.status,
-            paidAmt: res.paidAmt,
-            dueAmt: res.dueAmt,
-            usedPoints,
-            earnedPoints
-        };
-
-        history.unshift(vData);
-        vCount += 1;
-        localStorage.setItem('min_vcount', vCount.toString());
-        recalculateCustomersFromHistory();
-
-        populateVoucherModal(vData);
-
-        cart = [];
-        document.getElementById('extra').value = '0';
-        document.getElementById('disc').value = '0';
-        document.getElementById('custName').value = '';
-        document.getElementById('custPhone').value = '';
-        if (document.getElementById('payStatus')) {
-            document.getElementById('payStatus').value = 'Paid';
-        }
-        if (document.getElementById('paidInput')) {
-            document.getElementById('paidInput').value = '0';
-        }
-        if (document.getElementById('creditFields')) {
-            document.getElementById('creditFields').style.display = 'none';
-        }
-        if (document.getElementById('redeemPoints')) {
-            document.getElementById('redeemPoints').value = '0';
-        }
-        refreshCustomerPointUI();
-        renderCart();
-    }
-
-    function settleCredit(idx) {
-        const v = history[idx];
-        if (!v) return;
-        const currentDue = getVoucherDueAmount(v);
-        if (currentDue <= 0) {
-            alert("ဒီဘောင်ချာက ငွေရှင်းပြီးသား ဖြစ်ပါသည်။");
-            return;
-        }
-
-        const inputStr = prompt(`V-${v.vNo} (${v.cName || 'Customer'}) အတွက် လက်ကျန်အကြွေး ${currentDue.toLocaleString()} KS ရှိပါသည်။\nယခု ပေးသွင်းမည့် ငွေပမာဏ ထည့်ပါ:`, currentDue.toString());
-        if (inputStr === null) return;
-
-        const payNow = parseInt(inputStr, 10);
-        if (isNaN(payNow) || payNow <= 0) {
-            alert("0 ထက်ကြီးတဲ့ ဂဏန်းမှန် ထည့်ပေးပါ။");
-            return;
-        }
-
-        const applied = Math.min(currentDue, payNow);
-        const remain = Math.max(0, currentDue - applied);
-
-        v.dueAmt = remain;
-        v.paidAmt = (Number(v.total) || 0) - remain;
-        v.payStatus = remain === 0 ? 'Paid' : 'Partial';
-
-        history[idx] = v;
-        recalculateCustomersFromHistory();
-        renderHistory();
-        alert(`ငွေ ${applied.toLocaleString()} KS ရှင်းပြီးပါပြီ။ လက်ကျန်အကြွေး: ${remain.toLocaleString()} KS`);
-    }
-
-    function openActionModal(title, bodyHtml, footerHtml) {
-        document.getElementById('actionModalTitle').innerText = title;
-        document.getElementById('actionModalBody').innerHTML = bodyHtml;
-        if (footerHtml) {
-            document.getElementById('actionModalFooter').innerHTML = footerHtml;
-        } else {
-            document.getElementById('actionModalFooter').innerHTML = `<button type="button" class="pdf-btn btn-del" onclick="closeActionModal()">ပိတ်မည်</button>`;
-        }
-        document.getElementById('actionOverlay').style.display = 'flex';
-    }
-
-    function closeActionModal() {
-        document.getElementById('actionOverlay').style.display = 'none';
-    }
-
-    function closeActionModalIfOutside(e) {
-        if (e.target.id === 'actionOverlay') closeActionModal();
-    }
-
-    function openEditVoucherModal(idx) {
-        const v = history[idx];
-        if (!v) return;
-        const sub = Number(v.sub) || v.items.reduce((s, i) => s + (Number(i.t) || 0), 0);
-        const extra = Number(v.extra) || 0;
-        const disc = Number(v.disc) || 0;
-        const due = getVoucherDueAmount(v);
-        const status = v.payStatus || (due > 0 ? 'Partial' : 'Paid');
-        const payOptionsHtml = payMethods.map(m => `<option value="${m.name}" ${(v.pay || 'Cash') === m.name ? 'selected' : ''}>${m.name}</option>`).join('');
-
-        const bodyHtml = `
-            <div class="form-row">
-                <div class="form-group"><label>ဝယ်ယူသူအမည်</label><input type="text" id="editVName" value="${(v.cName || '').replace(/"/g, '&quot;')}"></div>
-                <div class="form-group"><label>ဖုန်းနံပါတ်</label><input type="tel" id="editVPhone" value="${(v.cPhone || '').replace(/"/g, '&quot;')}"></div>
-            </div>
-            <div class="form-row">
-                <div class="form-group"><label>ဝန်ဆောင်ခ (+)</label><input type="number" id="editVExtra" value="${extra}" oninput="recalcEditVoucher(${sub})"></div>
-                <div class="form-group"><label>လျှော့ဈေး (-)</label><input type="number" id="editVDisc" value="${disc}" oninput="recalcEditVoucher(${sub})"></div>
-            </div>
-            <div class="form-row">
-                <div class="form-group"><label>ငွေပေးချေမှု</label><select id="editVPay">${payOptionsHtml}</select></div>
-                <div class="form-group">
-                    <label>အခြေအနေ</label>
-                    <select id="editVStatus" onchange="recalcEditVoucher(${sub})">
-                        <option value="Paid" ${status === 'Paid' ? 'selected' : ''}>Paid</option>
-                        <option value="Partial" ${status === 'Partial' ? 'selected' : ''}>Partial</option>
-                        <option value="Unpaid" ${status === 'Unpaid' ? 'selected' : ''}>Unpaid</option>
-                    </select>
-                </div>
-            </div>
-            <div class="form-group" style="margin-bottom:6px;">
-                <label>ကျန်အကြွေးငွေ (KS)</label>
-                <input type="number" id="editVDue" value="${due}" min="0">
-            </div>
-            <div style="font-size:0.9rem; font-weight:700; color:var(--dark); margin-top:8px;">
-                Subtotal: ${sub.toLocaleString()} KS | ကျသင့်ငွေသစ်: <span id="editVTotalPreview">${Math.max(0, sub + extra - disc).toLocaleString()}</span> KS
-            </div>
-        `;
-        const footerHtml = `
-            <button type="button" class="pdf-btn btn-del" onclick="closeActionModal()">မလုပ်တော့ပါ</button>
-            <button type="button" class="btn-save-row" style="padding:8px 14px;" onclick="saveEditedVoucher(${idx}, ${sub})"><i class="fas fa-save"></i> ပြင်ဆင်ချက် သိမ်းမည်</button>
-        `;
-        openActionModal(`ဘောင်ချာ V-${v.vNo} ပြင်ဆင်ရန်`, bodyHtml, footerHtml);
-    }
-
-    function recalcEditVoucher(sub) {
-        const extra = parseInt(document.getElementById('editVExtra')?.value, 10) || 0;
-        const disc = parseInt(document.getElementById('editVDisc')?.value, 10) || 0;
-        const total = Math.max(0, sub + extra - disc);
-        const totalEl = document.getElementById('editVTotalPreview');
-        if (totalEl) totalEl.innerText = total.toLocaleString();
-
-        const status = document.getElementById('editVStatus')?.value || 'Paid';
-        const dueInput = document.getElementById('editVDue');
-        if (dueInput) {
-            if (status === 'Paid') dueInput.value = '0';
-            else if (status === 'Unpaid') dueInput.value = String(total);
-        }
-    }
-
-    function saveEditedVoucher(idx, sub) {
-        const v = history[idx];
-        if (!v) return;
-
-        const cName = (document.getElementById('editVName')?.value || '').trim();
-        const cPhone = (document.getElementById('editVPhone')?.value || '').trim();
-        const extra = parseInt(document.getElementById('editVExtra')?.value, 10) || 0;
-        const disc = parseInt(document.getElementById('editVDisc')?.value, 10) || 0;
-        const pay = document.getElementById('editVPay')?.value || 'Cash';
-        const status = document.getElementById('editVStatus')?.value || 'Paid';
-        const total = Math.max(0, sub + extra - disc);
-
-        let due = parseInt(document.getElementById('editVDue')?.value, 10);
-        if (isNaN(due) || due < 0) due = 0;
-        if (status === 'Paid') due = 0;
-        else if (status === 'Unpaid') due = total;
-        else if (due > total) due = total;
-
-        v.cName = cName;
-        v.cPhone = cPhone;
-        v.sub = sub;
-        v.extra = extra;
-        v.disc = disc;
-        v.total = total;
-        v.pay = pay;
-        v.payStatus = due === 0 ? 'Paid' : status;
-        v.dueAmt = due;
-        v.paidAmt = Math.max(0, total - due);
-
-        history[idx] = v;
-        recalculateCustomersFromHistory();
-        closeActionModal();
-        renderHistory();
-        renderPdfList();
-        alert(`ဘောင်ချာ V-${v.vNo} ကို ပြင်ဆင်ပြီးပါပြီ။`);
-    }
-
-    function openCustomerDetailModal(encodedKey) {
-        const key = decodeURIComponent(encodedKey);
-        const cust = customersData[key];
-        if (!cust) return;
-
-        const matched = history.filter(h => getCustomerKey(h.cName, h.cPhone) === key);
-        const totalDue = matched.reduce((sum, h) => sum + getVoucherDueAmount(h), 0);
-
-        const rowsHtml = matched.length
-            ? matched.map(h => {
-                const due = getVoucherDueAmount(h);
-                return `
-                    <tr>
-                        <td><b>V-${h.vNo}</b><div style="font-size:0.75rem; color:var(--muted);">${h.date}</div></td>
-                        <td>${Number(h.total || 0).toLocaleString()} KS</td>
-                        <td>${due > 0 ? `<span class="status-credit">${due.toLocaleString()} KS</span>` : `<span class="status-paid">Paid</span>`}</td>
-                        <td>+${Number(h.earnedPoints || 0)} pts</td>
-                    </tr>
-                `;
-            }).join('')
-            : `<tr><td colspan="4" style="text-align:center; color:var(--muted);">ဘောင်ချာမှတ်တမ်း မရှိပါ။</td></tr>`;
-
-        const bodyHtml = `
-            <div style="margin-bottom:12px; font-size:0.9rem; line-height:1.7;">
-                <div><b>ဝယ်ယူသူ:</b> ${cust.name || '-'} (${cust.phone || '-'})</div>
-                <div><b>ဝယ်ယူမှု စုစုပေါင်း:</b> ${Number(cust.totalSpent || 0).toLocaleString()} KS (${cust.orders || 0} ကြိမ်) | <b>လက်ရှိ Point:</b> <span class="point-badge">${Number(cust.points || 0)} pts</span></div>
-                <div><b>လက်ကျန်အကြွေး:</b> <b style="color:${totalDue > 0 ? 'var(--danger)' : 'var(--success)'};">${totalDue.toLocaleString()} KS</b></div>
-            </div>
-            <div class="customer-table-wrap">
-                <table class="customer-table">
-                    <thead>
-                        <tr>
-                            <th>ဘောင်ချာ</th>
-                            <th>ကျသင့်ငွေ</th>
-                            <th>အခြေအနေ</th>
-                            <th>ရရှိ Point</th>
-                        </tr>
-                    </thead>
-                    <tbody>${rowsHtml}</tbody>
-                </table>
-            </div>
-        `;
-        openActionModal(`Customer မှတ်တမ်း - ${cust.name || 'Customer'}`, bodyHtml);
-    }
-
     function openDailyClosingModal() {
-        const todayIso = new Date().toISOString().slice(0, 10);
-        const bodyHtml = `
-            <div class="form-group">
-                <label>စာရင်းပိတ်မည့် ရက်စွဲ</label>
-                <input type="date" id="closingDateInput" value="${todayIso}" onchange="renderDailyClosingSummary()">
-            </div>
-            <div id="closingSummaryContent" class="closing-summary-box"></div>
-        `;
-        const footerHtml = `
-            <button type="button" class="pdf-btn btn-del" onclick="closeActionModal()">ပိတ်မည်</button>
-            <button type="button" class="pdf-btn btn-view" onclick="copyDailyClosingText()"><i class="fas fa-copy"></i> ကူးယူမည်</button>
-        `;
-        openActionModal("နေ့စဉ် ငွေစာရင်းပိတ် အနှစ်ချုပ်", bodyHtml, footerHtml);
+        const inp = document.getElementById('closingDateInput');
+        if (inp && !inp.value) inp.value = new Date().toISOString().slice(0, 10);
         renderDailyClosingSummary();
+        document.getElementById('closingOverlay').style.display = 'flex';
+    }
+
+    function closeDailyClosingModal() {
+        document.getElementById('closingOverlay').style.display = 'none';
     }
 
     function getDailyClosingStats(isoDate) {
@@ -1707,12 +1117,11 @@
             const total = Number(h.total) || 0;
             const collected = getVoucherCollectedAmount(h);
             const due = getVoucherDueAmount(h);
-            const pay = (h.pay || 'Cash').trim() || 'Cash';
-
+            const method = (h.pay || 'Cash').trim() || 'Cash';
             grossSales += total;
             collectedTotal += collected;
             dueTotal += due;
-            byPay[pay] = (byPay[pay] || 0) + collected;
+            byPay[method] = (byPay[method] || 0) + collected;
         });
 
         return { isoDate, count: dayRows.length, grossSales, collectedTotal, dueTotal, byPay };
@@ -1811,7 +1220,6 @@
     function renderCreditList() {
         const tbody = document.getElementById('creditListBody');
         if (!tbody) return;
-
         const creditRows = history
             .map((h, idx) => ({ h, idx, due: getVoucherDueAmount(h) }))
             .filter(item => item.due > 0);
@@ -1835,7 +1243,6 @@
     function renderMonthlyBreakdown() {
         const tbody = document.getElementById('monthlyBreakdownBody');
         if (!tbody) return;
-
         const monthMap = {};
         history.forEach(h => {
             const dObj = parseLocalDate(h.isoDate);
@@ -1843,15 +1250,7 @@
             const y = dObj.getFullYear();
             const m = String(dObj.getMonth() + 1).padStart(2, '0');
             const key = `${y}-${m}`;
-
-            if (!monthMap[key]) {
-                monthMap[key] = {
-                    key,
-                    label: `${y} / ${m} လ`,
-                    count: 0,
-                    total: 0
-                };
-            }
+            if (!monthMap[key]) monthMap[key] = { key, label: `${y} / ${m} လ`, count: 0, total: 0 };
             monthMap[key].count += 1;
             monthMap[key].total += getVoucherCollectedAmount(h);
         });
@@ -1874,13 +1273,10 @@
     function renderPaymentBreakdown() {
         const tbody = document.getElementById('paymentBreakdownBody');
         if (!tbody) return;
-
         const payMap = {};
         history.forEach(h => {
             const method = (h.pay || 'Cash').trim() || 'Cash';
-            if (!payMap[method]) {
-                payMap[method] = { method, count: 0, total: 0 };
-            }
+            if (!payMap[method]) payMap[method] = { method, count: 0, total: 0 };
             payMap[method].count += 1;
             payMap[method].total += getVoucherCollectedAmount(h);
         });
@@ -1903,27 +1299,23 @@
     function renderTopCustomers() {
         const tbody = document.getElementById('topCustomersBody');
         if (!tbody) return;
-
         const list = Object.entries(customersData || {})
             .map(([key, c]) => ({ key, ...c }))
             .sort((a, b) => (b.totalSpent || 0) - (a.totalSpent || 0));
 
         if (!list.length) {
-            tbody.innerHTML = `<tr><td colspan="6" style="color:var(--muted); text-align:center;">Customer မှတ်တမ်း မရှိသေးပါ။ ဝယ်ယူသူအမည် သို့မဟုတ် ဖုန်းထည့်ပြီး ဘောင်ချာထုတ်ပါ။</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="6" style="color:var(--muted); text-align:center;">Customer မှတ်တမ်း မရှိသေးပါ။</td></tr>`;
             return;
         }
 
         tbody.innerHTML = list.slice(0, 10).map((c, i) => `
             <tr>
                 <td><b>#${i + 1}</b></td>
-                <td>
-                    <b>${c.name || '-'}</b>
-                    ${c.phone ? `<div style="font-size:0.78rem; color:var(--muted);">${c.phone}</div>` : ''}
-                </td>
+                <td><b>${c.name || '-'}</b>${c.phone ? `<div style="font-size:0.78rem; color:var(--muted);">${c.phone}</div>` : ''}</td>
                 <td>${c.orders || 0} ကြိမ်</td>
                 <td><b style="color:var(--primary);">${Number(c.totalSpent || 0).toLocaleString()} KS</b></td>
                 <td><span class="point-badge">${Number(c.points || 0).toLocaleString()} pts</span></td>
-                <td><button type="button" class="btn-mini-view" onclick="openCustomerDetailModal('${encodeURIComponent(c.key)}')"><i class="fas fa-list"></i> ကြည့်မည်</button></td>
+                <td><button type="button" class="btn-mini-view" onclick="alert('${(c.name || '').replace(/'/g, '')}: ${c.orders || 0} orders, ${Number(c.points || 0)} pts')"><i class="fas fa-list"></i> ကြည့်မည်</button></td>
             </tr>
         `).join('');
     }
@@ -1931,41 +1323,25 @@
     function renderHistory() {
         const now = new Date();
         const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        const dayOfWeek = todayStart.getDay();
-        const diffToMonday = (dayOfWeek + 6) % 7;
+        const diffToMonday = (todayStart.getDay() + 6) % 7;
         const weekStart = new Date(todayStart);
         weekStart.setDate(todayStart.getDate() - diffToMonday);
-
         const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
         const nextMonthStart = new Date(now.getFullYear(), now.getMonth() + 1, 1);
 
-        let dailyTotal = 0;
-        let weeklyTotal = 0;
-        let monthlyTotal = 0;
-
+        let dailyTotal = 0, weeklyTotal = 0, monthlyTotal = 0;
         history.forEach(h => {
             const amt = getVoucherCollectedAmount(h);
             const dObj = parseLocalDate(h.isoDate);
             if (!dObj) return;
-
-            if (dObj.getTime() === todayStart.getTime()) {
-                dailyTotal += amt;
-            }
-            if (dObj >= weekStart && dObj <= todayStart) {
-                weeklyTotal += amt;
-            }
-            if (dObj >= monthStart && dObj < nextMonthStart) {
-                monthlyTotal += amt;
-            }
+            if (dObj.getTime() === todayStart.getTime()) dailyTotal += amt;
+            if (dObj >= weekStart && dObj <= todayStart) weeklyTotal += amt;
+            if (dObj >= monthStart && dObj < nextMonthStart) monthlyTotal += amt;
         });
 
-        const dailyEl = document.getElementById('statDaily');
-        const weeklyEl = document.getElementById('statWeekly');
-        const monthlyEl = document.getElementById('statMonthly');
-
-        if (dailyEl) dailyEl.innerText = dailyTotal.toLocaleString() + ' KS';
-        if (weeklyEl) weeklyEl.innerText = weeklyTotal.toLocaleString() + ' KS';
-        if (monthlyEl) monthlyEl.innerText = monthlyTotal.toLocaleString() + ' KS';
+        document.getElementById('statDaily').innerText = dailyTotal.toLocaleString() + ' KS';
+        document.getElementById('statWeekly').innerText = weeklyTotal.toLocaleString() + ' KS';
+        document.getElementById('statMonthly').innerText = monthlyTotal.toLocaleString() + ' KS';
 
         renderCreditList();
         renderMonthlyBreakdown();
@@ -1979,9 +1355,6 @@
         }
         list.innerHTML = history.map((h, idx) => {
             const dueVal = getVoucherDueAmount(h);
-            const badgeHtml = dueVal > 0
-                ? `<span class="status-credit">ကျန်ငွေ ${dueVal.toLocaleString()} KS</span>`
-                : `<span class="status-paid">Paid</span>`;
             return `
                 <div class="report-card ${dueVal > 0 ? 'has-due' : ''}">
                     <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
@@ -1990,14 +1363,11 @@
                     </div>
                     <div style="font-size:0.85rem; color:var(--muted); margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
                         <span>${h.cName ? 'ဝယ်သူ: ' + h.cName + ' • ' : ''}${h.pay || 'Cash'}</span>
-                        ${badgeHtml}
+                        ${dueVal > 0 ? `<span class="status-credit">ကျန်ငွေ ${dueVal.toLocaleString()} KS</span>` : `<span class="status-paid">Paid</span>`}
                     </div>
-                    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
                         <b style="color:var(--primary); font-size:1.05rem;">${Number(h.total).toLocaleString()} KS</b>
-                        <div style="display:flex; gap:6px;">
-                            <button class="pdf-btn btn-edit" onclick="openEditVoucherModal(${idx})"><i class="fas fa-edit"></i> ပြင်မည်</button>
-                            <button class="pdf-btn btn-view" onclick="viewHistoryVoucher(${idx})"><i class="fas fa-eye"></i> ကြည့်မည်</button>
-                        </div>
+                        <button class="pdf-btn btn-view" onclick="viewHistoryVoucher(${idx})"><i class="fas fa-eye"></i> ကြည့်မည်</button>
                     </div>
                 </div>
             `;
@@ -2024,7 +1394,6 @@
                     <div style="font-size:0.8rem; color:var(--muted);">${h.date} • ${Number(h.total).toLocaleString()} KS</div>
                 </div>
                 <div class="pdf-actions">
-                    <button class="pdf-btn btn-edit" onclick="openEditVoucherModal(${idx})"><i class="fas fa-edit"></i> ပြင်မည်</button>
                     <button class="pdf-btn btn-view" onclick="viewHistoryVoucher(${idx})"><i class="fas fa-print"></i> ဖွင့်မည်</button>
                     <button class="pdf-btn btn-del" onclick="deleteHistoryVoucher(${idx})"><i class="fas fa-trash"></i></button>
                 </div>
@@ -2045,13 +1414,9 @@
         document.getElementById('setShopAddress').value = shopSettings.address || '';
         document.getElementById('setShopPhone').value = shopSettings.phone || '';
         document.getElementById('setThanksMsg').value = shopSettings.thanks || '';
-
-        const stepEl = document.getElementById('setPointEarnStep');
-        const valEl = document.getElementById('setPointValueKs');
-        if (stepEl) stepEl.value = getEarnStepKs();
-        if (valEl) valEl.value = getPointValueKs();
+        document.getElementById('setPointEarnStep').value = getEarnStepKs();
+        document.getElementById('setPointValueKs').value = getPointValueKs();
         applyPointRateLabels();
-
         renderManageItems();
     }
 
@@ -2063,37 +1428,25 @@
         }
         box.innerHTML = items.map((item, idx) => `
             <div class="edit-item-row">
-                <input type="text" id="editName_${idx}" class="edit-name-input" value="${item.name.replace(/"/g, '&quot;')}" placeholder="ပစ္စည်းအမည်">
-                <input type="number" id="editPrice_${idx}" class="edit-price-input" value="${item.price}" min="1" placeholder="ဈေးနှုန်း">
-                <button type="button" class="btn-save-row" onclick="updateItemRow(${idx})" title="သိမ်းမည်"><i class="fas fa-check"></i></button>
+                <input type="text" id="editName_${idx}" class="edit-name-input" value="${item.name.replace(/"/g, '&quot;')}">
+                <input type="number" id="editPrice_${idx}" class="edit-price-input" value="${item.price}" min="1">
+                <button type="button" class="btn-save-row" onclick="updateItemRow(${idx})"><i class="fas fa-check"></i></button>
                 <i class="fas fa-trash-alt trash-btn" onclick="deleteItem(${idx})"></i>
             </div>
         `).join('');
     }
 
     function updateItemRow(idx) {
-        const nameInput = document.getElementById(`editName_${idx}`);
-        const priceInput = document.getElementById(`editPrice_${idx}`);
-        if (!nameInput || !priceInput) return;
-
-        const newName = nameInput.value.trim();
-        const newPrice = parseInt(priceInput.value, 10);
-
-        if (!newName) {
-            alert("ပစ္စည်းအမည် ထည့်ပေးပါ။");
-            nameInput.focus();
+        const newName = document.getElementById(`editName_${idx}`)?.value.trim();
+        const newPrice = parseInt(document.getElementById(`editPrice_${idx}`)?.value, 10);
+        if (!newName || isNaN(newPrice) || newPrice <= 0) {
+            alert("ပစ္စည်းအမည်နှင့် ဈေးနှုန်း မှန်ကန်စွာ ထည့်ပါ။");
             return;
         }
-        if (isNaN(newPrice) || newPrice <= 0) {
-            alert("ဈေးနှုန်းကို 0 ထက်ကြီးတဲ့ ဂဏန်းမှန် ထည့်ပေးပါ။");
-            priceInput.focus();
-            return;
-        }
-
         items[idx] = { name: newName, price: newPrice };
         localStorage.setItem('min_items', JSON.stringify(items));
         initPOS();
-        alert(`"${newName}" ဈေးနှုန်း (${newPrice.toLocaleString()} KS) သိမ်းဆည်းပြီးပါပြီ။`);
+        alert(`"${newName}" ဈေးနှုန်း သိမ်းဆည်းပြီးပါပြီ။`);
     }
 
     function saveNewItem() {
@@ -2119,7 +1472,49 @@
         initPOS();
     }
 
-    // Initial load
+    // =========================================
+    // SPIN & WIN SYNC BRIDGE (POS <-> SPIN)
+    // =========================================
+    const minSyncChannel = new BroadcastChannel("min_pos_spin_sync");
+
+    function sendOrderToSpinWheel(voucherNo, customerName, customerPhone) {
+        const payload = {
+            voucherNo: (voucherNo || "").trim(),
+            customer: [customerName, customerPhone].filter(Boolean).join(" / ").trim()
+        };
+        localStorage.setItem("min_pos_active_order", JSON.stringify(payload));
+        minSyncChannel.postMessage({ type: "POS_ORDER", data: payload });
+    }
+
+    minSyncChannel.onmessage = (event) => {
+        if (event.data && event.data.type === "SPIN_RESULT") {
+            const res = event.data.data;
+            if (!res || !res.prize) return;
+
+            const ksMatch = res.prize.replace(/,/g, "").match(/(\d+)\s*KS/i);
+            const pctMatch = res.prize.match(/(\d+)\s*%/);
+            const subTotal = Array.isArray(cart) ? cart.reduce((sum, item) => sum + (Number(item.t) || 0), 0) : 0;
+
+            let autoDiscount = 0;
+            if (ksMatch) {
+                autoDiscount = parseInt(ksMatch[1], 10) || 0;
+            } else if (pctMatch && subTotal > 0) {
+                const pct = parseInt(pctMatch[1], 10) || 0;
+                autoDiscount = Math.round((subTotal * pct) / 100);
+            }
+
+            if (autoDiscount > 0) {
+                const discInput = document.getElementById("disc");
+                if (discInput) {
+                    discInput.value = (parseInt(discInput.value, 10) || 0) + autoDiscount;
+                    calc();
+                }
+            }
+
+            alert(`Spin & Win ရလဒ်: ${res.prize}${res.coupon && res.coupon !== "-" ? " (Code: " + res.coupon + ")" : ""}`);
+        }
+    };
+
     recalculateCustomersFromHistory();
     initPOS();
 </script>
