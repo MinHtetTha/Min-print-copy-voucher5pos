@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-
+    
     <style>
         :root {
             --primary: #FF8C00;
@@ -49,7 +49,7 @@
         .brand { display: flex; align-items: center; gap: 12px; }
         .brand-icon { background: var(--primary); color: white; width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
         header h1 { font-size: 1.25rem; color: var(--dark); font-weight: 700; }
-
+        
         .top-nav { display: flex; gap: 8px; }
         .nav-tab {
             padding: 8px 16px; border-radius: 10px; border: none; background: transparent;
@@ -111,41 +111,13 @@
 
         /* Forms & Inputs */
         .form-row { display: flex; gap: 12px; margin-bottom: 12px; }
-        .form-group { flex: 1; margin-bottom: 12px; position: relative; }
+        .form-group { flex: 1; margin-bottom: 12px; }
         label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--muted); }
         input, select {
             width: 100%; padding: 10px 14px; border: 1.5px solid var(--border);
             border-radius: 10px; outline: none; font-size: 0.95rem; transition: border 0.2s; background: #fff;
         }
         input:focus, select:focus { border-color: var(--primary); }
-
-        /* Customer Autocomplete Dropdown */
-        .cust-suggest-list {
-            position: absolute;
-            top: 100%;
-            left: 0;
-            right: 0;
-            background: #fff;
-            border: 1.5px solid var(--primary);
-            border-top: none;
-            border-radius: 0 0 10px 10px;
-            max-height: 180px;
-            overflow-y: auto;
-            z-index: 300;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
-            display: none;
-        }
-        .cust-suggest-item {
-            padding: 9px 12px;
-            cursor: pointer;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.88rem;
-        }
-        .cust-suggest-item:last-child { border-bottom: none; }
-        .cust-suggest-item:hover { background: var(--primary-light); }
 
         .btn-add {
             background: var(--primary); color: white; border: none; padding: 12px 20px;
@@ -164,10 +136,6 @@
             align-items: center;
             gap: 8px;
             flex-wrap: wrap;
-            background: var(--primary-light);
-            padding: 8px 10px;
-            border-radius: 10px;
-            border: 1px solid #fed7aa;
         }
         .btn-use-point {
             background: var(--primary);
@@ -191,7 +159,7 @@
         .bill-item:last-child { border-bottom: none; }
         .item-info b { font-size: 0.95rem; color: var(--dark); display: block; }
         .item-info small { color: var(--muted); font-size: 0.8rem; }
-
+        
         .qty-controls { display: flex; align-items: center; gap: 8px; }
         .qty-btn { width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); cursor: pointer; font-weight: bold; }
         .qty-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
@@ -220,7 +188,7 @@
         .grand-total-row { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #fdba74; }
         .grand-total-row span:first-child { font-weight: 700; color: var(--dark); font-size: 1.1rem; }
         .grand-total-val { font-size: 1.6rem; font-weight: 800; color: #c2410c; }
-
+        
         .btn-checkout {
             background: var(--dark); color: white; border: none; padding: 14px; width: 100%;
             border-radius: 12px; font-weight: 700; margin-top: 12px; cursor: pointer; font-size: 1.05rem;
@@ -229,7 +197,7 @@
         .btn-checkout:hover { background: #0f172a; }
 
         /* Other Views (History, Vouchers, Settings) */
-        .sub-container { max-width: 960px; margin: 0 auto; }
+        .sub-container { max-width: 900px; margin: 0 auto; }
         .sales-summary-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -387,9 +355,8 @@
         .report-card { background: white; padding: 16px; border-radius: 14px; border: 1px solid var(--border); border-left: 4px solid var(--primary); }
         .report-card.has-due { border-left-color: var(--danger); }
         .card-actions-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
-
-        .pdf-list { display: flex; flex-direction: column; gap: 12px; }
-        .pdf-item { display: flex; align-items: center; justify-content: space-between; background: white; padding: 16px; border-radius: 14px; border: 1px solid var(--border); gap: 12px; flex-wrap: wrap; }
+        
+        .pdf-item { display: flex; align-items: center; justify-content: space-between; background: white; padding: 16px; border-radius: 14px; border: 1px solid var(--border); }
         .pdf-actions { display: flex; gap: 8px; }
         .pdf-btn { padding: 7px 10px; border-radius: 8px; border: none; cursor: pointer; font-size: 0.82rem; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
         .btn-view { background: #e0f2fe; color: #0284c7; }
@@ -399,43 +366,6 @@
         .settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
         .setting-card { background: white; padding: 24px; border-radius: 16px; border: 1px solid var(--border); }
         .setting-card h4 { margin-bottom: 16px; color: var(--dark); font-size: 1.1rem; display: flex; align-items: center; gap: 8px; }
-
-        /* QR Upload Cards in Settings */
-        .qr-upload-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-            margin-top: 10px;
-        }
-        .qr-upload-box {
-            border: 1.5px dashed var(--border);
-            border-radius: 12px;
-            padding: 10px;
-            text-align: center;
-            background: var(--bg);
-        }
-        .qr-upload-box b {
-            display: block;
-            font-size: 0.82rem;
-            color: var(--dark);
-            margin-bottom: 6px;
-        }
-        .qr-preview-thumb {
-            width: 82px;
-            height: 82px;
-            object-fit: contain;
-            background: #fff;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 3px;
-            margin: 0 auto 8px auto;
-            display: block;
-        }
-        .qr-btn-group {
-            display: flex;
-            justify-content: center;
-            gap: 6px;
-        }
 
         /* Inline Item Price Edit Rows in Settings */
         .edit-item-row {
@@ -473,45 +403,11 @@
         .voucher-modal { background: white; width: 100%; max-width: 400px; max-height: 92vh; border-radius: 20px; position: relative; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); }
         .close-v { position: absolute; top: 10px; right: 16px; font-size: 28px; color: var(--muted); cursor: pointer; z-index: 10; line-height: 1; }
         .close-v:hover { color: var(--dark); }
-
+        
         #vCaptureWrapper { overflow-y: auto; padding: 25px 20px; background: #fff; }
         #vCapture { font-family: 'Courier New', Courier, monospace; color: #000; background: #fff; width: 100%; }
         .v-header { text-align: center; border-bottom: 2px dashed #000; padding-bottom: 12px; margin-bottom: 12px; }
         .v-logo { width: 65px; height: 65px; border-radius: 50%; border: 2px solid #000; margin-bottom: 6px; object-fit: cover; }
-
-        /* Voucher Bottom QR Layout */
-        .v-qr-section {
-            margin-top: 12px;
-            padding-top: 10px;
-            border-top: 1px dashed #000;
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            gap: 14px;
-            text-align: center;
-        }
-        .v-qr-card {
-            flex: 1;
-            max-width: 135px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        .v-qr-img {
-            width: 96px;
-            height: 96px;
-            object-fit: contain;
-            border: 1px solid #000;
-            padding: 3px;
-            background: #fff;
-        }
-        .v-qr-caption {
-            font-size: 10px;
-            font-weight: 700;
-            margin-top: 4px;
-            line-height: 1.25;
-            color: #000;
-        }
 
         .voucher-actions { padding: 14px; background: var(--bg); border-top: 1px solid var(--border); display: flex; gap: 10px; }
         .v-act-btn { flex: 1; padding: 12px; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 0.95rem; }
@@ -577,7 +473,7 @@
             @page { margin: 0; size: auto; }
             body { background: white !important; margin: 0 !important; padding: 0 !important; height: auto !important; overflow: visible !important; }
             header, .main-wrapper, .top-nav, .close-v, .voucher-actions, #actionOverlay { display: none !important; }
-
+            
             .overlay {
                 display: block !important;
                 position: static !important;
@@ -629,7 +525,7 @@
                 <input type="text" id="itemName" list="items" placeholder="ပစ္စည်းအမည် ရွေးပါ သို့မဟုတ် ရိုက်ထည့်ပါ..." oninput="autoPrice()" onkeypress="handleEnter(event)">
                 <datalist id="items"></datalist>
             </div>
-
+            
             <div class="form-row">
                 <div class="form-group" style="flex: 2;">
                     <label>တစ်ခုနှုန်း (KS)</label>
@@ -640,7 +536,7 @@
                     <input type="number" id="itemQty" value="1" min="1" onkeypress="handleEnter(event)">
                 </div>
             </div>
-
+            
             <button class="btn-add" onclick="addToCart()"><i class="fas fa-cart-plus"></i> ဘောင်ချာထဲထည့်မည်</button>
 
             <hr style="border: none; border-top: 1px solid var(--border); margin: 20px 0;">
@@ -649,8 +545,7 @@
             <div class="form-row">
                 <div class="form-group" style="margin-bottom: 0;">
                     <label>ဝယ်ယူသူအမည်</label>
-                    <input type="text" id="custName" autocomplete="off" placeholder="ဥပမာ - ဦးမင်း" oninput="onCustNameInput()" onfocus="onCustNameInput()">
-                    <div id="custSuggestList" class="cust-suggest-list"></div>
+                    <input type="text" id="custName" placeholder="ဥပမာ - ဦးမင်း" oninput="refreshCustomerPointUI()">
                 </div>
                 <div class="form-group" style="margin-bottom: 0;">
                     <label>ဖုန်းနံပါတ်</label>
@@ -659,10 +554,7 @@
             </div>
 
             <div id="custPointBar" class="point-helper" style="display:none;">
-                <div>
-                    <div>လက်ရှိ Point: <b id="custAvailPoints">0</b> pts (<span id="custMaxDisc">0</span> KS လျှော့နိုင်)</div>
-                    <small id="custCarryInfo" style="color:var(--dark); font-size:0.75rem;"></small>
-                </div>
+                <span>လက်ရှိ Point: <b id="custAvailPoints">0</b> pts (<span id="custMaxDisc">0</span> KS လျှော့နိုင်)</span>
                 <button type="button" class="btn-use-point" onclick="applyMaxCustomerPoints()">Point အကုန်သုံးမည်</button>
             </div>
 
@@ -815,125 +707,141 @@
         </div>
 
         <div class="customer-board">
-            <h4><i class="fas fa-users" style="color:var(--primary);"></i> Point ရရှိသူ ဝယ်ယူသူစာရင်း (အဝယ်အများဆုံး အစဉ်လိုက်)</h4>
+            <h4><i class="fas fa-crown" style="color:#f59e0b;"></i> အဝယ်အများဆုံး Customer များနှင့် Point မှတ်တမ်း</h4>
             <div class="customer-table-wrap">
                 <table class="customer-table">
                     <thead>
                         <tr>
-                            <th>စဉ်</th>
-                            <th>ဝယ်ယူသူ</th>
-                            <th>ဖုန်းနံပါတ်</th>
-                            <th>ဝယ်ယူမှုအကြိမ်</th>
-                            <th>စုစုပေါင်းသုံးငွေ</th>
-                            <th>လက်ကျန် Point</th>
-                            <th>ကြည့်ရန်</th>
+                            <th>#</th>
+                            <th>ဝယ်ယူသူ / ဖုန်း</th>
+                            <th>အကြိမ်ရေ</th>
+                            <th>စုစုပေါင်း ဝယ်ယူငွေ</th>
+                            <th>လက်ရှိ Point</th>
+                            <th>မှတ်တမ်း</th>
                         </tr>
                     </thead>
-                    <tbody id="customerListBody"></tbody>
+                    <tbody id="topCustomersBody"></tbody>
                 </table>
             </div>
         </div>
 
-        <div class="monthly-breakdown-board">
-            <h4><i class="fas fa-history" style="color:var(--dark);"></i> နေ့စဉ် အရောင်းဘောင်ချာများ</h4>
-            <div id="historyCards" class="grid-cards"></div>
-        </div>
+        <div id="historyList" class="grid-cards"></div>
     </div>
 
     <!-- 3. VOUCHERS VIEW -->
     <div id="pdfView" class="sub-container hidden">
-        <div class="board-header">
-            <div style="font-weight:700; color:var(--dark); font-size:1.05rem;"><i class="fas fa-receipt" style="color:var(--primary);"></i> သိမ်းဆည်းထားသော Voucher များ</div>
-            <input type="text" id="voucherSearch" placeholder="ဘောင်ချာနံပါတ် သို့မဟုတ် ဝယ်ယူသူ ရှာရန်..." oninput="renderVoucherList()" style="max-width:280px; padding:8px 12px; font-size:0.88rem;">
-        </div>
-        <div id="pdfList" class="pdf-list"></div>
+        <h3 style="margin-bottom: 16px; color: var(--dark);"><i class="fas fa-folder-open" style="color:var(--primary);"></i> သိမ်းဆည်းထားသော Voucher များ</h3>
+        <div id="pdfList" class="grid-cards"></div>
     </div>
 
     <!-- 4. SETTINGS VIEW -->
     <div id="settingsView" class="sub-container hidden">
         <div class="settings-grid">
             <div class="setting-card">
-                <h4><i class="fas fa-store" style="color:var(--primary);"></i> ဆိုင်အချက်အလက်နှင့် Point စနစ်</h4>
-                <div class="form-group">
-                    <label>ဆိုင်အမည်</label>
-                    <input type="text" id="setShopName">
-                </div>
-                <div class="form-group">
-                    <label>လိပ်စာ</label>
-                    <input type="text" id="setShopAddr">
-                </div>
-                <div class="form-group">
-                    <label>ဖုန်းနံပါတ်</label>
-                    <input type="text" id="setShopPhone">
-                </div>
-                <div class="form-row">
-                    <div class="form-group" style="margin-bottom:0;">
-                        <label>Point ရရှိမှုနှုန်း (စုစုပေါင်း ဘယ်နှစ်ကျပ်ပြည့်တိုင်း 1 pt)</label>
-                        <input type="number" id="setPointUnit" min="100" step="100">
-                    </div>
-                    <div class="form-group" style="margin-bottom:0;">
-                        <label>1 Point တန်ဖိုး (KS)</label>
-                        <input type="number" id="setPointVal" min="1" step="1">
-                    </div>
-                </div>
-                <button class="btn-add" style="margin-top:14px;" onclick="saveShopSettings()"><i class="fas fa-save"></i> ဆက်တင် သိမ်းဆည်းမည်</button>
+                <h4><i class="fas fa-store" style="color:var(--primary);"></i> ဆိုင်အချက်အလက် ပြင်ဆင်ရန်</h4>
+                <div class="form-group"><label>ဆိုင်အမည်</label><input type="text" id="setShopName"></div>
+                <div class="form-group"><label>လိပ်စာ</label><input type="text" id="setShopAddress"></div>
+                <div class="form-group"><label>ဖုန်းနံပါတ်</label><input type="text" id="setShopPhone"></div>
+                <div class="form-group"><label>ကျေးဇူးတင်စကား (Voucher အောက်ခြေ)</label><input type="text" id="setThanksMsg"></div>
+                <button type="button" class="btn-add" onclick="saveShopSettings()"><i class="fas fa-save"></i> ပြောင်းလဲမှုများ သိမ်းမည်</button>
 
-                <hr style="border:none; border-top:1px solid var(--border); margin:20px 0;">
-                <h4><i class="fas fa-qrcode" style="color:var(--primary);"></i> ဘောင်ချာအောက်ခြေ QR ပုံများ</h4>
-                <small style="color:var(--muted); display:block; margin-bottom:8px;">
-                    Cash ဖြင့်ရှင်းလျှင် <b>ဆက်သွယ်ရန် QR</b> တစ်ခုတည်း အလယ်တွင်ပြပါမည်။ အခြား Payment ဖြင့်ရှင်းလျှင် <b>Payment QR</b> နှင့် <b>ဆက်သွယ်ရန် QR</b> နှစ်ခုယှဉ်ပြပါမည်။
-                </small>
-                <div class="qr-upload-grid" id="qrUploadGrid"></div>
-                <input type="file" id="qrFileInput" accept="image/*" style="display:none;" onchange="handleQRFileSelected(event)">
-
-                <hr style="border:none; border-top:1px solid var(--border); margin:20px 0;">
-                <h4><i class="fas fa-database" style="color:#2563eb;"></i> Data Backup & Restore</h4>
+                <hr style="border: none; border-top: 1px solid var(--border); margin: 18px 0 14px;">
+                <h4 style="margin-bottom: 8px; font-size: 1rem;"><i class="fas fa-database" style="color:var(--primary);"></i> Data Backup / Restore</h4>
+                <p style="font-size: 0.8rem; color: var(--muted); margin-bottom: 10px;">မှတ်တမ်းများ မပျောက်စေရန် ဖိုင်သိမ်းထားနိုင်ပြီး လိုအပ်လျှင် ပြန်သွင်းနိုင်ပါသည်။</p>
                 <div class="backup-actions">
-                    <button type="button" class="btn-backup" onclick="exportBackupJSON()"><i class="fas fa-file-export"></i> Backup (JSON)</button>
-                    <button type="button" class="btn-restore" onclick="document.getElementById('restoreFileInput').click()"><i class="fas fa-file-import"></i> Restore</button>
-                    <input type="file" id="restoreFileInput" accept=".json,application/json" style="display:none;" onchange="importBackupJSON(event)">
+                    <button type="button" class="btn-backup" onclick="exportBackup()"><i class="fas fa-file-export"></i> Backup သိမ်းမည်</button>
+                    <button type="button" class="btn-restore" onclick="document.getElementById('restoreFileInput').click()"><i class="fas fa-file-import"></i> Restore ပြန်သွင်းမည်</button>
                 </div>
+                <input type="file" id="restoreFileInput" accept=".json,application/json" style="display:none;" onchange="importBackup(event)">
             </div>
 
             <div class="setting-card">
-                <h4><i class="fas fa-tags" style="color:var(--primary);"></i> ပစ္စည်းစာရင်းနှင့် စျေးနှုန်းများ</h4>
+                <h4><i class="fas fa-tags" style="color:var(--primary);"></i> ပစ္စည်းနှင့် စျေးနှုန်းများ စီမံရန်</h4>
                 <div class="form-row">
-                    <div class="form-group" style="flex:2; margin-bottom:0;">
-                        <label>ပစ္စည်းအမည်သစ်</label>
-                        <input type="text" id="newItemName" placeholder="ဥပမာ - A4 Print (Color)">
+                    <div class="form-group" style="flex:2;"><label>ပစ္စည်းအမည်</label><input type="text" id="newIName" placeholder="ဥပမာ - Laminate A4"></div>
+                    <div class="form-group" style="flex:1;"><label>စျေးနှုန်း</label><input type="number" id="newIPrice" placeholder="500"></div>
+                </div>
+                <button type="button" class="btn-add" onclick="saveNewItem()"><i class="fas fa-plus"></i> ပစ္စည်းအသစ် ထည့်မည်</button>
+                <div id="manageItemsList" style="margin-top:16px; max-height: 340px; overflow-y: auto;"></div>
+            </div>
+
+            <div class="setting-card" style="grid-column: 1 / -1;">
+                <h4><i class="fas fa-award" style="color:var(--primary);"></i> Point ရရှိနှုန်းနှင့် လျှော့ဈေးနှုန်းထား သတ်မှတ်ရန်</h4>
+                <div class="form-row">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label>ဘယ်နှစ်ကျပ်ဖိုး ဝယ်လျှင် 1 Point ရမလဲ (KS)</label>
+                        <input type="number" id="setPointEarnStep" min="1" placeholder="1000">
                     </div>
-                    <div class="form-group" style="flex:1; margin-bottom:0;">
-                        <label>စျေးနှုန်း (KS)</label>
-                        <input type="number" id="newItemPrice" value="0">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label>1 Point လျှင် ဘယ်နှစ်ကျပ် လျှော့ပေးမလဲ (KS)</label>
+                        <input type="number" id="setPointValueKs" min="1" placeholder="100">
                     </div>
                 </div>
-                <button class="btn-add" style="margin-top:10px; margin-bottom:16px;" onclick="addNewCatalogItem()"><i class="fas fa-plus"></i> ပစ္စည်းအသစ် ထည့်မည်</button>
-
-                <div id="catalogEditorList"></div>
+                <p id="pointRatePreview" style="font-size: 0.82rem; color: var(--muted); margin: 10px 0 12px;"></p>
+                <button type="button" class="btn-add" onclick="savePointSettings()"><i class="fas fa-save"></i> Point နှုန်းထား သိမ်းမည်</button>
             </div>
         </div>
     </div>
 </div>
 
-<!-- VOUCHER PREVIEW MODAL -->
-<div id="voucherOverlay" class="overlay" onclick="if(event.target===this) closeVoucher()">
-    <div class="voucher-modal">
+<!-- VOUCHER PRINT & PREVIEW MODAL -->
+<div id="vOverlay" class="overlay" onclick="closeVoucherIfOutside(event)">
+    <div class="voucher-modal" onclick="event.stopPropagation()">
         <span class="close-v" onclick="closeVoucher()">&times;</span>
         <div id="vCaptureWrapper">
-            <div id="vCapture"></div>
+            <div id="vCapture">
+                <div class="v-header">
+                    <img id="vLogoImg" class="v-logo" src="443.png" onerror="this.style.display='none'">
+                    <h2 id="vShopName" style="font-size: 18px; margin-bottom: 4px;"></h2>
+                    <p id="vShopInfo" style="font-size:11px; line-height: 1.4;"></p>
+                </div>
+                <div id="vCustInfo" style="font-size:11px; margin-bottom:8px; display:none; border-bottom:1px dashed #000; padding-bottom:6px;">
+                    Customer: <b id="vnName"></b> | Ph: <b id="vnPhone"></b>
+                </div>
+                <div style="font-size:11px; display:flex; justify-content: space-between; margin-bottom: 6px;">
+                    <span id="vnNo" style="font-weight:bold;"></span>
+                    <span id="vdDate"></span>
+                </div>
+                <table style="width:100%; border-collapse: collapse; font-size:12px; margin:10px 0;">
+                    <thead>
+                        <tr style="border-top: 1px solid #000; border-bottom: 1px solid #000;">
+                            <th align="left" style="padding: 5px 0;">Item</th>
+                            <th align="center" style="padding: 5px 0;">Qty</th>
+                            <th align="right" style="padding: 5px 0;">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody id="vtBody"></tbody>
+                </table>
+                <div style="text-align:right; font-size: 12px; line-height:1.7; border-top:1px solid #000; padding-top:8px;">
+                    Subtotal: <span id="vsSub">0</span> KS<br>
+                    Extra/Disc: <span id="vedExtra">0</span> KS<br>
+                    <div style="font-size:16px; font-weight:bold; margin: 4px 0; border-top: 1px dashed #000; padding-top: 4px;">
+                        TOTAL: <span id="vgGrand">0</span> KS
+                    </div>
+                    Payment: <b id="vpPay"></b> (<span id="vpStatusText">Paid</span>)<br>
+                    <span id="vDueLine" style="display:none; font-weight:bold;">Due Credit: <span id="vpDue">0</span> KS</span>
+                </div>
+                <div id="vQRBox" style="text-align:center; margin-top:12px; display:none; border-top:1px dashed #000; padding-top:10px;">
+                    <p id="vQRLabel" style="font-size:11px; margin-bottom:5px; font-weight: bold;"></p>
+                    <img id="vQRImg" style="width:120px; height:120px; object-fit: contain; border: 1px solid #ddd; padding: 4px;">
+                </div>
+                <div style="text-align:center; margin-top:15px; border-top:1px dashed #000; padding-top:8px;">
+                    <p id="vThanksText" style="font-size:11px; font-weight:bold;"></p>
+                </div>
+            </div>
         </div>
         <div class="voucher-actions">
-            <button type="button" class="v-act-btn btn-direct-print" onclick="window.print()"><i class="fas fa-print"></i> Print</button>
-            <button type="button" class="v-act-btn btn-pdf-download" onclick="downloadVoucherPDF()"><i class="fas fa-file-pdf"></i> PDF</button>
+            <button class="v-act-btn btn-direct-print" onclick="triggerPrint()"><i class="fas fa-print"></i> Print ထုတ်မည်</button>
+            <button class="v-act-btn btn-pdf-download" onclick="downloadPDF()"><i class="fas fa-file-pdf"></i> PDF သိမ်းမည်</button>
         </div>
     </div>
 </div>
 
 <!-- ACTION MODAL (Edit Voucher / Customer Detail / Daily Closing) -->
-<div id="actionOverlay" class="overlay" onclick="if(event.target===this) closeActionModal()">
-    <div class="action-modal-box">
+<div id="actionOverlay" class="overlay" onclick="closeActionModalIfOutside(event)">
+    <div class="action-modal-box" onclick="event.stopPropagation()">
         <div class="action-modal-header">
-            <h3 id="actionModalTitle">အသေးစိတ်</h3>
+            <h3 id="actionModalTitle">မှတ်တမ်း</h3>
             <span class="close-v" style="position:static; font-size:24px;" onclick="closeActionModal()">&times;</span>
         </div>
         <div id="actionModalBody" class="action-modal-body"></div>
@@ -944,872 +852,680 @@
 </div>
 
 <script>
-    const STORAGE_KEYS = {
-        vouchers: 'min_pos_vouchers_v1',
-        catalog: 'min_pos_catalog_v1',
-        settings: 'min_pos_settings_v1',
-        customers: 'min_pos_customers_v1'
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js').catch(err => console.log('SW Error:', err));
+    }
+
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        document.getElementById('btnInstall').style.display = 'block';
+    });
+
+    function installApp() {
+        if (deferredPrompt) {
+            deferredPrompt.prompt();
+            deferredPrompt.userChoice.then((choiceResult) => {
+                if (choiceResult.outcome === 'accepted') {
+                    document.getElementById('btnInstall').style.display = 'none';
+                }
+                deferredPrompt = null;
+            });
+        }
+    }
+
+    const DEFAULT_POINT_SETTINGS = {
+        earnStepKs: 1000,
+        valueKs: 100
     };
 
-    const DEFAULT_CATALOG = [
-        { name: 'A4 Copy (B/W)', price: 50 },
-        { name: 'A4 Print (B/W)', price: 100 },
-        { name: 'A4 Print (Color)', price: 300 },
-        { name: 'Lamination (A4)', price: 500 },
-        { name: 'Photo Print (4R)', price: 600 },
-        { name: 'Binding', price: 1500 }
+    let cart = [];
+    let items = JSON.parse(localStorage.getItem('min_items')) || [
+        {name: "A4 တစ်ဖက်", price: 100},
+        {name: "A4 နှစ်ဖက်", price: 200},
+        {name: "A4 Color", price: 500},
+        {name: "Legal တစ်ဖက်", price: 300},
+        {name: "Legal နှစ်ဖက်", price: 500}
     ];
 
-    const DEFAULT_SETTINGS = {
-        shopName: 'Min Copy & Print',
-        shopAddr: 'Yangon, Myanmar',
-        shopPhone: '09-000000000',
-        pointUnit: 5000,
-        pointVal: 100,
-        paymentMethods: ['Cash', 'KBZPay', 'WavePay', 'AYA Pay', 'CB Pay'],
-        qrImages: {
-            Contact: '',
-            KBZPay: '',
-            WavePay: '',
-            'AYA Pay': '',
-            'CB Pay': ''
-        }
+    let shopSettings = JSON.parse(localStorage.getItem('min_shop_settings')) || {
+        name: "Min Copy & Print",
+        address: "လှိုင်မြို့နယ်",
+        phone: "09964563388",
+        thanks: "အားပေးမှုကို အထူးကျေးဇူးတင်ရှိပါသည်။"
     };
 
-    let catalog = loadJSON(STORAGE_KEYS.catalog, DEFAULT_CATALOG);
-    const loadedSettings = loadJSON(STORAGE_KEYS.settings, {});
-    let settings = {
-        ...DEFAULT_SETTINGS,
-        ...loadedSettings,
-        qrImages: { ...DEFAULT_SETTINGS.qrImages, ...(loadedSettings.qrImages || {}) }
-    };
-    let vouchers = loadJSON(STORAGE_KEYS.vouchers, []);
-    let customers = loadJSON(STORAGE_KEYS.customers, {});
-    let cart = [];
-    let currentViewedVoucherId = null;
-    let deferredInstallPrompt = null;
-    let pendingQRUploadKey = null;
+    let pointSettings = JSON.parse(localStorage.getItem('min_point_settings')) || { ...DEFAULT_POINT_SETTINGS };
 
-    function loadJSON(key, fallback) {
-        try {
-            const raw = localStorage.getItem(key);
-            return raw ? JSON.parse(raw) : structuredClone(fallback);
-        } catch (e) {
-            return structuredClone(fallback);
+    const payMethods = [
+        { name: "Cash", qr: "" },
+        { name: "KPay", qr: "kpay.jpg" },
+        { name: "WavePay", qr: "wavepay.jpg" },
+        { name: "AYA Pay", qr: "ayapay.jpg" },
+        { name: "MM QR", qr: "cbpay.jpg" }
+    ];
+
+    let history = JSON.parse(localStorage.getItem('min_history')) || [];
+    let customersData = JSON.parse(localStorage.getItem('min_customers')) || {};
+    let vCount = parseInt(localStorage.getItem('min_vcount')) || 1;
+    let currentVoucherNo = "";
+    let isNewSale = false;
+
+    function getVoucherCollectedAmount(h) {
+        const total = Number(h.total) || 0;
+        if (h.dueAmt === undefined || h.dueAmt === null) {
+            return total;
+        }
+        const due = Math.max(0, Number(h.dueAmt) || 0);
+        return Math.max(0, total - due);
+    }
+
+    function getVoucherDueAmount(h) {
+        if (h.dueAmt === undefined || h.dueAmt === null) {
+            return 0;
+        }
+        return Math.max(0, Number(h.dueAmt) || 0);
+    }
+
+    function getEarnStepKs() {
+        const val = parseInt(pointSettings.earnStepKs, 10);
+        return (!isNaN(val) && val > 0) ? val : DEFAULT_POINT_SETTINGS.earnStepKs;
+    }
+
+    function getPointValueKs() {
+        const val = parseInt(pointSettings.valueKs, 10);
+        return (!isNaN(val) && val > 0) ? val : DEFAULT_POINT_SETTINGS.valueKs;
+    }
+
+    function recalculateCustomersFromHistory() {
+        const rebuilt = {};
+        const stepKs = getEarnStepKs();
+        const chronological = [...history].reverse();
+
+        chronological.forEach(h => {
+            const cName = (h.cName || '').trim();
+            const cPhone = (h.cPhone || '').trim();
+            const key = getCustomerKey(cName, cPhone);
+            if (!key) return;
+
+            const totalAmt = Math.max(0, Number(h.total) || 0);
+            const earned = Math.floor(totalAmt / stepKs);
+
+            if (!rebuilt[key]) {
+                rebuilt[key] = {
+                    name: cName || 'Customer',
+                    phone: cPhone || '',
+                    orders: 0,
+                    totalSpent: 0,
+                    points: 0
+                };
+            }
+
+            const prevPts = rebuilt[key].points || 0;
+            const requestedUsed = Math.max(0, parseInt(h.usedPoints, 10) || 0);
+            const actualUsed = Math.min(prevPts, requestedUsed);
+
+            h.usedPoints = actualUsed;
+            h.earnedPoints = earned;
+
+            rebuilt[key].name = cName || rebuilt[key].name;
+            rebuilt[key].phone = cPhone || rebuilt[key].phone;
+            rebuilt[key].orders += 1;
+            rebuilt[key].totalSpent += totalAmt;
+            rebuilt[key].points = Math.max(0, prevPts - actualUsed + earned);
+        });
+
+        customersData = rebuilt;
+        localStorage.setItem('min_customers', JSON.stringify(customersData));
+        localStorage.setItem('min_history', JSON.stringify(history));
+    }
+
+    function applyPointRateLabels() {
+        const step = getEarnStepKs();
+        const valKs = getPointValueKs();
+
+        const redeemLabel = document.getElementById('redeemPointsLabel');
+        if (redeemLabel) {
+            redeemLabel.innerText = `Point သုံးပြီး လျှော့မည့် Point အရေအတွက် (1 pt = ${valKs.toLocaleString()} KS)`;
+        }
+
+        const preview = document.getElementById('pointRatePreview');
+        if (preview) {
+            preview.innerText = `လက်ရှိသတ်မှတ်ချက် - ဝယ်ယူငွေ ${step.toLocaleString()} KS တိုင်း 1 Point ရရှိပြီး၊ 1 Point လျှင် ${valKs.toLocaleString()} KS လျှော့ပေးပါမည်။`;
         }
     }
 
-    function saveAll() {
-        localStorage.setItem(STORAGE_KEYS.catalog, JSON.stringify(catalog));
-        localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(settings));
-        localStorage.setItem(STORAGE_KEYS.vouchers, JSON.stringify(vouchers));
-        localStorage.setItem(STORAGE_KEYS.customers, JSON.stringify(customers));
+    function savePointSettings() {
+        const stepInput = document.getElementById('setPointEarnStep');
+        const valInput = document.getElementById('setPointValueKs');
+        if (!stepInput || !valInput) return;
+
+        const newStep = parseInt(stepInput.value, 10);
+        const newVal = parseInt(valInput.value, 10);
+
+        if (isNaN(newStep) || newStep <= 0) {
+            alert("Point ရရှိမည့် ငွေပမာဏကို 0 ထက်ကြီးတဲ့ ဂဏန်းမှန် ထည့်ပေးပါ။");
+            stepInput.focus();
+            return;
+        }
+        if (isNaN(newVal) || newVal <= 0) {
+            alert("1 Point လျှော့ပေးမည့် ငွေပမာဏကို 0 ထက်ကြီးတဲ့ ဂဏန်းမှန် ထည့်ပေးပါ။");
+            valInput.focus();
+            return;
+        }
+
+        pointSettings = { earnStepKs: newStep, valueKs: newVal };
+        localStorage.setItem('min_point_settings', JSON.stringify(pointSettings));
+
+        recalculateCustomersFromHistory();
+        applyPointRateLabels();
+        refreshCustomerPointUI();
+        onRedeemPointsChange();
+        alert(`Point နှုန်းထား (${newStep.toLocaleString()} KS = 1 pt, 1 pt = ${newVal.toLocaleString()} KS) သိမ်းဆည်းပြီးပါပြီ။`);
     }
 
-    function formatKS(num) {
-        return Number(num || 0).toLocaleString('en-US');
+    function switchTab(tab) {
+        document.getElementById('posView').classList.add('hidden');
+        document.getElementById('historyView').classList.add('hidden');
+        document.getElementById('pdfView').classList.add('hidden');
+        document.getElementById('settingsView').classList.add('hidden');
+        
+        document.querySelectorAll('.nav-tab').forEach(n => n.classList.remove('active'));
+        document.getElementById(tab + 'View').classList.remove('hidden');
+        
+        const navIdx = {pos:0, history:1, pdf:2, settings:3}[tab];
+        document.querySelectorAll('.nav-tab')[navIdx].classList.add('active');
+        
+        if(tab === 'history') renderHistory();
+        if(tab === 'pdf') renderPdfList();
+        if(tab === 'settings') renderSettings();
+        if(tab === 'pos') initPOS();
     }
 
-    function escapeHTML(str) {
-        return String(str || '').replace(/[&<>"']/g, m => ({
-            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-        }[m]));
+    function saveShopSettings() {
+        shopSettings.name = document.getElementById('setShopName').value.trim() || "Min Copy & Print";
+        shopSettings.address = document.getElementById('setShopAddress').value.trim();
+        shopSettings.phone = document.getElementById('setShopPhone').value.trim();
+        shopSettings.thanks = document.getElementById('setThanksMsg').value.trim() || "အားပေးမှုကို အထူးကျေးဇူးတင်ရှိပါသည်။";
+        localStorage.setItem('min_shop_settings', JSON.stringify(shopSettings));
+        applyShopSettings();
+        alert("ဆိုင်အချက်အလက်များ သိမ်းဆည်းပြီးပါပြီ။");
+    }
+
+    function applyShopSettings() {
+        document.getElementById('headerShopName').innerText = shopSettings.name;
+        document.getElementById('vShopName').innerText = shopSettings.name;
+        document.getElementById('vShopInfo').innerText = `${shopSettings.address}။ ဖုန်း-${shopSettings.phone}`;
+        document.getElementById('vThanksText').innerText = shopSettings.thanks;
+    }
+
+    function exportBackup() {
+        const backupPayload = {
+            app: "Min Copy & Print POS",
+            exportedAt: new Date().toISOString(),
+            items: items,
+            shopSettings: shopSettings,
+            pointSettings: pointSettings,
+            history: history,
+            customersData: customersData,
+            vCount: vCount
+        };
+        const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        const dateStamp = new Date().toISOString().slice(0, 10);
+        a.href = url;
+        a.download = `min-pos-backup-${dateStamp}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+
+    function importBackup(event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const parsed = JSON.parse(e.target.result);
+                if (!parsed || !Array.isArray(parsed.history) || !Array.isArray(parsed.items)) {
+                    alert("မှန်ကန်သော Backup ဖိုင် မဟုတ်ပါ။");
+                    return;
+                }
+                if (!confirm("လက်ရှိ Data များကို Backup ဖိုင်ထဲက Data များဖြင့် အစားထိုးမှာ သေချာပါသလား?")) {
+                    return;
+                }
+
+                items = parsed.items;
+                history = parsed.history;
+                if (parsed.shopSettings && typeof parsed.shopSettings === "object") {
+                    shopSettings = { ...shopSettings, ...parsed.shopSettings };
+                }
+                if (parsed.pointSettings && typeof parsed.pointSettings === "object") {
+                    pointSettings = { ...DEFAULT_POINT_SETTINGS, ...parsed.pointSettings };
+                }
+                const nextCount = parseInt(parsed.vCount, 10);
+                vCount = (!isNaN(nextCount) && nextCount > 0) ? nextCount : (history.length + 1);
+
+                localStorage.setItem("min_items", JSON.stringify(items));
+                localStorage.setItem("min_shop_settings", JSON.stringify(shopSettings));
+                localStorage.setItem("min_point_settings", JSON.stringify(pointSettings));
+                localStorage.setItem("min_vcount", vCount.toString());
+                recalculateCustomersFromHistory();
+
+                applyShopSettings();
+                applyPointRateLabels();
+                renderSettings();
+                initPOS();
+                alert("Backup Data များကို အောင်မြင်စွာ ပြန်သွင်းပြီးပါပြီ။");
+            } catch (err) {
+                console.error(err);
+                alert("Backup ဖိုင်ကို ဖတ်၍မရပါ။ ဖိုင်ပျက်စီးနေနိုင်ပါသည်။");
+            } finally {
+                event.target.value = "";
+            }
+        };
+        reader.readAsText(file);
     }
 
     function getCustomerKey(name, phone) {
-        const cleanPhone = (phone || '').trim();
         const cleanName = (name || '').trim();
-        if (cleanPhone) return `phone:${cleanPhone}`;
-        if (cleanName) return `name:${cleanName.toLowerCase()}`;
-        return null;
-    }
-
-    function findExistingCustomer(name, phone) {
         const cleanPhone = (phone || '').trim();
-        const cleanName = (name || '').trim().toLowerCase();
-
-        if (cleanPhone && customers[`phone:${cleanPhone}`]) {
-            return { key: `phone:${cleanPhone}`, data: customers[`phone:${cleanPhone}`] };
-        }
-        if (cleanName && customers[`name:${cleanName}`]) {
-            return { key: `name:${cleanName}`, data: customers[`name:${cleanName}`] };
-        }
-        if (cleanName) {
-            for (const [k, c] of Object.entries(customers)) {
-                if ((c.name || '').trim().toLowerCase() === cleanName) {
-                    return { key: k, data: c };
-                }
-            }
-        }
-        if (cleanPhone) {
-            for (const [k, c] of Object.entries(customers)) {
-                if ((c.phone || '').trim() === cleanPhone) {
-                    return { key: k, data: c };
-                }
-            }
-        }
-        return null;
+        if (!cleanName && !cleanPhone) return '';
+        return `${cleanName.toLowerCase()}|${cleanPhone}`;
     }
 
-    function initApp() {
-        document.getElementById('headerShopName').textContent = settings.shopName;
-        renderCatalogUI();
-        renderPaymentMethods();
-        renderSettingsForm();
-        calc();
-        renderHistoryView();
-        renderVoucherList();
-
-        document.addEventListener('click', (e) => {
-            const box = document.getElementById('custSuggestList');
-            const inp = document.getElementById('custName');
-            if (box && inp && !box.contains(e.target) && e.target !== inp) {
-                box.style.display = 'none';
-            }
-        });
-    }
-
-    function switchTab(tabName) {
-        const tabs = ['pos', 'history', 'pdf', 'settings'];
-        document.querySelectorAll('.nav-tab').forEach((btn, idx) => {
-            btn.classList.toggle('active', tabs[idx] === tabName);
-        });
-        document.getElementById('posView').classList.toggle('hidden', tabName !== 'pos');
-        document.getElementById('historyView').classList.toggle('hidden', tabName !== 'history');
-        document.getElementById('pdfView').classList.toggle('hidden', tabName !== 'pdf');
-        document.getElementById('settingsView').classList.toggle('hidden', tabName !== 'settings');
-
-        if (tabName === 'history') renderHistoryView();
-        if (tabName === 'pdf') renderVoucherList();
-        if (tabName === 'settings') renderSettingsForm();
-    }
-
-    function renderCatalogUI() {
-        const qBox = document.getElementById('quickButtons');
-        const dl = document.getElementById('items');
-        qBox.innerHTML = '';
-        dl.innerHTML = '';
-
-        catalog.forEach(item => {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'q-btn';
-            btn.innerHTML = `<span class="q-name">${escapeHTML(item.name)}</span><span class="q-price">${formatKS(item.price)} KS</span>`;
-            btn.onclick = () => quickAddItem(item.name, item.price);
-            qBox.appendChild(btn);
-
-            const opt = document.createElement('option');
-            opt.value = item.name;
-            dl.appendChild(opt);
-        });
-    }
-
-    function renderPaymentMethods() {
-        const sel = document.getElementById('pMethod');
-        sel.innerHTML = '';
-        (settings.paymentMethods || DEFAULT_SETTINGS.paymentMethods).forEach(m => {
-            const opt = document.createElement('option');
-            opt.value = m;
-            opt.textContent = m;
-            sel.appendChild(opt);
-        });
-    }
-
-    function autoPrice() {
-        const nameVal = document.getElementById('itemName').value.trim().toLowerCase();
-        const found = catalog.find(c => c.name.toLowerCase() === nameVal);
-        if (found) document.getElementById('itemPrice').value = found.price;
-    }
-
-    function handleEnter(e) {
-        if (e.key === 'Enter') {
-            e.preventDefault();
-            addToCart();
-        }
-    }
-
-    function quickAddItem(name, price) {
-        addItemToCartData(name, Number(price) || 0, 1);
-    }
-
-    function addToCart() {
-        const name = document.getElementById('itemName').value.trim();
-        const price = Number(document.getElementById('itemPrice').value) || 0;
-        const qty = Math.max(1, Number(document.getElementById('itemQty').value) || 1);
-        if (!name) return alert('ပစ္စည်း သို့မဟုတ် ဝန်ဆောင်မှု အမည် ထည့်ပါ။');
-
-        addItemToCartData(name, price, qty);
-        document.getElementById('itemName').value = '';
-        document.getElementById('itemPrice').value = '0';
-        document.getElementById('itemQty').value = '1';
-        document.getElementById('itemName').focus();
-    }
-
-    function addItemToCartData(name, price, qty) {
-        const existing = cart.find(i => i.name === name && i.price === price);
-        if (existing) {
-            existing.qty += qty;
-        } else {
-            cart.push({ name, price, qty });
-        }
-        renderCart();
-        calc();
-    }
-
-    function updateQty(index, delta) {
-        if (!cart[index]) return;
-        cart[index].qty += delta;
-        if (cart[index].qty <= 0) cart.splice(index, 1);
-        renderCart();
-        calc();
-    }
-
-    function removeCartItem(index) {
-        cart.splice(index, 1);
-        renderCart();
-        calc();
-    }
-
-    function clearCart() {
-        cart = [];
-        document.getElementById('extra').value = '0';
-        document.getElementById('disc').value = '0';
-        document.getElementById('redeemPoints').value = '0';
-        document.getElementById('payStatus').value = 'Paid';
-        document.getElementById('paidInput').value = '0';
-        onPayStatusChange();
-        renderCart();
-        calc();
-    }
-
-    function renderCart() {
-        const container = document.getElementById('billContainer');
-        if (!cart.length) {
-            container.innerHTML = `<div class="empty-cart"><i class="fas fa-receipt fa-2x" style="margin-bottom:10px; opacity:0.3;"></i><br>ပစ္စည်းများ မထည့်ရသေးပါ</div>`;
-            return;
-        }
-        container.innerHTML = cart.map((item, i) => `
-            <div class="bill-item">
-                <div class="item-info">
-                    <b>${escapeHTML(item.name)}</b>
-                    <small>${formatKS(item.price)} KS × ${item.qty}</small>
-                </div>
-                <div class="qty-controls">
-                    <button type="button" class="qty-btn" onclick="updateQty(${i}, -1)">-</button>
-                    <span>${item.qty}</span>
-                    <button type="button" class="qty-btn" onclick="updateQty(${i}, 1)">+</button>
-                    <span class="item-total">${formatKS(item.price * item.qty)}</span>
-                    <i class="fas fa-trash trash-btn" onclick="removeCartItem(${i})"></i>
-                </div>
-            </div>
-        `).join('');
-    }
-
-    function onCustNameInput() {
-        const val = document.getElementById('custName').value.trim().toLowerCase();
-        const listEl = document.getElementById('custSuggestList');
-
-        const allCust = Object.entries(customers);
-        const matches = allCust.filter(([, c]) => {
-            const cName = (c.name || '').toLowerCase();
-            const cPhone = (c.phone || '').toLowerCase();
-            if (!val) return true;
-            return cName.startsWith(val) || cName.includes(val) || cPhone.includes(val);
-        }).sort((a, b) => (b[1].totalSpent || 0) - (a[1].totalSpent || 0));
-
-        if (!matches.length || !val) {
-            listEl.style.display = 'none';
-            refreshCustomerPointUI();
-            return;
-        }
-
-        listEl.innerHTML = matches.slice(0, 15).map(([key, c]) => `
-            <div class="cust-suggest-item" onclick="selectSuggestedCustomer('${encodeURIComponent(key)}')">
-                <div>
-                    <b>${escapeHTML(c.name)}</b>
-                    ${c.phone ? `<small style="color:var(--muted); margin-left:6px;">(${escapeHTML(c.phone)})</small>` : ''}
-                </div>
-                <span class="point-badge">${formatKS(c.points || 0)} pts</span>
-            </div>
-        `).join('');
-        listEl.style.display = 'block';
-        refreshCustomerPointUI();
-    }
-
-    function selectSuggestedCustomer(encodedKey) {
-        const key = decodeURIComponent(encodedKey);
-        const c = customers[key];
-        if (!c) return;
-        document.getElementById('custName').value = c.name || '';
-        if (c.phone) document.getElementById('custPhone').value = c.phone;
-        document.getElementById('custSuggestList').style.display = 'none';
-        refreshCustomerPointUI();
+    function getCustomerPoints(name, phone) {
+        const key = getCustomerKey(name, phone);
+        if (!key || !customersData[key]) return 0;
+        return Math.max(0, parseInt(customersData[key].points, 10) || 0);
     }
 
     function refreshCustomerPointUI() {
-        const name = document.getElementById('custName').value.trim();
-        const phone = document.getElementById('custPhone').value.trim();
-        const found = findExistingCustomer(name, phone);
+        const cName = document.getElementById('custName')?.value || '';
+        const cPhone = document.getElementById('custPhone')?.value || '';
+        const key = getCustomerKey(cName, cPhone);
         const bar = document.getElementById('custPointBar');
-        const label = document.getElementById('redeemPointsLabel');
-        const ptVal = Number(settings.pointVal) || 100;
-        const ptUnit = Math.max(100, Number(settings.pointUnit) || 5000);
-        label.textContent = `Point သုံးပြီး လျှော့မည့် Point အရေအတွက် (1 pt = ${formatKS(ptVal)} KS)`;
+        const redeemInput = document.getElementById('redeemPoints');
+        if (!bar || !redeemInput) return;
 
-        if (found) {
-            const c = found.data;
-            const pts = Number(c.points) || 0;
-            const carry = Number(c.pointCarryover) || 0;
-            if (pts > 0 || carry > 0) {
-                bar.style.display = 'flex';
-                document.getElementById('custAvailPoints').textContent = formatKS(pts);
-                document.getElementById('custMaxDisc').textContent = formatKS(pts * ptVal);
-                document.getElementById('custCarryInfo').textContent =
-                    `နောက်ထပ် 1 pt ရရန် စုစုပေါင်းငွေ ${formatKS(carry)} / ${formatKS(ptUnit)} KS စုပြီးသားရှိပါသည်`;
-            } else {
-                bar.style.display = 'none';
-            }
-        } else {
+        if (!key || !customersData[key]) {
             bar.style.display = 'none';
+            if (parseInt(redeemInput.value, 10) > 0) {
+                redeemInput.value = '0';
+                onRedeemPointsChange();
+            }
+            return;
         }
-        calc();
+
+        const availPts = Math.max(0, parseInt(customersData[key].points, 10) || 0);
+        const pointVal = getPointValueKs();
+        bar.style.display = 'flex';
+        document.getElementById('custAvailPoints').innerText = availPts.toLocaleString();
+        document.getElementById('custMaxDisc').innerText = (availPts * pointVal).toLocaleString();
     }
 
     function applyMaxCustomerPoints() {
-        const name = document.getElementById('custName').value.trim();
-        const phone = document.getElementById('custPhone').value.trim();
-        const found = findExistingCustomer(name, phone);
-        if (!found) return;
+        const cName = document.getElementById('custName')?.value || '';
+        const cPhone = document.getElementById('custPhone')?.value || '';
+        const availPts = getCustomerPoints(cName, cPhone);
+        const pointVal = getPointValueKs();
+        const sub = cart.reduce((x, i) => x + i.t, 0);
+        const extra = parseInt(document.getElementById('extra')?.value, 10) || 0;
+        const maxApplicableByBill = Math.floor(Math.max(0, sub + extra) / pointVal);
+        const usePts = Math.min(availPts, maxApplicableByBill);
 
-        const avail = Math.max(0, Number(found.data.points) || 0);
-        const ptVal = Math.max(1, Number(settings.pointVal) || 100);
-        const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-        const extra = Number(document.getElementById('extra').value) || 0;
-        const manualDisc = Number(document.getElementById('disc').value) || 0;
-        const maxRedeemableByTotal = Math.max(0, Math.floor((subtotal + extra - manualDisc) / ptVal));
-
-        document.getElementById('redeemPoints').value = Math.min(avail, maxRedeemableByTotal);
-        calc();
+        const redeemInput = document.getElementById('redeemPoints');
+        if (redeemInput) {
+            redeemInput.value = usePts;
+            onRedeemPointsChange();
+        }
     }
 
     function onRedeemPointsChange() {
-        const name = document.getElementById('custName').value.trim();
-        const phone = document.getElementById('custPhone').value.trim();
-        const found = findExistingCustomer(name, phone);
-        let pts = Math.max(0, Math.floor(Number(document.getElementById('redeemPoints').value) || 0));
-        if (found) {
-            pts = Math.min(pts, Math.max(0, Number(found.data.points) || 0));
+        const cName = document.getElementById('custName')?.value || '';
+        const cPhone = document.getElementById('custPhone')?.value || '';
+        const availPts = getCustomerPoints(cName, cPhone);
+        const redeemInput = document.getElementById('redeemPoints');
+        const discInput = document.getElementById('disc');
+        if (!redeemInput || !discInput) return;
+
+        let pts = parseInt(redeemInput.value, 10);
+        if (isNaN(pts) || pts < 0) pts = 0;
+        if (availPts > 0 && pts > availPts) {
+            pts = availPts;
+            redeemInput.value = pts;
         }
-        document.getElementById('redeemPoints').value = pts;
+
+        discInput.value = pts * getPointValueKs();
         calc();
     }
 
     function onPayStatusChange() {
-        const status = document.getElementById('payStatus').value;
+        const status = document.getElementById('payStatus')?.value || 'Paid';
         const creditBox = document.getElementById('creditFields');
         const paidInput = document.getElementById('paidInput');
-        if (status === 'Partial') {
-            creditBox.style.display = 'block';
+        const gTotal = parseInt((document.getElementById('gTotal')?.innerText || '0').replace(/,/g, ''), 10) || 0;
+
+        if (!creditBox || !paidInput) return;
+
+        if (status === 'Paid') {
+            creditBox.style.display = 'none';
+            paidInput.value = gTotal;
         } else if (status === 'Unpaid') {
             creditBox.style.display = 'block';
             paidInput.value = '0';
         } else {
-            creditBox.style.display = 'none';
+            creditBox.style.display = 'block';
+            if (parseInt(paidInput.value, 10) >= gTotal) {
+                paidInput.value = '0';
+            }
         }
         calc();
     }
 
-    function calc() {
-        const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-        const extra = Number(document.getElementById('extra').value) || 0;
-        const manualDisc = Number(document.getElementById('disc').value) || 0;
-        const redeemPts = Math.max(0, Math.floor(Number(document.getElementById('redeemPoints').value) || 0));
-        const ptVal = Math.max(1, Number(settings.pointVal) || 100);
-        const pointDisc = redeemPts * ptVal;
+    function initPOS() {
+        applyShopSettings();
+        applyPointRateLabels();
+        const dl = document.getElementById('items');
+        const qb = document.getElementById('quickButtons');
+        const ps = document.getElementById('pMethod');
+        const prevPay = ps.value;
+        dl.innerHTML = ''; qb.innerHTML = ''; ps.innerHTML = '';
+        items.forEach(item => {
+            dl.innerHTML += `<option value="${item.name}">`;
+            qb.innerHTML += `<div class="q-btn" onclick="quickAdd('${item.name.replace(/'/g, "\\'")}', ${item.price})">
+                <span class="q-name">${item.name}</span>
+                <span class="q-price">${Number(item.price).toLocaleString()} KS</span>
+            </div>`;
+        });
+        payMethods.forEach(m => ps.innerHTML += `<option value="${m.name}">${m.name}</option>`);
+        if (prevPay) ps.value = prevPay;
+        refreshCustomerPointUI();
+        calc();
+    }
 
-        const grandTotal = Math.max(0, subtotal + extra - manualDisc - pointDisc);
-        document.getElementById('gTotal').textContent = formatKS(grandTotal);
-
-        const status = document.getElementById('payStatus').value;
-        let paidAmount = grandTotal;
-        if (status === 'Unpaid') {
-            paidAmount = 0;
-        } else if (status === 'Partial') {
-            paidAmount = Math.max(0, Math.min(grandTotal, Number(document.getElementById('paidInput').value) || 0));
+    function quickAdd(n, p) {
+        const existing = cart.find(i => i.n === n && i.p === p);
+        if(existing) {
+            existing.q += 1;
+            existing.t = existing.p * existing.q;
+        } else {
+            cart.push({ n, p, q: 1, t: p });
         }
-        const dueAmount = Math.max(0, grandTotal - paidAmount);
-        document.getElementById('duePreview').textContent = formatKS(dueAmount);
+        renderCart();
+    }
 
-        return { subtotal, extra, manualDisc, redeemPts, pointDisc, grandTotal, paidAmount, dueAmount, status };
+    function autoPrice() {
+        const item = items.find(i => i.name === document.getElementById('itemName').value);
+        if(item) document.getElementById('itemPrice').value = item.price;
+    }
+
+    function handleEnter(e) {
+        if(e.key === 'Enter') addToCart();
+    }
+
+    function addToCart() {
+        const n = document.getElementById('itemName').value.trim();
+        const p = parseInt(document.getElementById('itemPrice').value) || 0;
+        const q = parseInt(document.getElementById('itemQty').value) || 1;
+        if(n && p > 0) {
+            const existing = cart.find(i => i.n === n && i.p === p);
+            if(existing) {
+                existing.q += q;
+                existing.t = existing.p * existing.q;
+            } else {
+                cart.push({ n, p, q, t: p * q });
+            }
+            renderCart();
+            document.getElementById('itemName').value = '';
+            document.getElementById('itemPrice').value = '0';
+            document.getElementById('itemQty').value = '1';
+            document.getElementById('itemName').focus();
+        }
+    }
+
+    function updateQty(idx, delta) {
+        cart[idx].q += delta;
+        if(cart[idx].q <= 0) {
+            cart.splice(idx, 1);
+        } else {
+            cart[idx].t = cart[idx].p * cart[idx].q;
+        }
+        renderCart();
+    }
+
+    function renderCart() {
+        const container = document.getElementById('billContainer');
+        if(cart.length === 0) {
+            container.innerHTML = `<div class="empty-cart"><i class="fas fa-receipt fa-2x" style="margin-bottom:10px; opacity:0.3;"></i><br>ပစ္စည်းများ မထည့်ရသေးပါ</div>`;
+        } else {
+            container.innerHTML = cart.map((i, idx) => `
+                <div class="bill-item">
+                    <div class="item-info">
+                        <b>${i.n}</b>
+                        <small>${i.p.toLocaleString()} KS × ${i.q}</small>
+                    </div>
+                    <div class="qty-controls">
+                        <button class="qty-btn" onclick="updateQty(${idx}, -1)">-</button>
+                        <span style="font-weight:600; min-width:20px; text-align:center;">${i.q}</span>
+                        <button class="qty-btn" onclick="updateQty(${idx}, 1)">+</button>
+                        <div class="item-total">${i.t.toLocaleString()}</div>
+                        <i class="fas fa-times trash-btn" onclick="removeItem(${idx})"></i>
+                    </div>
+                </div>
+            `).join('');
+        }
+        calc();
+    }
+
+    function removeItem(idx) { cart.splice(idx, 1); renderCart(); }
+    function clearCart() { if(cart.length && confirm("စာရင်းအားလုံး ဖျက်မည်လား?")) { cart = []; renderCart(); } }
+
+    function calc() {
+        const s = cart.reduce((x, i) => x + i.t, 0);
+        const e = parseInt(document.getElementById('extra').value) || 0;
+        const d = parseInt(document.getElementById('disc').value) || 0;
+        const total = Math.max(0, s + e - d);
+        document.getElementById('gTotal').innerText = total.toLocaleString();
+
+        const status = document.getElementById('payStatus')?.value || 'Paid';
+        const paidInput = document.getElementById('paidInput');
+        const duePreview = document.getElementById('duePreview');
+
+        let paidAmt = total;
+        let dueAmt = 0;
+
+        if (status === 'Unpaid') {
+            paidAmt = 0;
+            dueAmt = total;
+            if (paidInput) paidInput.value = '0';
+        } else if (status === 'Partial') {
+            let rawPaid = parseInt(paidInput?.value, 10);
+            if (isNaN(rawPaid) || rawPaid < 0) rawPaid = 0;
+            if (rawPaid > total) {
+                rawPaid = total;
+                if (paidInput) paidInput.value = rawPaid;
+            }
+            paidAmt = rawPaid;
+            dueAmt = Math.max(0, total - paidAmt);
+        }
+
+        if (duePreview) {
+            duePreview.innerText = dueAmt.toLocaleString();
+        }
+
+        return { s, e, d, total, status, paidAmt, dueAmt };
+    }
+
+    function populateVoucherModal(vData) {
+        applyShopSettings();
+        document.getElementById('vnNo').innerText = 'V-' + vData.vNo;
+        document.getElementById('vdDate').innerText = vData.date;
+
+        const custBox = document.getElementById('vCustInfo');
+        if (vData.cName || vData.cPhone) {
+            custBox.style.display = 'block';
+            document.getElementById('vnName').innerText = vData.cName || '-';
+            document.getElementById('vnPhone').innerText = vData.cPhone || '-';
+        } else {
+            custBox.style.display = 'none';
+        }
+
+        document.getElementById('vtBody').innerHTML = vData.items.map(i => `
+            <tr>
+                <td style="padding: 4px 0;">${i.n}</td>
+                <td align="center" style="padding: 4px 0;">${i.q}</td>
+                <td align="right" style="padding: 4px 0;">${Number(i.t).toLocaleString()}</td>
+            </tr>
+        `).join('');
+
+        document.getElementById('vsSub').innerText = Number(vData.sub).toLocaleString();
+        const netAdj = (vData.extra || 0) - (vData.disc || 0);
+        document.getElementById('vedExtra').innerText = (netAdj >= 0 ? '+' : '') + netAdj.toLocaleString();
+        document.getElementById('vgGrand').innerText = Number(vData.total).toLocaleString();
+        document.getElementById('vpPay').innerText = vData.pay;
+        document.getElementById('vpStatusText').innerText = vData.payStatus || 'Paid';
+
+        const dueVal = getVoucherDueAmount(vData);
+        const dueLine = document.getElementById('vDueLine');
+        if (dueVal > 0) {
+            dueLine.style.display = 'inline';
+            document.getElementById('vpDue').innerText = dueVal.toLocaleString();
+        } else {
+            dueLine.style.display = 'none';
+        }
+
+        const pm = payMethods.find(p => p.name === vData.pay);
+        const qrBox = document.getElementById('vQRBox');
+        if (pm && pm.qr) {
+            qrBox.style.display = 'block';
+            document.getElementById('vQRLabel').innerText = pm.name + ' QR';
+            const qrImg = document.getElementById('vQRImg');
+            qrImg.src = pm.qr;
+            qrImg.onerror = () => { qrBox.style.display = 'none'; };
+        } else {
+            qrBox.style.display = 'none';
+        }
+
+        document.getElementById('vOverlay').style.display = 'flex';
     }
 
     function generateVoucher() {
-        if (!cart.length) return alert('ဘောင်ချာထဲတွင် ပစ္စည်းအနည်းဆုံး တစ်ခု ထည့်ပါ။');
-        const summary = calc();
-        const rawCustName = document.getElementById('custName').value.trim();
-        const custName = rawCustName || 'Walk-in Customer';
-        const custPhone = document.getElementById('custPhone').value.trim();
-        const pMethod = document.getElementById('pMethod').value;
+        if(cart.length === 0) {
+            alert("ဘောင်ချာထုတ်ရန် ပစ္စည်းအနည်းဆုံး တစ်ခုထည့်ပါ။");
+            return;
+        }
+        const res = calc();
+        const pay = document.getElementById('pMethod').value;
+        const cName = document.getElementById('custName').value.trim();
+        const cPhone = document.getElementById('custPhone').value.trim();
 
-        const existingFound = findExistingCustomer(rawCustName, custPhone);
-        const custKey = existingFound ? existingFound.key : getCustomerKey(rawCustName, custPhone);
-
-        if (summary.redeemPts > 0 && (!existingFound || (Number(existingFound.data.points) || 0) < summary.redeemPts)) {
-            return alert('Point သုံးရန် ဝယ်ယူသူအမည် သို့မဟုတ် ဖုန်းနံပါတ် မှန်ကန်စွာ ထည့်သွင်းပါ။');
+        if ((res.status === 'Unpaid' || res.status === 'Partial') && !cName && !cPhone) {
+            alert("အကြွေးစာရင်း မှတ်သားရန် ဝယ်ယူသူအမည် သို့မဟုတ် ဖုန်းနံပါတ် ထည့်ပေးပါ။");
+            document.getElementById('custName').focus();
+            return;
         }
 
+        const vNo = vCount.toString().padStart(4, '0');
         const now = new Date();
-        const voucherId = 'V-' + now.getFullYear().toString().slice(-2) +
-            String(now.getMonth() + 1).padStart(2, '0') +
-            String(now.getDate()).padStart(2, '0') + '-' +
-            String(now.getHours()).padStart(2, '0') +
-            String(now.getMinutes()).padStart(2, '0') +
-            String(now.getSeconds()).padStart(2, '0');
+        const dStr = now.toLocaleDateString() + ' ' + now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+        
+        currentVoucherNo = vNo;
+        isNewSale = true;
 
-        const ptUnit = Math.max(100, Number(settings.pointUnit) || 5000);
-        let earnedPoints = 0;
-        let carryAmount = 0;
+        const usedPoints = Math.max(0, parseInt(document.getElementById('redeemPoints')?.value, 10) || 0);
+        const earnedPoints = Math.floor((res.total || 0) / getEarnStepKs());
 
-        if (custKey) {
-            if (!customers[custKey]) {
-                customers[custKey] = {
-                    name: custName,
-                    phone: custPhone,
-                    visits: 0,
-                    totalSpent: 0,
-                    points: 0,
-                    pointCarryover: 0
-                };
-            }
-            const c = customers[custKey];
-            const prevCarry = Number(c.pointCarryover) || 0;
-            const accumulated = prevCarry + summary.paidAmount;
-            earnedPoints = Math.floor(accumulated / ptUnit);
-            carryAmount = accumulated % ptUnit;
-
-            c.name = rawCustName || c.name;
-            c.phone = custPhone || c.phone;
-            c.visits = (Number(c.visits) || 0) + 1;
-            c.totalSpent = (Number(c.totalSpent) || 0) + summary.paidAmount;
-            c.points = Math.max(0, (Number(c.points) || 0) - summary.redeemPts + earnedPoints);
-            c.pointCarryover = carryAmount;
-        }
-
-        const voucherRecord = {
-            id: voucherId,
-            createdAt: now.toISOString(),
-            dateStr: now.toLocaleString('en-GB'),
-            customerName: custName,
-            customerPhone: custPhone,
-            items: structuredClone(cart),
-            subtotal: summary.subtotal,
-            extra: summary.extra,
-            manualDisc: summary.manualDisc,
-            redeemPts: summary.redeemPts,
-            pointDisc: summary.pointDisc,
-            earnedPoints,
-            grandTotal: summary.grandTotal,
-            paidAmount: summary.paidAmount,
-            dueAmount: summary.dueAmount,
-            payStatus: summary.dueAmount === 0 ? 'Paid' : summary.status,
-            paymentMethod: pMethod
+        const vData = {
+            vNo,
+            date: dStr,
+            isoDate: now.toISOString().slice(0, 10),
+            cName,
+            cPhone,
+            items: cart.map(i => ({ ...i })),
+            sub: res.s,
+            extra: res.e,
+            disc: res.d,
+            total: res.total,
+            pay,
+            payStatus: res.status,
+            paidAmt: res.paidAmt,
+            dueAmt: res.dueAmt,
+            usedPoints,
+            earnedPoints
         };
 
-        vouchers.unshift(voucherRecord);
-        saveAll();
-        clearCart();
+        history.unshift(vData);
+        vCount += 1;
+        localStorage.setItem('min_vcount', vCount.toString());
+        recalculateCustomersFromHistory();
+
+        populateVoucherModal(vData);
+
+        cart = [];
+        document.getElementById('extra').value = '0';
+        document.getElementById('disc').value = '0';
         document.getElementById('custName').value = '';
         document.getElementById('custPhone').value = '';
+        if (document.getElementById('payStatus')) {
+            document.getElementById('payStatus').value = 'Paid';
+        }
+        if (document.getElementById('paidInput')) {
+            document.getElementById('paidInput').value = '0';
+        }
+        if (document.getElementById('creditFields')) {
+            document.getElementById('creditFields').style.display = 'none';
+        }
+        if (document.getElementById('redeemPoints')) {
+            document.getElementById('redeemPoints').value = '0';
+        }
         refreshCustomerPointUI();
-
-        openVoucherModal(voucherRecord.id);
+        renderCart();
     }
 
-    // ဘောင်ချာအောက်ခြေ QR များ တည်ဆောက်ပေးသည့် Function
-    function buildVoucherQRSection(paymentMethod) {
-        const qrMap = settings.qrImages || {};
-        const contactSrc = qrMap.Contact || '';
-        const pm = (paymentMethod || 'Cash').trim();
-        const isCash = pm.toLowerCase() === 'cash';
-
-        if (isCash) {
-            if (!contactSrc) return '';
-            return `
-                <div class="v-qr-section">
-                    <div class="v-qr-card">
-                        <img src="${contactSrc}" class="v-qr-img" alt="Contact QR">
-                        <div class="v-qr-caption">ဆက်သွယ်ရန်<br>(Contact QR)</div>
-                    </div>
-                </div>
-            `;
-        }
-
-        const paySrc = qrMap[pm] || '';
-        const cards = [];
-
-        if (paySrc) {
-            cards.push(`
-                <div class="v-qr-card">
-                    <img src="${paySrc}" class="v-qr-img" alt="${escapeHTML(pm)} QR">
-                    <div class="v-qr-caption">${escapeHTML(pm)}<br>(ငွေလွှဲ QR)</div>
-                </div>
-            `);
-        }
-
-        if (contactSrc) {
-            cards.push(`
-                <div class="v-qr-card">
-                    <img src="${contactSrc}" class="v-qr-img" alt="Contact QR">
-                    <div class="v-qr-caption">ဆက်သွယ်ရန်<br>(Contact QR)</div>
-                </div>
-            `);
-        }
-
-        if (!cards.length) return '';
-        return `<div class="v-qr-section">${cards.join('')}</div>`;
-    }
-
-    function buildVoucherHTML(v) {
-        const itemsRows = (v.items || []).map(i => `
-            <div style="display:flex; justify-content:space-between; margin:4px 0; font-size:12px;">
-                <span>${escapeHTML(i.name)} (${i.qty}x${formatKS(i.price)})</span>
-                <b>${formatKS(i.price * i.qty)}</b>
-            </div>
-        `).join('');
-
-        const qrSectionHTML = buildVoucherQRSection(v.paymentMethod);
-
-        return `
-            <div class="v-header">
-                <img src="443.png" class="v-logo" onerror="this.style.display='none'">
-                <div style="font-size:16px; font-weight:800;">${escapeHTML(settings.shopName)}</div>
-                <div style="font-size:11px;">${escapeHTML(settings.shopAddr)}</div>
-                <div style="font-size:11px;">Tel: ${escapeHTML(settings.shopPhone)}</div>
-            </div>
-            <div style="font-size:11px; margin-bottom:8px; border-bottom:1px dashed #000; padding-bottom:6px;">
-                <div><b>Voucher:</b> ${escapeHTML(v.id)}</div>
-                <div><b>Date:</b> ${escapeHTML(v.dateStr)}</div>
-                <div><b>Customer:</b> ${escapeHTML(v.customerName)}${v.customerPhone ? ' (' + escapeHTML(v.customerPhone) + ')' : ''}</div>
-                <div><b>Payment:</b> ${escapeHTML(v.paymentMethod)} | <b>Status:</b> ${escapeHTML(v.payStatus)}</div>
-            </div>
-            <div style="border-bottom:1px dashed #000; padding-bottom:6px; margin-bottom:8px;">
-                ${itemsRows}
-            </div>
-            <div style="font-size:12px; line-height:1.6;">
-                <div style="display:flex; justify-content:space-between;"><span>Subtotal:</span><span>${formatKS(v.subtotal)} KS</span></div>
-                ${v.extra ? `<div style="display:flex; justify-content:space-between;"><span>Service (+):</span><span>+${formatKS(v.extra)} KS</span></div>` : ''}
-                ${v.manualDisc ? `<div style="display:flex; justify-content:space-between;"><span>Discount (-):</span><span>-${formatKS(v.manualDisc)} KS</span></div>` : ''}
-                ${v.pointDisc ? `<div style="display:flex; justify-content:space-between;"><span>Point (${v.redeemPts} pts):</span><span>-${formatKS(v.pointDisc)} KS</span></div>` : ''}
-                <div style="display:flex; justify-content:space-between; font-weight:800; font-size:14px; border-top:1px dashed #000; margin-top:4px; padding-top:4px;">
-                    <span>TOTAL:</span><span>${formatKS(v.grandTotal)} KS</span>
-                </div>
-                <div style="display:flex; justify-content:space-between;"><span>Paid:</span><span>${formatKS(v.paidAmount)} KS</span></div>
-                ${v.dueAmount > 0 ? `<div style="display:flex; justify-content:space-between; font-weight:700;"><span>Due (အကြွေး):</span><span>${formatKS(v.dueAmount)} KS</span></div>` : ''}
-                ${v.earnedPoints > 0 ? `<div style="margin-top:4px; font-size:11px;">Earned Points: +${v.earnedPoints} pts</div>` : ''}
-            </div>
-            ${qrSectionHTML}
-            <div style="text-align:center; font-size:11px; margin-top:12px; border-top:1px dashed #000; padding-top:8px;">
-                ဝယ်ယူအားပေးမှုကို ကျေးဇူးတင်ပါသည်။
-            </div>
-        `;
-    }
-
-    function openVoucherModal(id) {
-        const v = vouchers.find(x => x.id === id);
+    function settleCredit(idx) {
+        const v = history[idx];
         if (!v) return;
-        currentViewedVoucherId = id;
-        document.getElementById('vCapture').innerHTML = buildVoucherHTML(v);
-        document.getElementById('voucherOverlay').style.display = 'flex';
-    }
-
-    function closeVoucher() {
-        document.getElementById('voucherOverlay').style.display = 'none';
-        currentViewedVoucherId = null;
-    }
-
-    async function downloadVoucherPDF() {
-        const el = document.getElementById('vCapture');
-        if (!el || !window.jspdf || !window.html2canvas) {
-            return window.print();
-        }
-        const canvas = await html2canvas(el, { scale: 2, useCORS: true, backgroundColor: '#ffffff' });
-        const imgData = canvas.toDataURL('image/png');
-        const { jsPDF } = window.jspdf;
-        const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: [80, Math.max(120, (canvas.height * 80) / canvas.width)] });
-        pdf.addImage(imgData, 'PNG', 0, 0, 80, (canvas.height * 80) / canvas.width);
-        pdf.save(`${currentViewedVoucherId || 'voucher'}.pdf`);
-    }
-
-    function renderHistoryView() {
-        const now = new Date();
-        const todayKey = now.toISOString().slice(0, 10);
-        const startOfWeek = new Date(now);
-        startOfWeek.setDate(now.getDate() - now.getDay());
-        startOfWeek.setHours(0, 0, 0, 0);
-        const monthKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
-
-        let dailySum = 0, weeklySum = 0, monthlySum = 0;
-        const monthlyMap = {};
-        const paymentMap = {};
-
-        vouchers.forEach(v => {
-            const d = new Date(v.createdAt || Date.now());
-            const vDateKey = d.toISOString().slice(0, 10);
-            const vMonthKey = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-            const collected = Number(v.paidAmount ?? v.grandTotal) || 0;
-
-            if (vDateKey === todayKey) dailySum += collected;
-            if (d >= startOfWeek) weeklySum += collected;
-            if (vMonthKey === monthKey) monthlySum += collected;
-
-            if (!monthlyMap[vMonthKey]) monthlyMap[vMonthKey] = { count: 0, total: 0 };
-            monthlyMap[vMonthKey].count += 1;
-            monthlyMap[vMonthKey].total += collected;
-
-            const pm = v.paymentMethod || 'Cash';
-            if (!paymentMap[pm]) paymentMap[pm] = { count: 0, total: 0 };
-            paymentMap[pm].count += 1;
-            paymentMap[pm].total += collected;
-        });
-
-        document.getElementById('statDaily').textContent = `${formatKS(dailySum)} KS`;
-        document.getElementById('statWeekly').textContent = `${formatKS(weeklySum)} KS`;
-        document.getElementById('statMonthly').textContent = `${formatKS(monthlySum)} KS`;
-
-        const creditVouchers = vouchers.filter(v => (Number(v.dueAmount) || 0) > 0);
-        const creditBody = document.getElementById('creditListBody');
-        creditBody.innerHTML = creditVouchers.length ? creditVouchers.map(v => `
-            <tr>
-                <td><b>${escapeHTML(v.id)}</b><br><small style="color:var(--muted);">${escapeHTML(v.dateStr)}</small></td>
-                <td>${escapeHTML(v.customerName)}${v.customerPhone ? `<br><small>${escapeHTML(v.customerPhone)}</small>` : ''}</td>
-                <td>${formatKS(v.grandTotal)} KS</td>
-                <td><b style="color:var(--danger);">${formatKS(v.dueAmount)} KS</b></td>
-                <td><button type="button" class="btn-settle" onclick="settleCredit('${v.id}')">ငွေရှင်းမည်</button></td>
-            </tr>
-        `).join('') : `<tr><td colspan="5" style="text-align:center; color:var(--muted);">လက်ကျန်အကြွေး မရှိပါ</td></tr>`;
-
-        const monthBody = document.getElementById('monthlyBreakdownBody');
-        const monthKeys = Object.keys(monthlyMap).sort().reverse();
-        monthBody.innerHTML = monthKeys.length ? monthKeys.map(k => `
-            <tr>
-                <td><span class="month-pill">${k}</span></td>
-                <td>${monthlyMap[k].count} စောင်</td>
-                <td><b>${formatKS(monthlyMap[k].total)} KS</b></td>
-            </tr>
-        `).join('') : `<tr><td colspan="3" style="text-align:center; color:var(--muted);">မှတ်တမ်း မရှိသေးပါ</td></tr>`;
-
-        const payBody = document.getElementById('paymentBreakdownBody');
-        const payKeys = Object.keys(paymentMap);
-        payBody.innerHTML = payKeys.length ? payKeys.map(k => `
-            <tr>
-                <td><span class="pay-pill">${escapeHTML(k)}</span></td>
-                <td>${paymentMap[k].count} စောင်</td>
-                <td><b>${formatKS(paymentMap[k].total)} KS</b></td>
-            </tr>
-        `).join('') : `<tr><td colspan="3" style="text-align:center; color:var(--muted);">မှတ်တမ်း မရှိသေးပါ</td></tr>`;
-
-        const custBody = document.getElementById('customerListBody');
-        const pointHolders = Object.entries(customers)
-            .filter(([, c]) => (Number(c.points) || 0) > 0)
-            .sort((a, b) => {
-                const diffSpent = (Number(b[1].totalSpent) || 0) - (Number(a[1].totalSpent) || 0);
-                if (diffSpent !== 0) return diffSpent;
-                return (Number(b[1].points) || 0) - (Number(a[1].points) || 0);
-            });
-
-        custBody.innerHTML = pointHolders.length ? pointHolders.map(([key, c], idx) => `
-            <tr>
-                <td><b>#${idx + 1}</b></td>
-                <td><b>${escapeHTML(c.name)}</b></td>
-                <td>${escapeHTML(c.phone || '-')}</td>
-                <td>${c.visits}</td>
-                <td><b>${formatKS(c.totalSpent)} KS</b></td>
-                <td><span class="point-badge">${formatKS(c.points)} pts</span></td>
-                <td><button type="button" class="btn-mini-view" onclick="openCustomerDetail('${encodeURIComponent(key)}')">ကြည့်ရန်</button></td>
-            </tr>
-        `).join('') : `<tr><td colspan="7" style="text-align:center; color:var(--muted);">Point ရရှိထားသူ မရှိသေးပါ</td></tr>`;
-
-        const cardsEl = document.getElementById('historyCards');
-        cardsEl.innerHTML = vouchers.length ? vouchers.slice(0, 18).map(v => `
-            <div class="report-card ${(v.dueAmount || 0) > 0 ? 'has-due' : ''}">
-                <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <b>${escapeHTML(v.id)}</b>
-                    <span class="${(v.dueAmount || 0) > 0 ? 'status-credit' : 'status-paid'}">${(v.dueAmount || 0) > 0 ? 'Due' : 'Paid'}</span>
-                </div>
-                <div style="font-size:0.85rem; color:var(--muted); margin:4px 0;">${escapeHTML(v.customerName)} · ${escapeHTML(v.paymentMethod)}</div>
-                <div style="font-size:1.1rem; font-weight:800; color:var(--dark);">${formatKS(v.grandTotal)} KS</div>
-                <div class="card-actions-row">
-                    <small style="color:var(--muted);">${escapeHTML(v.dateStr)}</small>
-                    <button type="button" class="pdf-btn btn-view" onclick="openVoucherModal('${v.id}')"><i class="fas fa-eye"></i></button>
-                </div>
-            </div>
-        `).join('') : `<div style="color:var(--muted);">ဘောင်ချာ မှတ်တမ်း မရှိသေးပါ</div>`;
-    }
-
-    function settleCredit(voucherId) {
-        const v = vouchers.find(x => x.id === voucherId);
-        if (!v || (v.dueAmount || 0) <= 0) return;
-        if (!confirm(`${v.id} အတွက် ကျန်ငွေ ${formatKS(v.dueAmount)} KS ကို ငွေရှင်းပြီးကြောင်း မှတ်တမ်းတင်မည်လား?`)) return;
-
-        const settled = Number(v.dueAmount) || 0;
-        v.paidAmount = Number(v.grandTotal) || 0;
-        v.dueAmount = 0;
-        v.payStatus = 'Paid';
-
-        const found = findExistingCustomer(v.customerName !== 'Walk-in Customer' ? v.customerName : '', v.customerPhone);
-        if (found) {
-            const c = found.data;
-            const ptUnit = Math.max(100, Number(settings.pointUnit) || 5000);
-            const accumulated = (Number(c.pointCarryover) || 0) + settled;
-            const bonusPts = Math.floor(accumulated / ptUnit);
-            c.pointCarryover = accumulated % ptUnit;
-            c.totalSpent = (Number(c.totalSpent) || 0) + settled;
-            c.points = (Number(c.points) || 0) + bonusPts;
+        const currentDue = getVoucherDueAmount(v);
+        if (currentDue <= 0) {
+            alert("ဒီဘောင်ချာက ငွေရှင်းပြီးသား ဖြစ်ပါသည်။");
+            return;
         }
 
-        saveAll();
-        renderHistoryView();
-        renderVoucherList();
+        const inputStr = prompt(`V-${v.vNo} (${v.cName || 'Customer'}) အတွက် လက်ကျန်အကြွေး ${currentDue.toLocaleString()} KS ရှိပါသည်။\nယခု ပေးသွင်းမည့် ငွေပမာဏ ထည့်ပါ:`, currentDue.toString());
+        if (inputStr === null) return;
+
+        const payNow = parseInt(inputStr, 10);
+        if (isNaN(payNow) || payNow <= 0) {
+            alert("0 ထက်ကြီးတဲ့ ဂဏန်းမှန် ထည့်ပေးပါ။");
+            return;
+        }
+
+        const applied = Math.min(currentDue, payNow);
+        const remain = Math.max(0, currentDue - applied);
+
+        v.dueAmt = remain;
+        v.paidAmt = (Number(v.total) || 0) - remain;
+        v.payStatus = remain === 0 ? 'Paid' : 'Partial';
+
+        history[idx] = v;
+        recalculateCustomersFromHistory();
+        renderHistory();
+        alert(`ငွေ ${applied.toLocaleString()} KS ရှင်းပြီးပါပြီ။ လက်ကျန်အကြွေး: ${remain.toLocaleString()} KS`);
     }
 
-    function renderVoucherList() {
-        const q = (document.getElementById('voucherSearch')?.value || '').trim().toLowerCase();
-        const list = document.getElementById('pdfList');
-        const filtered = vouchers.filter(v =>
-            !q ||
-            v.id.toLowerCase().includes(q) ||
-            (v.customerName || '').toLowerCase().includes(q) ||
-            (v.customerPhone || '').toLowerCase().includes(q)
-        );
-
-        list.innerHTML = filtered.length ? filtered.map(v => `
-            <div class="pdf-item">
-                <div>
-                    <b>${escapeHTML(v.id)}</b> — <span style="color:var(--primary); font-weight:700;">${formatKS(v.grandTotal)} KS</span>
-                    <div style="font-size:0.82rem; color:var(--muted);">${escapeHTML(v.customerName)} · ${escapeHTML(v.dateStr)} · ${escapeHTML(v.payStatus)}</div>
-                </div>
-                <div class="pdf-actions">
-                    <button type="button" class="pdf-btn btn-view" onclick="openVoucherModal('${v.id}')"><i class="fas fa-eye"></i> ကြည့်</button>
-                    <button type="button" class="pdf-btn btn-edit" onclick="openEditVoucherModal('${v.id}')"><i class="fas fa-edit"></i> ပြင်</button>
-                    <button type="button" class="pdf-btn btn-del" onclick="deleteVoucher('${v.id}')"><i class="fas fa-trash"></i> ဖျက်</button>
-                </div>
-            </div>
-        `).join('') : `<div style="color:var(--muted); padding:20px; text-align:center;">Voucher မရှိပါ</div>`;
-    }
-
-    function deleteVoucher(id) {
-        if (!confirm(`ဘောင်ချာ ${id} ကို ဖျက်မှာ သေချာပါသလား?`)) return;
-        vouchers = vouchers.filter(v => v.id !== id);
-        saveAll();
-        renderVoucherList();
-        renderHistoryView();
-    }
-
-    function openEditVoucherModal(id) {
-        const v = vouchers.find(x => x.id === id);
-        if (!v) return;
-        document.getElementById('actionModalTitle').textContent = `ဘောင်ချာ ပြင်ဆင်ရန် (${v.id})`;
-        document.getElementById('actionModalBody').innerHTML = `
-            <div class="form-group">
-                <label>ဝယ်ယူသူ အမည်</label>
-                <input type="text" id="editVName" value="${escapeHTML(v.customerName)}">
-            </div>
-            <div class="form-group">
-                <label>ဖုန်းနံပါတ်</label>
-                <input type="text" id="editVPhone" value="${escapeHTML(v.customerPhone || '')}">
-            </div>
-            <div class="form-row">
-                <div class="form-group">
-                    <label>ငွေပေးချေမှု အခြေအနေ</label>
-                    <select id="editVStatus">
-                        <option value="Paid" ${v.payStatus === 'Paid' ? 'selected' : ''}>Paid</option>
-                        <option value="Partial" ${v.payStatus === 'Partial' ? 'selected' : ''}>Partial</option>
-                        <option value="Unpaid" ${v.payStatus === 'Unpaid' ? 'selected' : ''}>Unpaid</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>ပေးသွင်းပြီးငွေ (KS)</label>
-                    <input type="number" id="editVPaid" value="${Number(v.paidAmount) || 0}">
-                </div>
-            </div>
-        `;
-        document.getElementById('actionModalFooter').innerHTML = `
-            <button type="button" class="pdf-btn btn-del" onclick="closeActionModal()">မလုပ်တော့ပါ</button>
-            <button type="button" class="btn-save-row" onclick="saveEditedVoucher('${v.id}')">သိမ်းမည်</button>
-        `;
-        document.getElementById('actionOverlay').style.display = 'flex';
-    }
-
-    function saveEditedVoucher(id) {
-        const v = vouchers.find(x => x.id === id);
-        if (!v) return;
-        v.customerName = document.getElementById('editVName').value.trim() || 'Walk-in Customer';
-        v.customerPhone = document.getElementById('editVPhone').value.trim();
-        const status = document.getElementById('editVStatus').value;
-        let paid = Math.max(0, Math.min(Number(v.grandTotal) || 0, Number(document.getElementById('editVPaid').value) || 0));
-        if (status === 'Paid') paid = Number(v.grandTotal) || 0;
-        if (status === 'Unpaid') paid = 0;
-
-        v.paidAmount = paid;
-        v.dueAmount = Math.max(0, (Number(v.grandTotal) || 0) - paid);
-        v.payStatus = v.dueAmount === 0 ? 'Paid' : status;
-
-        saveAll();
-        closeActionModal();
-        renderVoucherList();
-        renderHistoryView();
-    }
-
-    function openCustomerDetail(encodedKey) {
-        const key = decodeURIComponent(encodedKey);
-        const c = customers[key];
-        if (!c) return;
-        const related = vouchers.filter(v => {
-            const found = findExistingCustomer(v.customerName !== 'Walk-in Customer' ? v.customerName : '', v.customerPhone);
-            return found && found.key === key;
-        });
-
-        document.getElementById('actionModalTitle').textContent = `ဝယ်ယူသူ မှတ်တမ်း — ${c.name}`;
-        document.getElementById('actionModalBody').innerHTML = `
-            <div class="closing-summary-box" style="margin-top:0;">
-                <div><b>ဖုန်းနံပါတ်:</b> ${escapeHTML(c.phone || '-')}</div>
-                <div><b>စုစုပေါင်း ဝယ်ယူမှု:</b> ${c.visits} ကြိမ် (${formatKS(c.totalSpent)} KS)</div>
-                <div><b>လက်ကျန် Point:</b> ${formatKS(c.points)} pts</div>
-                <div><b>Point အတွက် စုထားသော လက်ကျန်ငွေ:</b> ${formatKS(c.pointCarryover || 0)} KS</div>
-            </div>
-            <div style="margin-top:14px; font-weight:700; font-size:0.9rem;">ဘောင်ချာများ (${related.length})</div>
-            ${related.map(r => `
-                <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px dashed var(--border); font-size:0.85rem;">
-                    <span><b>${escapeHTML(r.id)}</b> (${escapeHTML(r.dateStr)})</span>
-                    <span>${formatKS(r.grandTotal)} KS (${escapeHTML(r.payStatus)})</span>
-                </div>
-            `).join('') || '<div style="color:var(--muted); margin-top:8px;">ဘောင်ချာ မရှိပါ</div>'}
-        `;
-        document.getElementById('actionModalFooter').innerHTML = `
-            <button type="button" class="pdf-btn btn-view" onclick="closeActionModal()">ပိတ်မည်</button>
-        `;
-        document.getElementById('actionOverlay').style.display = 'flex';
-    }
-
-    function openDailyClosingModal() {
-        const todayKey = new Date().toISOString().slice(0, 10);
-        const todayVouchers = vouchers.filter(v => (v.createdAt || '').slice(0, 10) === todayKey);
-        const totalBilled = todayVouchers.reduce((s, v) => s + (Number(v.grandTotal) || 0), 0);
-        const totalCollected = todayVouchers.reduce((s, v) => s + (Number(v.paidAmount) || 0), 0);
-        const totalDue = todayVouchers.reduce((s, v) => s + (Number(v.dueAmount) || 0), 0);
-
-        document.getElementById('actionModalTitle').textContent = `နေ့စဉ် စာရင်းပိတ် (${todayKey})`;
-        document.getElementById('actionModalBody').innerHTML = `
-            <div class="closing-summary-box" style="margin-top:0;">
-                <div><b>စုစုပေါင်း ဘောင်ချာ:</b> ${todayVouchers.length} စောင်</div>
-                <div><b>ကျသင့်ငွေ စုစုပေါင်း:</b> ${formatKS(totalBilled)} KS</div>
-                <div><b>လက်ခံရရှိငွေ (Collected):</b> <span style="color:var(--success); font-weight:700;">${formatKS(totalCollected)} KS</span></div>
-                <div><b>ယနေ့ အကြွေးကျန်:</b> <span style="color:var(--danger); font-weight:700;">${formatKS(totalDue)} KS</span></div>
-            </div>
-        `;
-        document.getElementById('actionModalFooter').innerHTML = `
-            <button type="button" class="pdf-btn btn-view" onclick="closeActionModal()">ပိတ်မည်</button>
-        `;
+    function openActionModal(title, bodyHtml, footerHtml) {
+        document.getElementById('actionModalTitle').innerText = title;
+        document.getElementById('actionModalBody').innerHTML = bodyHtml;
+        if (footerHtml) {
+            document.getElementById('actionModalFooter').innerHTML = footerHtml;
+        } else {
+            document.getElementById('actionModalFooter').innerHTML = `<button type="button" class="pdf-btn btn-del" onclick="closeActionModal()">ပိတ်မည်</button>`;
+        }
         document.getElementById('actionOverlay').style.display = 'flex';
     }
 
@@ -1817,211 +1533,595 @@
         document.getElementById('actionOverlay').style.display = 'none';
     }
 
-    function renderQRSettingsGrid() {
-        const grid = document.getElementById('qrUploadGrid');
-        if (!grid) return;
+    function closeActionModalIfOutside(e) {
+        if (e.target.id === 'actionOverlay') closeActionModal();
+    }
 
-        const nonCashMethods = (settings.paymentMethods || DEFAULT_SETTINGS.paymentMethods)
-            .filter(m => m.toLowerCase() !== 'cash');
+    function openEditVoucherModal(idx) {
+        const v = history[idx];
+        if (!v) return;
+        const sub = Number(v.sub) || v.items.reduce((s, i) => s + (Number(i.t) || 0), 0);
+        const extra = Number(v.extra) || 0;
+        const disc = Number(v.disc) || 0;
+        const due = getVoucherDueAmount(v);
+        const status = v.payStatus || (due > 0 ? 'Partial' : 'Paid');
+        const payOptionsHtml = payMethods.map(m => `<option value="${m.name}" ${(v.pay || 'Cash') === m.name ? 'selected' : ''}>${m.name}</option>`).join('');
 
-        const slots = [
-            { key: 'Contact', label: 'ဆိုင်သို့ ဆက်သွယ်ရန် QR (Contact)' },
-            ...nonCashMethods.map(m => ({ key: m, label: `${m} QR` }))
-        ];
+        const bodyHtml = `
+            <div class="form-row">
+                <div class="form-group"><label>ဝယ်ယူသူအမည်</label><input type="text" id="editVName" value="${(v.cName || '').replace(/"/g, '&quot;')}"></div>
+                <div class="form-group"><label>ဖုန်းနံပါတ်</label><input type="tel" id="editVPhone" value="${(v.cPhone || '').replace(/"/g, '&quot;')}"></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label>ဝန်ဆောင်ခ (+)</label><input type="number" id="editVExtra" value="${extra}" oninput="recalcEditVoucher(${sub})"></div>
+                <div class="form-group"><label>လျှော့ဈေး (-)</label><input type="number" id="editVDisc" value="${disc}" oninput="recalcEditVoucher(${sub})"></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label>ငွေပေးချေမှု</label><select id="editVPay">${payOptionsHtml}</select></div>
+                <div class="form-group">
+                    <label>အခြေအနေ</label>
+                    <select id="editVStatus" onchange="recalcEditVoucher(${sub})">
+                        <option value="Paid" ${status === 'Paid' ? 'selected' : ''}>Paid</option>
+                        <option value="Partial" ${status === 'Partial' ? 'selected' : ''}>Partial</option>
+                        <option value="Unpaid" ${status === 'Unpaid' ? 'selected' : ''}>Unpaid</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group" style="margin-bottom:6px;">
+                <label>ကျန်အကြွေးငွေ (KS)</label>
+                <input type="number" id="editVDue" value="${due}" min="0">
+            </div>
+            <div style="font-size:0.9rem; font-weight:700; color:var(--dark); margin-top:8px;">
+                Subtotal: ${sub.toLocaleString()} KS | ကျသင့်ငွေသစ်: <span id="editVTotalPreview">${Math.max(0, sub + extra - disc).toLocaleString()}</span> KS
+            </div>
+        `;
+        const footerHtml = `
+            <button type="button" class="pdf-btn btn-del" onclick="closeActionModal()">မလုပ်တော့ပါ</button>
+            <button type="button" class="btn-save-row" style="padding:8px 14px;" onclick="saveEditedVoucher(${idx}, ${sub})"><i class="fas fa-save"></i> ပြင်ဆင်ချက် သိမ်းမည်</button>
+        `;
+        openActionModal(`ဘောင်ချာ V-${v.vNo} ပြင်ဆင်ရန်`, bodyHtml, footerHtml);
+    }
 
-        grid.innerHTML = slots.map(slot => {
-            const imgSrc = (settings.qrImages && settings.qrImages[slot.key]) || '';
-            const previewHTML = imgSrc
-                ? `<img src="${imgSrc}" class="qr-preview-thumb" alt="${escapeHTML(slot.label)}">`
-                : `<div class="qr-preview-thumb" style="display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:0.75rem;">QR မရှိသေးပါ</div>`;
+    function recalcEditVoucher(sub) {
+        const extra = parseInt(document.getElementById('editVExtra')?.value, 10) || 0;
+        const disc = parseInt(document.getElementById('editVDisc')?.value, 10) || 0;
+        const total = Math.max(0, sub + extra - disc);
+        const totalEl = document.getElementById('editVTotalPreview');
+        if (totalEl) totalEl.innerText = total.toLocaleString();
 
+        const status = document.getElementById('editVStatus')?.value || 'Paid';
+        const dueInput = document.getElementById('editVDue');
+        if (dueInput) {
+            if (status === 'Paid') dueInput.value = '0';
+            else if (status === 'Unpaid') dueInput.value = String(total);
+        }
+    }
+
+    function saveEditedVoucher(idx, sub) {
+        const v = history[idx];
+        if (!v) return;
+
+        const cName = (document.getElementById('editVName')?.value || '').trim();
+        const cPhone = (document.getElementById('editVPhone')?.value || '').trim();
+        const extra = parseInt(document.getElementById('editVExtra')?.value, 10) || 0;
+        const disc = parseInt(document.getElementById('editVDisc')?.value, 10) || 0;
+        const pay = document.getElementById('editVPay')?.value || 'Cash';
+        const status = document.getElementById('editVStatus')?.value || 'Paid';
+        const total = Math.max(0, sub + extra - disc);
+
+        let due = parseInt(document.getElementById('editVDue')?.value, 10);
+        if (isNaN(due) || due < 0) due = 0;
+        if (status === 'Paid') due = 0;
+        else if (status === 'Unpaid') due = total;
+        else if (due > total) due = total;
+
+        v.cName = cName;
+        v.cPhone = cPhone;
+        v.sub = sub;
+        v.extra = extra;
+        v.disc = disc;
+        v.total = total;
+        v.pay = pay;
+        v.payStatus = due === 0 ? 'Paid' : status;
+        v.dueAmt = due;
+        v.paidAmt = Math.max(0, total - due);
+
+        history[idx] = v;
+        recalculateCustomersFromHistory();
+        closeActionModal();
+        renderHistory();
+        renderPdfList();
+        alert(`ဘောင်ချာ V-${v.vNo} ကို ပြင်ဆင်ပြီးပါပြီ။`);
+    }
+
+    function openCustomerDetailModal(encodedKey) {
+        const key = decodeURIComponent(encodedKey);
+        const cust = customersData[key];
+        if (!cust) return;
+
+        const matched = history.filter(h => getCustomerKey(h.cName, h.cPhone) === key);
+        const totalDue = matched.reduce((sum, h) => sum + getVoucherDueAmount(h), 0);
+
+        const rowsHtml = matched.length
+            ? matched.map(h => {
+                const due = getVoucherDueAmount(h);
+                return `
+                    <tr>
+                        <td><b>V-${h.vNo}</b><div style="font-size:0.75rem; color:var(--muted);">${h.date}</div></td>
+                        <td>${Number(h.total || 0).toLocaleString()} KS</td>
+                        <td>${due > 0 ? `<span class="status-credit">${due.toLocaleString()} KS</span>` : `<span class="status-paid">Paid</span>`}</td>
+                        <td>+${Number(h.earnedPoints || 0)} pts</td>
+                    </tr>
+                `;
+            }).join('')
+            : `<tr><td colspan="4" style="text-align:center; color:var(--muted);">ဘောင်ချာမှတ်တမ်း မရှိပါ။</td></tr>`;
+
+        const bodyHtml = `
+            <div style="margin-bottom:12px; font-size:0.9rem; line-height:1.7;">
+                <div><b>ဝယ်ယူသူ:</b> ${cust.name || '-'} (${cust.phone || '-'})</div>
+                <div><b>ဝယ်ယူမှု စုစုပေါင်း:</b> ${Number(cust.totalSpent || 0).toLocaleString()} KS (${cust.orders || 0} ကြိမ်) | <b>လက်ရှိ Point:</b> <span class="point-badge">${Number(cust.points || 0)} pts</span></div>
+                <div><b>လက်ကျန်အကြွေး:</b> <b style="color:${totalDue > 0 ? 'var(--danger)' : 'var(--success)'};">${totalDue.toLocaleString()} KS</b></div>
+            </div>
+            <div class="customer-table-wrap">
+                <table class="customer-table">
+                    <thead>
+                        <tr>
+                            <th>ဘောင်ချာ</th>
+                            <th>ကျသင့်ငွေ</th>
+                            <th>အခြေအနေ</th>
+                            <th>ရရှိ Point</th>
+                        </tr>
+                    </thead>
+                    <tbody>${rowsHtml}</tbody>
+                </table>
+            </div>
+        `;
+        openActionModal(`Customer မှတ်တမ်း - ${cust.name || 'Customer'}`, bodyHtml);
+    }
+
+    function openDailyClosingModal() {
+        const todayIso = new Date().toISOString().slice(0, 10);
+        const bodyHtml = `
+            <div class="form-group">
+                <label>စာရင်းပိတ်မည့် ရက်စွဲ</label>
+                <input type="date" id="closingDateInput" value="${todayIso}" onchange="renderDailyClosingSummary()">
+            </div>
+            <div id="closingSummaryContent" class="closing-summary-box"></div>
+        `;
+        const footerHtml = `
+            <button type="button" class="pdf-btn btn-del" onclick="closeActionModal()">ပိတ်မည်</button>
+            <button type="button" class="pdf-btn btn-view" onclick="copyDailyClosingText()"><i class="fas fa-copy"></i> ကူးယူမည်</button>
+        `;
+        openActionModal("နေ့စဉ် ငွေစာရင်းပိတ် အနှစ်ချုပ်", bodyHtml, footerHtml);
+        renderDailyClosingSummary();
+    }
+
+    function getDailyClosingStats(isoDate) {
+        const dayRows = history.filter(h => h.isoDate === isoDate);
+        let grossSales = 0;
+        let collectedTotal = 0;
+        let dueTotal = 0;
+        const byPay = {};
+
+        dayRows.forEach(h => {
+            const total = Number(h.total) || 0;
+            const collected = getVoucherCollectedAmount(h);
+            const due = getVoucherDueAmount(h);
+            const pay = (h.pay || 'Cash').trim() || 'Cash';
+
+            grossSales += total;
+            collectedTotal += collected;
+            dueTotal += due;
+            byPay[pay] = (byPay[pay] || 0) + collected;
+        });
+
+        return { isoDate, count: dayRows.length, grossSales, collectedTotal, dueTotal, byPay };
+    }
+
+    function renderDailyClosingSummary() {
+        const isoDate = document.getElementById('closingDateInput')?.value || new Date().toISOString().slice(0, 10);
+        const st = getDailyClosingStats(isoDate);
+        const box = document.getElementById('closingSummaryContent');
+        if (!box) return;
+
+        const payLines = Object.keys(st.byPay).length
+            ? Object.entries(st.byPay).map(([k, v]) => `<div>• ${k}: <b>${v.toLocaleString()} KS</b></div>`).join('')
+            : `<div style="color:var(--muted);">• ဝင်ငွေမှတ်တမ်း မရှိပါ။</div>`;
+
+        box.innerHTML = `
+            <div><b>ရက်စွဲ:</b> ${st.isoDate} | <b>ဘောင်ချာ:</b> ${st.count} စောင်</div>
+            <div><b>စုစုပေါင်း ရောင်းရငွေ:</b> <b>${st.grossSales.toLocaleString()} KS</b></div>
+            <div><b>လက်တွေ့ကောက်ခံရရှိငွေ:</b> <b style="color:var(--success);">${st.collectedTotal.toLocaleString()} KS</b></div>
+            <div><b>ကျန်အကြွေးငွေ:</b> <b style="color:var(--danger);">${st.dueTotal.toLocaleString()} KS</b></div>
+            <div style="margin-top:6px;"><b>ငွေပေးချေမှုအလိုက် လက်ဝင်ငွေ:</b></div>
+            ${payLines}
+        `;
+    }
+
+    function copyDailyClosingText() {
+        const isoDate = document.getElementById('closingDateInput')?.value || new Date().toISOString().slice(0, 10);
+        const st = getDailyClosingStats(isoDate);
+        const payText = Object.entries(st.byPay).map(([k, v]) => `- ${k}: ${v.toLocaleString()} KS`).join('\n') || '- မှတ်တမ်းမရှိပါ';
+        const summary = [
+            `${shopSettings.name} - နေ့စဉ်စာရင်းပိတ် (${st.isoDate})`,
+            `ဘောင်ချာအရေအတွက်: ${st.count} စောင်`,
+            `စုစုပေါင်း ရောင်းရငွေ: ${st.grossSales.toLocaleString()} KS`,
+            `လက်တွေ့ကောက်ခံရရှိငွေ: ${st.collectedTotal.toLocaleString()} KS`,
+            `ကျန်အကြွေးငွေ: ${st.dueTotal.toLocaleString()} KS`,
+            `ငွေပေးချေမှုအလိုက်:`,
+            payText
+        ].join('\n');
+
+        navigator.clipboard?.writeText(summary).then(() => {
+            alert("နေ့စဉ်စာရင်းပိတ် အနှစ်ချုပ်ကို ကူးယူပြီးပါပြီ။");
+        }).catch(() => {
+            alert(summary);
+        });
+    }
+
+    function closeVoucher() {
+        document.getElementById('vOverlay').style.display = 'none';
+        isNewSale = false;
+    }
+
+    function closeVoucherIfOutside(e) {
+        if (e.target.id === 'vOverlay') closeVoucher();
+    }
+
+    function triggerPrint() {
+        window.print();
+    }
+
+    async function downloadPDF() {
+        const el = document.getElementById('vCapture');
+        if (!window.html2canvas || !window.jspdf) {
+            alert("PDF library မတင်နိုင်သေးပါ။ အင်တာနက်ချိတ်ဆက်မှုကို စစ်ဆေးပါ။");
+            return;
+        }
+        try {
+            const canvas = await html2canvas(el, { scale: 2, backgroundColor: '#ffffff' });
+            const imgData = canvas.toDataURL('image/png');
+            const { jsPDF } = window.jspdf;
+            const pdfWidth = 80;
+            const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+            const pdf = new jsPDF({
+                orientation: 'portrait',
+                unit: 'mm',
+                format: [pdfWidth, Math.max(pdfHeight, 60)]
+            });
+            pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
+            pdf.save(`Voucher-${currentVoucherNo || 'receipt'}.pdf`);
+        } catch (err) {
+            console.error(err);
+            alert("PDF ထုတ်ရာတွင် အမှားဖြစ်သွားပါသည်။");
+        }
+    }
+
+    function parseLocalDate(isoDateStr) {
+        if (!isoDateStr || typeof isoDateStr !== "string") return null;
+        const parts = isoDateStr.split("-");
+        if (parts.length !== 3) return null;
+        const y = parseInt(parts[0], 10);
+        const m = parseInt(parts[1], 10) - 1;
+        const d = parseInt(parts[2], 10);
+        if (isNaN(y) || isNaN(m) || isNaN(d)) return null;
+        return new Date(y, m, d);
+    }
+
+    function renderCreditList() {
+        const tbody = document.getElementById('creditListBody');
+        if (!tbody) return;
+
+        const creditRows = history
+            .map((h, idx) => ({ h, idx, due: getVoucherDueAmount(h) }))
+            .filter(item => item.due > 0);
+
+        if (!creditRows.length) {
+            tbody.innerHTML = `<tr><td colspan="5" style="color:var(--muted); text-align:center;">လက်ကျန်အကြွေး မရှိပါ။</td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = creditRows.map(({ h, idx, due }) => `
+            <tr>
+                <td><b>V-${h.vNo}</b><div style="font-size:0.75rem; color:var(--muted);">${h.date}</div></td>
+                <td><b>${h.cName || '-'}</b>${h.cPhone ? `<div style="font-size:0.78rem; color:var(--muted);">${h.cPhone}</div>` : ''}</td>
+                <td>${Number(h.total || 0).toLocaleString()} KS</td>
+                <td><span class="status-credit">${due.toLocaleString()} KS</span></td>
+                <td><button type="button" class="btn-settle" onclick="settleCredit(${idx})"><i class="fas fa-check-circle"></i> ငွေရှင်းမည်</button></td>
+            </tr>
+        `).join('');
+    }
+
+    function renderMonthlyBreakdown() {
+        const tbody = document.getElementById('monthlyBreakdownBody');
+        if (!tbody) return;
+
+        const monthMap = {};
+        history.forEach(h => {
+            const dObj = parseLocalDate(h.isoDate);
+            if (!dObj) return;
+            const y = dObj.getFullYear();
+            const m = String(dObj.getMonth() + 1).padStart(2, '0');
+            const key = `${y}-${m}`;
+
+            if (!monthMap[key]) {
+                monthMap[key] = {
+                    key,
+                    label: `${y} / ${m} လ`,
+                    count: 0,
+                    total: 0
+                };
+            }
+            monthMap[key].count += 1;
+            monthMap[key].total += getVoucherCollectedAmount(h);
+        });
+
+        const rows = Object.values(monthMap).sort((a, b) => b.key.localeCompare(a.key));
+        if (!rows.length) {
+            tbody.innerHTML = `<tr><td colspan="3" style="color:var(--muted); text-align:center;">လအလိုက် ဝင်ငွေမှတ်တမ်း မရှိသေးပါ။</td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = rows.map(r => `
+            <tr>
+                <td><span class="month-pill">${r.label}</span></td>
+                <td>${r.count.toLocaleString()} စောင်</td>
+                <td><b style="color:var(--dark);">${r.total.toLocaleString()} KS</b></td>
+            </tr>
+        `).join('');
+    }
+
+    function renderPaymentBreakdown() {
+        const tbody = document.getElementById('paymentBreakdownBody');
+        if (!tbody) return;
+
+        const payMap = {};
+        history.forEach(h => {
+            const method = (h.pay || 'Cash').trim() || 'Cash';
+            if (!payMap[method]) {
+                payMap[method] = { method, count: 0, total: 0 };
+            }
+            payMap[method].count += 1;
+            payMap[method].total += getVoucherCollectedAmount(h);
+        });
+
+        const rows = Object.values(payMap).sort((a, b) => b.total - a.total);
+        if (!rows.length) {
+            tbody.innerHTML = `<tr><td colspan="3" style="color:var(--muted); text-align:center;">ငွေပေးချေမှု မှတ်တမ်း မရှိသေးပါ။</td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = rows.map(r => `
+            <tr>
+                <td><span class="pay-pill">${r.method}</span></td>
+                <td>${r.count.toLocaleString()} စောင်</td>
+                <td><b style="color:var(--dark);">${r.total.toLocaleString()} KS</b></td>
+            </tr>
+        `).join('');
+    }
+
+    function renderTopCustomers() {
+        const tbody = document.getElementById('topCustomersBody');
+        if (!tbody) return;
+
+        const list = Object.entries(customersData || {})
+            .map(([key, c]) => ({ key, ...c }))
+            .sort((a, b) => (b.totalSpent || 0) - (a.totalSpent || 0));
+
+        if (!list.length) {
+            tbody.innerHTML = `<tr><td colspan="6" style="color:var(--muted); text-align:center;">Customer မှတ်တမ်း မရှိသေးပါ။ ဝယ်ယူသူအမည် သို့မဟုတ် ဖုန်းထည့်ပြီး ဘောင်ချာထုတ်ပါ။</td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = list.slice(0, 10).map((c, i) => `
+            <tr>
+                <td><b>#${i + 1}</b></td>
+                <td>
+                    <b>${c.name || '-'}</b>
+                    ${c.phone ? `<div style="font-size:0.78rem; color:var(--muted);">${c.phone}</div>` : ''}
+                </td>
+                <td>${c.orders || 0} ကြိမ်</td>
+                <td><b style="color:var(--primary);">${Number(c.totalSpent || 0).toLocaleString()} KS</b></td>
+                <td><span class="point-badge">${Number(c.points || 0).toLocaleString()} pts</span></td>
+                <td><button type="button" class="btn-mini-view" onclick="openCustomerDetailModal('${encodeURIComponent(c.key)}')"><i class="fas fa-list"></i> ကြည့်မည်</button></td>
+            </tr>
+        `).join('');
+    }
+
+    function renderHistory() {
+        const now = new Date();
+        const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const dayOfWeek = todayStart.getDay();
+        const diffToMonday = (dayOfWeek + 6) % 7;
+        const weekStart = new Date(todayStart);
+        weekStart.setDate(todayStart.getDate() - diffToMonday);
+
+        const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
+        const nextMonthStart = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+
+        let dailyTotal = 0;
+        let weeklyTotal = 0;
+        let monthlyTotal = 0;
+
+        history.forEach(h => {
+            const amt = getVoucherCollectedAmount(h);
+            const dObj = parseLocalDate(h.isoDate);
+            if (!dObj) return;
+
+            if (dObj.getTime() === todayStart.getTime()) {
+                dailyTotal += amt;
+            }
+            if (dObj >= weekStart && dObj <= todayStart) {
+                weeklyTotal += amt;
+            }
+            if (dObj >= monthStart && dObj < nextMonthStart) {
+                monthlyTotal += amt;
+            }
+        });
+
+        const dailyEl = document.getElementById('statDaily');
+        const weeklyEl = document.getElementById('statWeekly');
+        const monthlyEl = document.getElementById('statMonthly');
+
+        if (dailyEl) dailyEl.innerText = dailyTotal.toLocaleString() + ' KS';
+        if (weeklyEl) weeklyEl.innerText = weeklyTotal.toLocaleString() + ' KS';
+        if (monthlyEl) monthlyEl.innerText = monthlyTotal.toLocaleString() + ' KS';
+
+        renderCreditList();
+        renderMonthlyBreakdown();
+        renderPaymentBreakdown();
+        renderTopCustomers();
+
+        const list = document.getElementById('historyList');
+        if (!history.length) {
+            list.innerHTML = `<p style="color:var(--muted);">အရောင်းမှတ်တမ်း မရှိသေးပါ။</p>`;
+            return;
+        }
+        list.innerHTML = history.map((h, idx) => {
+            const dueVal = getVoucherDueAmount(h);
+            const badgeHtml = dueVal > 0
+                ? `<span class="status-credit">ကျန်ငွေ ${dueVal.toLocaleString()} KS</span>`
+                : `<span class="status-paid">Paid</span>`;
             return `
-                <div class="qr-upload-box">
-                    <b>${escapeHTML(slot.label)}</b>
-                    ${previewHTML}
-                    <div class="qr-btn-group">
-                        <button type="button" class="pdf-btn btn-view" onclick="triggerQRUpload('${escapeHTML(slot.key)}')"><i class="fas fa-upload"></i> ပုံရွေးရန်</button>
-                        ${imgSrc ? `<button type="button" class="pdf-btn btn-del" onclick="removeQRImage('${escapeHTML(slot.key)}')"><i class="fas fa-trash"></i></button>` : ''}
+                <div class="report-card ${dueVal > 0 ? 'has-due' : ''}">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                        <b>V-${h.vNo}</b>
+                        <span style="font-size:0.8rem; color:var(--muted);">${h.date}</span>
+                    </div>
+                    <div style="font-size:0.85rem; color:var(--muted); margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+                        <span>${h.cName ? 'ဝယ်သူ: ' + h.cName + ' • ' : ''}${h.pay || 'Cash'}</span>
+                        ${badgeHtml}
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+                        <b style="color:var(--primary); font-size:1.05rem;">${Number(h.total).toLocaleString()} KS</b>
+                        <div style="display:flex; gap:6px;">
+                            <button class="pdf-btn btn-edit" onclick="openEditVoucherModal(${idx})"><i class="fas fa-edit"></i> ပြင်မည်</button>
+                            <button class="pdf-btn btn-view" onclick="viewHistoryVoucher(${idx})"><i class="fas fa-eye"></i> ကြည့်မည်</button>
+                        </div>
                     </div>
                 </div>
             `;
         }).join('');
     }
 
-    function triggerQRUpload(key) {
-        pendingQRUploadKey = key;
-        document.getElementById('qrFileInput').click();
+    function viewHistoryVoucher(idx) {
+        const v = history[idx];
+        if (!v) return;
+        currentVoucherNo = v.vNo;
+        populateVoucherModal(v);
     }
 
-    function handleQRFileSelected(e) {
-        const file = e.target.files?.[0];
-        if (!file || !pendingQRUploadKey) return;
-
-        const reader = new FileReader();
-        reader.onload = () => {
-            const img = new Image();
-            img.onload = () => {
-                // Storage မပြည့်စေရန် အရွယ်အစား ချုံ့ပြီး သိမ်းဆည်းခြင်း
-                const maxDim = 320;
-                let w = img.width;
-                let h = img.height;
-                if (w > maxDim || h > maxDim) {
-                    if (w > h) {
-                        h = Math.round((h * maxDim) / w);
-                        w = maxDim;
-                    } else {
-                        w = Math.round((w * maxDim) / h);
-                        h = maxDim;
-                    }
-                }
-                const canvas = document.createElement('canvas');
-                canvas.width = w;
-                canvas.height = h;
-                const ctx = canvas.getContext('2d');
-                ctx.fillStyle = '#ffffff';
-                ctx.fillRect(0, 0, w, h);
-                ctx.drawImage(img, 0, 0, w, h);
-
-                if (!settings.qrImages) settings.qrImages = {};
-                settings.qrImages[pendingQRUploadKey] = canvas.toDataURL('image/png', 0.9);
-                saveAll();
-                renderQRSettingsGrid();
-                pendingQRUploadKey = null;
-            };
-            img.src = reader.result;
-        };
-        reader.readAsDataURL(file);
-        e.target.value = '';
-    }
-
-    function removeQRImage(key) {
-        if (!settings.qrImages) return;
-        settings.qrImages[key] = '';
-        saveAll();
-        renderQRSettingsGrid();
-    }
-
-    function renderSettingsForm() {
-        document.getElementById('setShopName').value = settings.shopName || '';
-        document.getElementById('setShopAddr').value = settings.shopAddr || '';
-        document.getElementById('setShopPhone').value = settings.shopPhone || '';
-        document.getElementById('setPointUnit').value = settings.pointUnit || 5000;
-        document.getElementById('setPointVal').value = settings.pointVal || 100;
-
-        renderQRSettingsGrid();
-
-        const list = document.getElementById('catalogEditorList');
-        list.innerHTML = catalog.map((item, idx) => `
-            <div class="edit-item-row">
-                <input type="text" class="edit-name-input" id="catName_${idx}" value="${escapeHTML(item.name)}">
-                <input type="number" class="edit-price-input" id="catPrice_${idx}" value="${Number(item.price) || 0}">
-                <button type="button" class="btn-save-row" onclick="saveCatalogRow(${idx})"><i class="fas fa-check"></i></button>
-                <button type="button" class="pdf-btn btn-del" onclick="deleteCatalogRow(${idx})"><i class="fas fa-trash"></i></button>
+    function renderPdfList() {
+        const list = document.getElementById('pdfList');
+        if (!history.length) {
+            list.innerHTML = `<p style="color:var(--muted);">သိမ်းဆည်းထားသော Voucher မရှိသေးပါ။</p>`;
+            return;
+        }
+        list.innerHTML = history.map((h, idx) => `
+            <div class="pdf-item">
+                <div>
+                    <b>Voucher #${h.vNo}</b>
+                    <div style="font-size:0.8rem; color:var(--muted);">${h.date} • ${Number(h.total).toLocaleString()} KS</div>
+                </div>
+                <div class="pdf-actions">
+                    <button class="pdf-btn btn-edit" onclick="openEditVoucherModal(${idx})"><i class="fas fa-edit"></i> ပြင်မည်</button>
+                    <button class="pdf-btn btn-view" onclick="viewHistoryVoucher(${idx})"><i class="fas fa-print"></i> ဖွင့်မည်</button>
+                    <button class="pdf-btn btn-del" onclick="deleteHistoryVoucher(${idx})"><i class="fas fa-trash"></i></button>
+                </div>
             </div>
         `).join('');
     }
 
-    function saveShopSettings() {
-        settings.shopName = document.getElementById('setShopName').value.trim() || DEFAULT_SETTINGS.shopName;
-        settings.shopAddr = document.getElementById('setShopAddr').value.trim();
-        settings.shopPhone = document.getElementById('setShopPhone').value.trim();
-        settings.pointUnit = Math.max(100, Number(document.getElementById('setPointUnit').value) || 5000);
-        settings.pointVal = Math.max(1, Number(document.getElementById('setPointVal').value) || 100);
-        document.getElementById('headerShopName').textContent = settings.shopName;
-        saveAll();
-        refreshCustomerPointUI();
-        alert('ဆက်တင်များ သိမ်းဆည်းပြီးပါပြီ။');
+    function deleteHistoryVoucher(idx) {
+        if (!confirm("ဒီ Voucher မှတ်တမ်းကို ဖျက်မှာ သေချာပါသလား?")) return;
+        history.splice(idx, 1);
+        recalculateCustomersFromHistory();
+        renderPdfList();
+        renderHistory();
     }
 
-    function addNewCatalogItem() {
-        const name = document.getElementById('newItemName').value.trim();
-        const price = Number(document.getElementById('newItemPrice').value) || 0;
-        if (!name) return alert('ပစ္စည်းအမည် ထည့်ပါ။');
-        catalog.push({ name, price });
-        document.getElementById('newItemName').value = '';
-        document.getElementById('newItemPrice').value = '0';
-        saveAll();
-        renderCatalogUI();
-        renderSettingsForm();
+    function renderSettings() {
+        document.getElementById('setShopName').value = shopSettings.name || '';
+        document.getElementById('setShopAddress').value = shopSettings.address || '';
+        document.getElementById('setShopPhone').value = shopSettings.phone || '';
+        document.getElementById('setThanksMsg').value = shopSettings.thanks || '';
+
+        const stepEl = document.getElementById('setPointEarnStep');
+        const valEl = document.getElementById('setPointValueKs');
+        if (stepEl) stepEl.value = getEarnStepKs();
+        if (valEl) valEl.value = getPointValueKs();
+        applyPointRateLabels();
+
+        renderManageItems();
     }
 
-    function saveCatalogRow(idx) {
-        const name = document.getElementById(`catName_${idx}`).value.trim();
-        const price = Number(document.getElementById(`catPrice_${idx}`).value) || 0;
-        if (!name) return;
-        catalog[idx] = { name, price };
-        saveAll();
-        renderCatalogUI();
-        renderSettingsForm();
+    function renderManageItems() {
+        const box = document.getElementById('manageItemsList');
+        if (!items.length) {
+            box.innerHTML = `<p style="color:var(--muted); font-size:0.85rem;">ပစ္စည်းစာရင်း မရှိပါ။</p>`;
+            return;
+        }
+        box.innerHTML = items.map((item, idx) => `
+            <div class="edit-item-row">
+                <input type="text" id="editName_${idx}" class="edit-name-input" value="${item.name.replace(/"/g, '&quot;')}" placeholder="ပစ္စည်းအမည်">
+                <input type="number" id="editPrice_${idx}" class="edit-price-input" value="${item.price}" min="1" placeholder="ဈေးနှုန်း">
+                <button type="button" class="btn-save-row" onclick="updateItemRow(${idx})" title="သိမ်းမည်"><i class="fas fa-check"></i></button>
+                <i class="fas fa-trash-alt trash-btn" onclick="deleteItem(${idx})"></i>
+            </div>
+        `).join('');
     }
 
-    function deleteCatalogRow(idx) {
-        catalog.splice(idx, 1);
-        saveAll();
-        renderCatalogUI();
-        renderSettingsForm();
+    function updateItemRow(idx) {
+        const nameInput = document.getElementById(`editName_${idx}`);
+        const priceInput = document.getElementById(`editPrice_${idx}`);
+        if (!nameInput || !priceInput) return;
+
+        const newName = nameInput.value.trim();
+        const newPrice = parseInt(priceInput.value, 10);
+
+        if (!newName) {
+            alert("ပစ္စည်းအမည် ထည့်ပေးပါ။");
+            nameInput.focus();
+            return;
+        }
+        if (isNaN(newPrice) || newPrice <= 0) {
+            alert("ဈေးနှုန်းကို 0 ထက်ကြီးတဲ့ ဂဏန်းမှန် ထည့်ပေးပါ။");
+            priceInput.focus();
+            return;
+        }
+
+        items[idx] = { name: newName, price: newPrice };
+        localStorage.setItem('min_items', JSON.stringify(items));
+        initPOS();
+        alert(`"${newName}" ဈေးနှုန်း (${newPrice.toLocaleString()} KS) သိမ်းဆည်းပြီးပါပြီ။`);
     }
 
-    function exportBackupJSON() {
-        const payload = {
-            exportedAt: new Date().toISOString(),
-            catalog,
-            settings,
-            vouchers,
-            customers
-        };
-        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `min-pos-backup-${new Date().toISOString().slice(0, 10)}.json`;
-        a.click();
-        URL.revokeObjectURL(url);
+    function saveNewItem() {
+        const name = document.getElementById('newIName').value.trim();
+        const price = parseInt(document.getElementById('newIPrice').value, 10) || 0;
+        if (!name || price <= 0) {
+            alert("ပစ္စည်းအမည်နှင့် ဈေးနှုန်း မှန်ကန်စွာ ထည့်ပါ။");
+            return;
+        }
+        items.push({ name, price });
+        localStorage.setItem('min_items', JSON.stringify(items));
+        document.getElementById('newIName').value = '';
+        document.getElementById('newIPrice').value = '';
+        renderManageItems();
+        initPOS();
     }
 
-    function importBackupJSON(e) {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-            try {
-                const data = JSON.parse(reader.result);
-                if (Array.isArray(data.catalog)) catalog = data.catalog;
-                if (data.settings) {
-                    settings = {
-                        ...DEFAULT_SETTINGS,
-                        ...data.settings,
-                        qrImages: { ...DEFAULT_SETTINGS.qrImages, ...(data.settings.qrImages || {}) }
-                    };
-                }
-                if (Array.isArray(data.vouchers)) vouchers = data.vouchers;
-                if (data.customers && typeof data.customers === 'object') customers = data.customers;
-                saveAll();
-                initApp();
-                alert('Backup data ပြန်လည်ထည့်သွင်းပြီးပါပြီ။');
-            } catch (err) {
-                alert('JSON ဖိုင် ဖတ်မရပါ။');
-            }
-            e.target.value = '';
-        };
-        reader.readAsText(file);
+    function deleteItem(idx) {
+        if (!confirm(`"${items[idx]?.name}" ကို ဖျက်မှာ သေချာပါသလား?`)) return;
+        items.splice(idx, 1);
+        localStorage.setItem('min_items', JSON.stringify(items));
+        renderManageItems();
+        initPOS();
     }
 
-    window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        deferredInstallPrompt = e;
-        document.getElementById('btnInstall').style.display = 'inline-block';
-    });
-
-    async function installApp() {
-        if (!deferredInstallPrompt) return;
-        deferredInstallPrompt.prompt();
-        await deferredInstallPrompt.userChoice;
-        deferredInstallPrompt = null;
-        document.getElementById('btnInstall').style.display = 'none';
-    }
-
-    initApp();
+    // Initial load
+    recalculateCustomersFromHistory();
+    initPOS();
 </script>
 </body>
 </html>
