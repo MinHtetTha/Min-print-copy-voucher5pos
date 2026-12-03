@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Min print&copy - Spin & Win POS Pro</title>
+    <meta name="theme-color" content="#FF8C00">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Min Spin">
+    <link rel="apple-touch-icon" href="442.png">
+    <link rel="manifest" href="manifest.json">
+    <style>
+        :root {
+            --primary: #FF8C00;
+            --primary-dark: #ea580c;
+            --primary-soft: #fff7ed;
+            --primary-border: #fed7aa;
+            --dark: #1e293b;
+            --surface: #ffffff;
+            --bg: #fdf8f3;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --success: #059669;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Pyidaungsu, sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: #fff;
+            padding: 14px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 16px rgba(234, 88, 12, 0.22);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            object-fit: cover;
+            background: rgba(255,255,255,0.2);
+            border: 2px solid rgba(255,255,255,0.75);
+        }
+
+        .brand h1 {
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+
+        .brand small {
+            display: block;
+            font-size: 0.75rem;
+            opacity: 0.92;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: rgba(255,255,255,0.18);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.35);
+            padding: 8px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        .nav-btn.active {
+            background: #fff;
+            color: var(--primary-dark);
+            border-color: #fff;
+        }
+
+        .install-btn {
+            background: var(--dark);
+            color: #fff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: none;
+        }
+
+        .main-container {
+            max-width: 1180px;
+            width: 100%;
+            margin: 20px auto;
+            padding: 0 16px 40px;
+        }
+
+        .stats-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .stat-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+            border-radius: 14px;
+            padding: 14px 16px;
+        }
+
+        .stat-box span {
+            font-size: 0.78rem;
+            color: var(--muted);
+            font-weight: 600;
+            display: block;
+        }
+
+        .stat-box strong {
+            font-size: 1.35rem;
+            color: var(--dark);
+            font-weight: 800;
+            margin-top: 2px;
+            display: block;
+        }
+
+        .spin-grid {
+            display: grid;
+            grid-template-columns: 1.08fr 0.92fr;
+            gap: 22px;
+            align-items: start;
+        }
+
+        .settings-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 22px;
+            align-items: start;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+        }
+
+        .wheel-stage {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 0 8px;
+        }
+
+        .pointer {
+            width: 0;
+            height: 0;
+            border-left: 17px solid transparent;
+            border-right: 17px solid transparent;
+            border-top: 32px solid var(--primary-dark);
+            filter: drop-shadow(0 3px 5px rgba(234, 88, 12, 0.35));
+            margin-bottom: -11px;
+            z-index: 5;
+        }
+
+        .wheel-wrap {
+            position: relative;
+            width: 340px;
+            max-width: 100%;
+            height: 340px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        canvas#wheelCanvas {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            box-shadow: 0 12px 28px rgba(234, 88, 12, 0.16);
+            border: 6px solid var(--primary);
+        }
+
+        .wheel-center-logo {
+            position: absolute;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: #fff;
+            border: 3px solid var(--primary-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            pointer-events: none;
+            font-weight: 800;
+            font-size: 0.72rem;
+            color: var(--primary-dark);
+        }
+
+        .wheel-center-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .spin-btn {
+            margin-top: 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: #fff;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 14px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            cursor: pointer;
+            width: 100%;
+            max-width: 340px;
+            box-shadow: 0 6px 16px rgba(234, 88, 12, 0.28);
+        }
+
+        .spin-btn:disabled {
+            background: #cbd5e1;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        h2.section-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            margin-bottom: 14px;
+            color: var(--dark);
+        }
+
+        .pos-banner {
+            background: var(--primary-soft);
+            border: 1px solid var(--primary-border);
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.82rem;
+        }
+
+        .pos-badge {
+            background: var(--primary-dark);
+            color: #fff;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.74rem;
+            white-space: nowrap;
+        }
+
+        /* Face Scan Box */
+        .face-box {
+            background: #fffaf5;
+            border: 1.5px dashed var(--primary);
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 14px;
+        }
+
+        .face-preview-row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-top: 8px;
+        }
+
+        .face-thumb {
+            width: 64px;
+            height: 64px;
+            border-radius: 12px;
+            object-fit: cover;
+            background: #f1f5f9;
+            border: 1px solid var(--border);
+            display: none;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--muted);
+            margin-bottom: 5px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.94rem;
+            outline: none;
+            background: #fff;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--primary);
+        }
+
+        .toggle-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 10px;
+            background: var(--primary-soft);
+            gap: 12px;
+        }
+
+        .toggle-text b {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--dark);
+        }
+
+        .toggle-text small {
+            font-size: 0.78rem;
+            color: var(--muted);
+        }
+
+        .toggle-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--primary-dark);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .history-list {
+            margin-top: 12px;
+            max-height: 280px;
+            overflow-y: auto;
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 11px 12px;
+            border-bottom: 1px dashed var(--border);
+            font-size: 0.88rem;
+            gap: 10px;
+        }
+
+        .history-item:last-child {
+            border-bottom: none;
+        }
+
+        .prize-tag {
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+            border: 1px solid var(--primary-border);
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.78rem;
+            white-space: nowrap;
+        }
+
+        .coupon-code {
+            display: inline-block;
+            margin-top: 4px;
+            font-family: monospace;
+            font-size: 0.76rem;
+            background: #f1f5f9;
+            color: var(--dark);
+            padding: 2px 7px;
+            border-radius: 6px;
+        }
+
+        .claim-btn {
+            border: none;
+            padding: 4px 8px;
+            border-radius: 7px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 4px;
+        }
+
+        .claim-btn.active-coupon {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .claim-btn.used-coupon {
+            background: #f1f5f9;
+            color: var(--muted);
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: var(--dark);
+            border: 1px solid var(--border);
+            padding: 8px 12px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 0.84rem;
+            font-weight: 600;
+        }
+
+        .btn-orange-sm {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 7px 12px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .btn-danger {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+            padding: 7px 11px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .btn-add {
+            background: var(--dark);
+            color: #fff;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .btn-save {
+            background: var(--primary-dark);
+            color: #fff;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.94rem;
+            font-weight: 700;
+        }
+
+        .prize-row {
+            display: grid;
+            grid-template-columns: 1.5fr 0.75fr 0.65fr 0.6fr auto;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .prob-pill {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            text-align: center;
+            background: var(--primary-soft);
+            border: 1px solid var(--primary-border);
+            padding: 6px 4px;
+            border-radius: 8px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .modal-box {
+            background: #fff;
+            border-radius: 20px;
+            padding: 24px 20px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 22px 45px rgba(0,0,0,0.25);
+            position: relative;
+            z-index: 1002;
+        }
+
+        .modal-prize {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin: 12px 0;
+            padding: 13px;
+            background: var(--primary-soft);
+            border-radius: 14px;
+            border: 1.5px dashed var(--primary);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        video#camVideo {
+            width: 100%;
+            max-height: 240px;
+            border-radius: 12px;
+            background: #0f172a;
+            object-fit: cover;
+            transform: scaleX(-1);
+        }
+
+        .face-guide-note {
+            font-size: 0.78rem;
+            color: var(--muted);
+            margin-top: 8px;
+        }
+
+        #confettiCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1001;
+            display: none;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--dark);
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s;
+            z-index: 2000;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+
+        @media print {
+            body * { visibility: hidden; }
+            #resultModal, #resultModal * { visibility: visible; }
+            #resultModal { position: static; background: none; display: block !important; }
+            .modal-actions { display: none !important; }
+        }
+
+        @media (max-width: 900px) {
+            .stats-strip, .spin-grid, .settings-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-row-2 {
+                grid-template-columns: 1fr;
+            }
+            .prize-row {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="brand">
+        <img src="442.png" alt="Logo" class="brand-logo" onerror="this.style.display='none'">
+        <div>
+            <h1 id="headerTitle">Min print&copy — Spin & Win</h1>
+            <small>POS Sync • Face Scan • Customer Rewards</small>
+        </div>
+    </div>
+    <div class="header-actions">
+        <button class="install-btn" id="btnInstall" onclick="installPWA()">Install App</button>
+        <button class="nav-btn active" id="tabSpin" onclick="switchView('spin')">ကံစမ်းမဲလှည့်ရန်</button>
+        <button class="nav-btn" id="tabSettings" onclick="switchView('settings')">ဆုမဲဆက်တင်</button>
+    </div>
+</header>
+
+<div class="main-container">
+    <!-- TODAY STATS -->
+    <div class="stats-strip">
+        <div class="stat-box">
+            <span>ဒီနေ့ လှည့်ခဲ့သည့်အကြိမ်</span>
+            <strong id="statTodaySpins">0</strong>
+        </div>
+        <div class="stat-box">
+            <span>ဆုမဲ / Coupon ထွက်သည့်အကြိမ်</span>
+            <strong id="statTodayWins">0</strong>
+        </div>
+        <div class="stat-box">
+            <span>အသုံးပြုပြီး Coupon</span>
+            <strong id="statUsedCoupons">0</strong>
+        </div>
+    </div>
+
+    <!-- SPIN VIEW -->
+    <div id="spinView" class="spin-grid">
+        <div class="card wheel-stage">
+            <div class="pointer"></div>
+            <div class="wheel-wrap">
+                <canvas id="wheelCanvas" width="340" height="340"></canvas>
+                <div class="wheel-center-logo" id="wheelCenterLogo">
+                    <img src="442.png" alt="MIN" onerror="this.parentElement.innerText='MIN'">
+                </div>
+            </div>
+            <button class="spin-btn" id="spinBtn" onclick="startSpin()">စက်ဝိုင်းလှည့်မည် (SPIN)</button>
+        </div>
+
+        <div class="card">
+            <div class="pos-banner">
+                <span>POS Link: <b id="posSyncStatus">Ready (Local & Tab Sync)</b></span>
+                <button type="button" class="btn-orange-sm" onclick="pullLatestPosOrder()">POS မှ ဆွဲယူမည်</button>
+            </div>
+
+            <div class="face-box" id="faceScanSection">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                    <b style="font-size:0.88rem; color:var(--dark);">Face Scan (Customer Verification)</b>
+                    <button type="button" class="btn-orange-sm" onclick="openFaceModal()">Face Scan ဖွင့်မည်</button>
+                </div>
+                <div class="face-preview-row">
+                    <img id="faceThumbImg" class="face-thumb" alt="Face Scan">
+                    <div style="font-size:0.8rem; color:var(--muted);" id="faceScanStatusText">
+                        Scan မလုပ်ရသေးပါ
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="section-title">ဝယ်ယူသူ အချက်အလက်</h2>
+            <div class="form-group">
+                <label id="voucherLabel">ဘောင်ချာ / အော်ဒါ နံပါတ် (Optional)</label>
+                <input type="text" id="voucherNo" placeholder="ဥပမာ - V-0045">
+            </div>
+            <div class="form-group">
+                <label>Customer အမည် သို့မဟုတ် ဖုန်းနံပါတ်</label>
+                <input type="text" id="custInfo" placeholder="ဥပမာ - မသီတာ / 09xxxxxxxxx">
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:18px;">
+                <h2 class="section-title" style="margin-bottom:0;">လှည့်ခဲ့သော မှတ်တမ်း</h2>
+                <button class="btn-secondary" onclick="clearHistory()">မှတ်တမ်းရှင်းရန်</button>
+            </div>
+            <div class="history-list" id="historyList"></div>
+        </div>
+    </div>
+
+    <!-- SETTINGS VIEW -->
+    <div id="settingsView" class="hidden">
+        <div class="settings-grid">
+            <!-- Left: Function, POS & Face Scan Controls -->
+            <div class="card">
+                <h2 class="section-title">Function • POS • Face Scan ဆက်တင်များ</h2>
+
+                <div class="form-group">
+                    <label>ဆိုင်အမည် / Header စာသား</label>
+                    <input type="text" id="cfgShopName" placeholder="Min print&copy — Spin & Win">
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label>လှည့်ချိန် (စက္ကန့်)</label>
+                        <input type="number" id="cfgDuration" min="1.5" max="10" step="0.5" value="3.8">
+                    </div>
+                    <div class="form-group">
+                        <label>အပိုလှည့်ပတ်အရေအတွက်</label>
+                        <input type="number" id="cfgExtraSpins" min="2" max="15" step="1" value="6">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Customer တစ်ဦး တစ်နေ့ လှည့်ခွင့်အများဆုံး (0 = အကန့်အသတ်မရှိ)</label>
+                    <input type="number" id="cfgDailyLimit" min="0" max="50" step="1" value="0">
+                </div>
+
+                <div class="toggle-item">
+                    <div class="toggle-text">
+                        <b>Face Scan ဖွင့်ထားရန်</b>
+                        <small>ကင်မရာဖြင့် မျက်နှာ Scan ဖမ်းယူပြီး မှတ်တမ်းတွင် သိမ်းမည်</small>
+                    </div>
+                    <input type="checkbox" id="cfgFaceScan">
+                </div>
+
+                <div class="toggle-item">
+                    <div class="toggle-text">
+                        <b>Face Scan မဖြစ်မနေ လုပ်ခိုင်းရန်</b>
+                        <small>Face Scan ပြီးမှ စက်ဝိုင်းလှည့်ခွင့် ပေးမည်</small>
+                    </div>
+                    <input type="checkbox" id="cfgRequireFace">
+                </div>
+
+                <div class="toggle-item">
+                    <div class="toggle-text">
+                        <b>နောက်ခံအသံ & Sound Effects</b>
+                        <small>လှည့်နေစဉ် Tick အသံနှင့် ဆုထွက်ချိန် အသံဖွင့်မည်</small>
+                    </div>
+                    <input type="checkbox" id="cfgSound">
+                </div>
+
+                <div class="toggle-item">
+                    <div class="toggle-text">
+                        <b>1 Order / 1 Spin ထိန်းချုပ်မှု</b>
+                        <small>ဘောင်ချာနံပါတ်တူ ထပ်လှည့်ခွင့် မပေးပါ</small>
+                    </div>
+                    <input type="checkbox" id="cfgLockVoucher">
+                </div>
+
+                <div class="toggle-item">
+                    <div class="toggle-text">
+                        <b>ဘောင်ချာနံပါတ် မဖြစ်မနေထည့်ရန်</b>
+                        <small>ဘောင်ချာနံပါတ် မထည့်ဘဲ လှည့်ခွင့်မပေးပါ</small>
+                    </div>
+                    <input type="checkbox" id="cfgRequireVoucher">
+                </div>
+
+                <div class="toggle-item">
+                    <div class="toggle-text">
+                        <b>လှည့်ပြီးနောက် Input များ ရှင်းရန်</b>
+                        <small>ဘောင်ချာနှင့် Customer အချက်အလက်ကို အလိုအလျောက် ရှင်းမည်</small>
+                    </div>
+                    <input type="checkbox" id="cfgAutoClear">
+                </div>
+
+                <div style="display:flex; gap:10px; margin-top:16px; flex-wrap:wrap;">
+                    <button class="btn-save" onclick="saveAllSettings()">ဆက်တင်အားလုံး သိမ်းမည်</button>
+                    <button class="btn-secondary" onclick="resetAllDefaults()">မူလအတိုင်း ပြန်ထားမည်</button>
+                </div>
+
+                <hr style="border:none; border-top:1px solid var(--border); margin:18px 0;">
+                <h2 class="section-title">Backup / Restore Data</h2>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <button class="btn-secondary" onclick="exportDataJSON()">Backup ဖိုင်ထုတ်မည်</button>
+                    <label class="btn-secondary" style="margin:0; cursor:pointer;">
+                        Backup ပြန်ထည့်မည်
+                        <input type="file" accept=".json" style="display:none;" onchange="importDataJSON(event)">
+                    </label>
+                </div>
+            </div>
+
+            <!-- Right: Prizes & Probabilities -->
+            <div class="card">
+                <h2 class="section-title">ဆုမဲ / လျှော့ဈေး အကွက်များ</h2>
+                <p style="font-size:0.83rem; color:var(--muted); margin-bottom:14px;">
+                    "ထွက်နှုန်း (Weight)" များလေ ဆုမဲထွက်နိုင်ခြေ (%) ပိုများလေ ဖြစ်ပါသည်။
+                </p>
+                <div id="prizeEditorList"></div>
+                <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
+                    <button class="btn-add" onclick="addPrizeRow()">+ ဆုမဲအကွက် အသစ်ထည့်မည်</button>
+                    <button class="btn-save" onclick="saveAllSettings()">ဆက်တင်အားလုံး သိမ်းမည်</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<canvas id="confettiCanvas"></canvas>
+
+<!-- FACE SCAN MODAL -->
+<div class="modal-backdrop" id="faceModal">
+    <div class="modal-box">
+        <h3 style="font-size:1.05rem; font-weight:800; color:var(--dark); margin-bottom:10px;">Customer Face Scan</h3>
+        <video id="camVideo" autoplay playsinline></video>
+        <div class="face-guide-note" id="faceModalNote">မျက်နှာကို ကင်မရာရှေ့တွင် ရှင်းလင်းစွာ ထားပါ။</div>
+        <div class="modal-actions">
+            <button type="button" class="btn-secondary" style="flex:1;" onclick="closeFaceModal()">ပိတ်မည်</button>
+            <button type="button" class="btn-orange-sm" style="flex:1.4; padding:10px;" onclick="captureFaceScan()">Scan ဖမ်းယူမည်</button>
+        </div>
+    </div>
+</div>
+
+<!-- RESULT MODAL -->
+<div class="modal-backdrop" id="resultModal">
+    <div class="modal-box">
+        <div style="font-size:0.9rem; color:var(--muted); font-weight:700;" id="modalHeaderTitle">Min print&copy ရလဒ်</div>
+        <div id="modalCust" style="font-size:0.95rem; margin-top:6px; font-weight:600;"></div>
+        <div class="modal-prize" id="modalPrizeText"></div>
+        <div style="font-size:0.84rem; color:var(--muted);">
+            Coupon Code: <b id="modalCouponCode" style="font-family:monospace; color:var(--dark); font-size:0.95rem;"></b>
+        </div>
+        <div class="modal-actions">
+            <button class="btn-secondary" style="flex:1;" onclick="copyCoupon()">Copy Code</button>
+            <button class="btn-secondary" style="flex:1;" onclick="window.print()">Print</button>
+        </div>
+        <button class="spin-btn" style="margin-top:10px; padding:11px 20px;" onclick="closeModal()">အိုကေ (ဆက်လက်အသုံးပြုမည်)</button>
+    </div>
+</div>
+
+<div class="toast" id="toastBox">သိမ်းဆည်းပြီးပါပြီ</div>
+
+<script>
+    if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
+
+    let deferredPrompt = null;
+    window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        document.getElementById("btnInstall").style.display = "inline-block";
+    });
+
+    function installPWA() {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(() => {
+            deferredPrompt = null;
+            document.getElementById("btnInstall").style.display = "none";
+        });
+    }
+
+    const orangePalette = ["#FF8C00", "#ea580c", "#1e293b", "#f59e0b", "#059669", "#d97706"];
+
+    const defaultConfig = {
+        shopName: "Min print&copy — Spin & Win",
+        durationSec: 3.8,
+        extraSpins: 6,
+        dailyLimit: 0,
+        faceScanEnabled: true,
+        requireFace: false,
+        soundEnabled: true,
+        lockVoucher: true,
+        requireVoucher: false,
+        autoClear: true
+    };
+
+    const defaultPrizes = [
+        { label: "5% OFF", weight: 30, color: "#FF8C00" },
+        { label: "500 KS OFF", weight: 25, color: "#1e293b" },
+        { label: "10% OFF", weight: 15, color: "#ea580c" },
+        { label: "A4 Print Free (3p)", weight: 10, color: "#059669" },
+        { label: "1,000 KS OFF", weight: 8, color: "#d97706" },
+        { label: "ကံထပ်စမ်းပါ", weight: 35, color: "#64748b" }
+    ];
+
+    let config = { ...defaultConfig, ...(JSON.parse(localStorage.getItem("min_spin_config")) || {}) };
+    let prizes = JSON.parse(localStorage.getItem("min_spin_prizes")) || JSON.parse(JSON.stringify(defaultPrizes));
+    let spinHistory = JSON.parse(localStorage.getItem("min_spin_history")) || [];
+    let usedVouchers = JSON.parse(localStorage.getItem("min_spin_vouchers")) || [];
+
+    // POS Sync Channel
+    const posSyncChannel = new BroadcastChannel("min_pos_spin_sync");
+    function applyPosOrderData(data) {
+        if (!data) return;
+        if (data.voucherNo) document.getElementById("voucherNo").value = data.voucherNo;
+        if (data.customer) document.getElementById("custInfo").value = data.customer;
+        document.getElementById("posSyncStatus").innerText = `Synced: ${data.voucherNo || "Order"}`;
+        showToast("POS မှ အချက်အလက် ဆွဲယူပြီးပါပြီ");
+    }
+
+    function pullLatestPosOrder() {
+        try {
+            const raw = localStorage.getItem("min_pos_active_order");
+            if (raw) {
+                applyPosOrderData(JSON.parse(raw));
+            } else {
+                showToast("POS မှ လက်ရှိ Order မတွေ့သေးပါ");
+            }
+        } catch {
+            showToast("POS Data ဖတ်မရပါ");
+        }
+    }
+
+    posSyncChannel.onmessage = (event) => {
+        if (event.data && event.data.type === "POS_ORDER") {
+            applyPosOrderData(event.data.data);
+        }
+    };
+
+    // Face Scan State
+    let camStream = null;
+    let faceVerified = false;
+    let faceSnapshotDataUrl = "";
+    let faceDetectorInstance = null;
+    if ("FaceDetector" in window) {
+        try {
+            faceDetectorInstance = new window.FaceDetector({ fastMode: true });
+        } catch {
+            faceDetectorInstance = null;
+        }
+    }
+
+    async function openFaceModal() {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            alert("ဤ Browser တွင် ကင်မရာ အသုံးပြု၍ မရပါ။");
+            return;
+        }
+        try {
+            camStream = await navigator.mediaDevices.getUserMedia({
+                video: { facingMode: "user" },
+                audio: false
+            });
+            const video = document.getElementById("camVideo");
+            video.srcObject = camStream;
+            document.getElementById("faceModalNote").innerText = faceDetectorInstance
+                ? "FaceDetector Active — မျက်နှာကို ရှင်းလင်းစွာ ထားပြီး Scan ဖမ်းပါ။"
+                : "Camera Ready — မျက်နှာကို ဘောင်အတွင်း ထားပြီး Scan ဖမ်းပါ။";
+            document.getElementById("faceModal").style.display = "flex";
+        } catch {
+            alert("ကင်မရာ ဖွင့်ခွင့် မရပါ (Camera permission / HTTPS လိုအပ်နိုင်ပါသည်)။");
+        }
+    }
+
+    function closeFaceModal() {
+        if (camStream) {
+            camStream.getTracks().forEach(t => t.stop());
+            camStream = null;
+        }
+        document.getElementById("faceModal").style.display = "none";
+    }
+
+    async function captureFaceScan() {
+        const video = document.getElementById("camVideo");
+        if (!video.videoWidth || !video.videoHeight) return;
+
+        if (faceDetectorInstance) {
+            try {
+                const faces = await faceDetectorInstance.detect(video);
+                if (!faces || faces.length === 0) {
+                    document.getElementById("faceModalNote").innerText = "မျက်နှာ မတွေ့သေးပါ — အလင်းရောင်ကောင်းပြီး မျက်နှာကို ရှင်းလင်းစွာ ပြပါ။";
+                    return;
+                }
+            } catch {
+                // Fallback to frame capture if native detector throws
+            }
+        }
+
+        const snapCanvas = document.createElement("canvas");
+        snapCanvas.width = 160;
+        snapCanvas.height = 160;
+        const sCtx = snapCanvas.getContext("2d");
+        sCtx.translate(160, 0);
+        sCtx.scale(-1, 1);
+        sCtx.drawImage(video, 0, 0, 160, 160);
+        faceSnapshotDataUrl = snapCanvas.toDataURL("image/jpeg", 0.7);
+        faceVerified = true;
+
+        const thumb = document.getElementById("faceThumbImg");
+        thumb.src = faceSnapshotDataUrl;
+        thumb.style.display = "block";
+        document.getElementById("faceScanStatusText").innerHTML = `<span style="color:#059669; font-weight:700;">Face Scan Verified</span>`;
+        closeFaceModal();
+        showToast("Face Scan ပြီးစီးပါပြီ");
+    }
+
+    function resetFaceScanUI() {
+        faceVerified = false;
+        faceSnapshotDataUrl = "";
+        const thumb = document.getElementById("faceThumbImg");
+        thumb.src = "";
+        thumb.style.display = "none";
+        document.getElementById("faceScanStatusText").innerText = "Scan မလုပ်ရသေးပါ";
+    }
+
+    // Audio Synthesizer
+    let audioCtx = null;
+    function getAudioCtx() {
+        if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (AudioContextClass) audioCtx = new AudioContextClass();
+        }
+        if (audioCtx && audioCtx.state === "suspended") {
+            audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+    }
+
+    function playTickSound() {
+        if (!config.soundEnabled) return;
+        const ctxAudio = getAudioCtx();
+        if (!ctxAudio) return;
+        const osc = ctxAudio.createOscillator();
+        const gain = ctxAudio.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(820, ctxAudio.currentTime);
+        gain.gain.setValueAtTime(0.08, ctxAudio.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctxAudio.currentTime + 0.045);
+        osc.connect(gain);
+        gain.connect(ctxAudio.destination);
+        osc.start();
+        osc.stop(ctxAudio.currentTime + 0.05);
+    }
+
+    function playWinSound(isRetry) {
+        if (!config.soundEnabled) return;
+        const ctxAudio = getAudioCtx();
+        if (!ctxAudio) return;
+        const notes = isRetry ? [360, 280] : [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, idx) => {
+            const osc = ctxAudio.createOscillator();
+            const gain = ctxAudio.createGain();
+            const start = ctxAudio.currentTime + idx * 0.11;
+            osc.type = isRetry ? "sine" : "triangle";
+            osc.frequency.setValueAtTime(freq, start);
+            gain.gain.setValueAtTime(0.12, start);
+            gain.gain.exponentialRampToValueAtTime(0.001, start + 0.25);
+            osc.connect(gain);
+            gain.connect(ctxAudio.destination);
+            osc.start(start);
+            osc.stop(start + 0.26);
+        });
+    }
+
+    const canvas = document.getElementById("wheelCanvas");
+    const ctx = canvas.getContext("2d");
+    let currentAngle = 0;
+    let isSpinning = false;
+    let lastTickSlice = -1;
+
+    function getTodayKey() {
+        return new Date().toLocaleDateString("en-CA");
+    }
+
+    function showToast(msg) {
+        const toast = document.getElementById("toastBox");
+        toast.innerText = msg;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    function applyConfigToUI() {
+        document.getElementById("headerTitle").innerText = config.shopName;
+        document.getElementById("modalHeaderTitle").innerText = `${config.shopName} ရလဒ်`;
+        document.getElementById("voucherLabel").innerText = config.requireVoucher
+            ? "ဘောင်ချာ / အော်ဒါ နံပါတ် (မဖြစ်မနေထည့်ရန်)"
+            : "ဘောင်ချာ / အော်ဒါ နံပါတ် (Optional)";
+        document.getElementById("faceScanSection").classList.toggle("hidden", !config.faceScanEnabled);
+    }
+
+    function populateSettingsForm() {
+        document.getElementById("cfgShopName").value = config.shopName;
+        document.getElementById("cfgDuration").value = config.durationSec;
+        document.getElementById("cfgExtraSpins").value = config.extraSpins;
+        document.getElementById("cfgDailyLimit").value = config.dailyLimit || 0;
+        document.getElementById("cfgFaceScan").checked = !!config.faceScanEnabled;
+        document.getElementById("cfgRequireFace").checked = !!config.requireFace;
+        document.getElementById("cfgSound").checked = !!config.soundEnabled;
+        document.getElementById("cfgLockVoucher").checked = !!config.lockVoucher;
+        document.getElementById("cfgRequireVoucher").checked = !!config.requireVoucher;
+        document.getElementById("cfgAutoClear").checked = !!config.autoClear;
+    }
+
+    function switchView(view) {
+        document.getElementById("spinView").classList.toggle("hidden", view !== "spin");
+        document.getElementById("settingsView").classList.toggle("hidden", view !== "settings");
+        document.getElementById("tabSpin").classList.toggle("active", view === "spin");
+        document.getElementById("tabSettings").classList.toggle("active", view === "settings");
+        if (view === "settings") {
+            populateSettingsForm();
+            renderPrizeEditor();
+        }
+        if (view === "spin") {
+            applyConfigToUI();
+            drawWheel(currentAngle);
+            updateStats();
+        }
+    }
+
+    function drawWheel(angleRad) {
+        const cx = canvas.width / 2;
+        const cy = canvas.height / 2;
+        const radius = cx - 4;
+        const count = prizes.length;
+        const sliceAngle = (Math.PI * 2) / count;
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = 0; i < count; i++) {
+            const start = angleRad + i * sliceAngle;
+            const end = start + sliceAngle;
+
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.arc(cx, cy, radius, start, end);
+            ctx.closePath();
+            ctx.fillStyle = prizes[i].color || "#FF8C00";
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = "#ffffff";
+            ctx.stroke();
+
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(start + sliceAngle / 2);
+            ctx.textAlign = "right";
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "bold 14px sans-serif";
+            ctx.fillText(prizes[i].label, radius - 14, 5);
+            ctx.restore();
+        }
+    }
+
+    function pickWeightedIndex() {
+        const totalWeight = prizes.reduce((sum, p) => sum + Math.max(1, Number(p.weight) || 1), 0);
+        let rand = Math.random() * totalWeight;
+        for (let i = 0; i < prizes.length; i++) {
+            rand -= Math.max(1, Number(prizes[i].weight) || 1);
+            if (rand <= 0) return i;
+        }
+        return 0;
+    }
+
+    function startSpin() {
+        if (isSpinning || prizes.length < 2) return;
+
+        const vNo = document.getElementById("voucherNo").value.trim();
+        const cust = document.getElementById("custInfo").value.trim();
+
+        if (config.faceScanEnabled && config.requireFace && !faceVerified) {
+            alert("ကျေးဇူးပြု၍ Face Scan ကို အရင်ပြုလုပ်ပါ။");
+            return;
+        }
+
+        if (config.requireVoucher && !vNo) {
+            alert("ကျေးဇူးပြု၍ ဘောင်ချာ / အော်ဒါ နံပါတ် ထည့်သွင်းပါ။");
+            return;
+        }
+
+        if (config.lockVoucher && vNo && usedVouchers.includes(vNo.toLowerCase())) {
+            alert(`ဘောင်ချာနံပါတ် "${vNo}" သည် ကံစမ်းမဲ လှည့်ပြီးသား ဖြစ်ပါသည်။`);
+            return;
+        }
+
+        const dailyLimit = Number(config.dailyLimit) || 0;
+        if (dailyLimit > 0 && cust) {
+            const todayKey = getTodayKey();
+            const custTodayCount = spinHistory.filter(
+                h => h.dayKey === todayKey && h.customer.toLowerCase() === cust.toLowerCase()
+            ).length;
+            if (custTodayCount >= dailyLimit) {
+                alert(`"${cust}" အတွက် ဒီနေ့ လှည့်ခွင့် (${dailyLimit} ကြိမ်) ပြည့်သွားပါပြီ။`);
+                return;
+            }
+        }
+
+        getAudioCtx();
+        isSpinning = true;
+        lastTickSlice = -1;
+        document.getElementById("spinBtn").disabled = true;
+
+        const targetIndex = pickWeightedIndex();
+        const count = prizes.length;
+        const sliceAngle = (Math.PI * 2) / count;
+
+        const targetSliceCenter = targetIndex * sliceAngle + sliceAngle / 2;
+        const desiredFinalMod = ((-Math.PI / 2 - targetSliceCenter) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+        const currentMod = ((currentAngle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+        let delta = desiredFinalMod - currentMod;
+        if (delta < 0) delta += Math.PI * 2;
+
+        const spinsCount = Math.max(2, Math.min(15, Number(config.extraSpins) || 6));
+        const extraSpins = spinsCount * Math.PI * 2;
+        const startAngle = currentAngle;
+        const totalDelta = extraSpins + delta;
+        const duration = Math.max(1500, Math.min(10000, (Number(config.durationSec) || 3.8) * 1000));
+        const startTime = performance.now();
+
+        function animate(now) {
+            const elapsed = now - startTime;
+            const t = Math.min(1, elapsed / duration);
+            const easeOut = 1 - Math.pow(1 - t, 3);
+            currentAngle = startAngle + totalDelta * easeOut;
+
+            const currentSlice = Math.floor((currentAngle + Math.PI / 2) / sliceAngle);
+            if (currentSlice !== lastTickSlice) {
+                lastTickSlice = currentSlice;
+                playTickSound();
+            }
+
+            drawWheel(currentAngle);
+
+            if (t < 1) {
+                requestAnimationFrame(animate);
+            } else {
+                isSpinning = false;
+                document.getElementById("spinBtn").disabled = false;
+                finishSpin(prizes[targetIndex], vNo);
+            }
+        }
+
+        requestAnimationFrame(animate);
+    }
+
+    function generateCouponCode() {
+        const num = Math.floor(1000 + Math.random() * 9000);
+        return `MIN-${num}`;
+    }
+
+    function triggerConfetti() {
+        const cCanvas = document.getElementById("confettiCanvas");
+        const cCtx = cCanvas.getContext("2d");
+        cCanvas.width = window.innerWidth;
+        cCanvas.height = window.innerHeight;
+        cCanvas.style.display = "block";
+
+        const colors = ["#FF8C00", "#ea580c", "#f59e0b", "#10b981", "#1e293b"];
+        const pieces = Array.from({ length: 85 }, () => ({
+            x: Math.random() * cCanvas.width,
+            y: -20 - Math.random() * 140,
+            w: 7 + Math.random() * 6,
+            h: 5 + Math.random() * 5,
+            vy: 2.5 + Math.random() * 3.5,
+            vx: (Math.random() - 0.5) * 3,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.2,
+            color: colors[Math.floor(Math.random() * colors.length)]
+        }));
+
+        let frame = 0;
+        function step() {
+            frame++;
+            cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+            pieces.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.rot += p.vRot;
+                cCtx.save();
+                cCtx.translate(p.x, p.y);
+                cCtx.rotate(p.rot);
+                cCtx.fillStyle = p.color;
+                cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                cCtx.restore();
+            });
+            if (frame < 95) {
+                requestAnimationFrame(step);
+            } else {
+                cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+                cCanvas.style.display = "none";
+            }
+        }
+        requestAnimationFrame(step);
+    }
+
+    function finishSpin(prize, vNo) {
+        const cust = document.getElementById("custInfo").value.trim() || "General Customer";
+        const timeStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        const dayKey = getTodayKey();
+        const isRetry = /ထပ်စမ်း|try again|no prize/i.test(prize.label);
+        const coupon = isRetry ? "-" : generateCouponCode();
+
+        playWinSound(isRetry);
+        if (!isRetry) triggerConfetti();
+
+        if (config.lockVoucher && vNo && !usedVouchers.includes(vNo.toLowerCase())) {
+            usedVouchers.push(vNo.toLowerCase());
+            localStorage.setItem("min_spin_vouchers", JSON.stringify(usedVouchers));
+        }
+
+        const record = {
+            id: Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            dayKey,
+            voucher: vNo || "-",
+            customer: cust,
+            prize: prize.label,
+            coupon,
+            faceScanned: faceVerified,
+            used: false,
+            time: timeStr
+        };
+        spinHistory.unshift(record);
+        spinHistory = spinHistory.slice(0, 100);
+        localStorage.setItem("min_spin_history", JSON.stringify(spinHistory));
+        localStorage.setItem("min_spin_latest_result", JSON.stringify(record));
+        posSyncChannel.postMessage({ type: "SPIN_RESULT", data: record });
+
+        renderHistory();
+        updateStats();
+
+        document.getElementById("modalCust").innerText = `${cust}${vNo ? " (" + vNo + ")" : ""}`;
+        document.getElementById("modalPrizeText").innerText = prize.label;
+        document.getElementById("modalCouponCode").innerText = coupon;
+        document.getElementById("resultModal").style.display = "flex";
+
+        if (config.autoClear) {
+            document.getElementById("voucherNo").value = "";
+            document.getElementById("custInfo").value = "";
+            resetFaceScanUI();
+        }
+    }
+
+    function copyCoupon() {
+        const code = document.getElementById("modalCouponCode").innerText;
+        if (!code || code === "-") return;
+        navigator.clipboard?.writeText(code).catch(() => {});
+        showToast(`Coupon Code (${code}) ကူးယူပြီးပါပြီ`);
+    }
+
+    function closeModal() {
+        document.getElementById("resultModal").style.display = "none";
+    }
+
+    function toggleCouponUsed(id) {
+        spinHistory = spinHistory.map(item => item.id === id ? { ...item, used: !item.used } : item);
+        localStorage.setItem("min_spin_history", JSON.stringify(spinHistory));
+        renderHistory();
+        updateStats();
+    }
+
+    function updateStats() {
+        const todayKey = getTodayKey();
+        const todayItems = spinHistory.filter(h => h.dayKey === todayKey);
+        const todayWins = todayItems.filter(h => h.coupon && h.coupon !== "-").length;
+        const usedCount = spinHistory.filter(h => h.coupon && h.coupon !== "-" && h.used).length;
+
+        document.getElementById("statTodaySpins").innerText = todayItems.length;
+        document.getElementById("statTodayWins").innerText = todayWins;
+        document.getElementById("statUsedCoupons").innerText = usedCount;
+    }
+
+    function renderHistory() {
+        const list = document.getElementById("historyList");
+        if (!spinHistory.length) {
+            list.innerHTML = `<div style="text-align:center; color:var(--muted); padding:20px;">လှည့်ထားသော မှတ်တမ်း မရှိသေးပါ</div>`;
+            return;
+        }
+        list.innerHTML = spinHistory.map(h => {
+            const hasCoupon = h.coupon && h.coupon !== "-";
+            return `
+                <div class="history-item">
+                    <div>
+                        <b>${h.customer}</b>
+                        <div style="font-size:0.78rem; color:var(--muted);">
+                            Voucher: ${h.voucher} • ${h.time}${h.faceScanned ? " • Face Scanned" : ""}
+                        </div>
+                        ${hasCoupon ? `<span class="coupon-code">Code: ${h.coupon}</span>` : ""}
+                    </div>
+                    <div style="text-align:right;">
+                        <span class="prize-tag">${h.prize}</span>
+                        ${hasCoupon ? `
+                            <div>
+                                <button class="claim-btn ${h.used ? "used-coupon" : "active-coupon"}" onclick="toggleCouponUsed('${h.id}')">
+                                    ${h.used ? "သုံးပြီး (Used)" : "အသုံးပြုရန် (Active)"}
+                                </button>
+                            </div>
+                        ` : ""}
+                    </div>
+                </div>
+            `;
+        }).join("");
+    }
+
+    function clearHistory() {
+        if (confirm("လှည့်ထားသော မှတ်တမ်းများကို ဖျက်မှာ သေချာပါသလား?")) {
+            spinHistory = [];
+            usedVouchers = [];
+            localStorage.removeItem("min_spin_history");
+            localStorage.removeItem("min_spin_vouchers");
+            renderHistory();
+            updateStats();
+        }
+    }
+
+    function renderPrizeEditor() {
+        const container = document.getElementById("prizeEditorList");
+        const totalWeight = prizes.reduce((sum, p) => sum + Math.max(1, Number(p.weight) || 1), 0);
+
+        container.innerHTML = prizes.map((p, i) => {
+            const w = Math.max(1, Number(p.weight) || 1);
+            const pct = ((w / totalWeight) * 100).toFixed(1);
+            return `
+                <div class="prize-row">
+                    <input type="text" value="${p.label}" placeholder="ဆုမဲအမည်" onchange="prizes[${i}].label = this.value">
+                    <input type="number" min="1" value="${p.weight}" placeholder="ထွက်နှုန်း" oninput="prizes[${i}].weight = parseInt(this.value) || 1; renderPrizeEditor();">
+                    <span class="prob-pill">${pct}%</span>
+                    <input type="color" value="${p.color}" style="height:38px; padding:3px;" onchange="prizes[${i}].color = this.value">
+                    <button class="btn-danger" onclick="removePrizeRow(${i})">ဖျက်</button>
+                </div>
+            `;
+        }).join("");
+    }
+
+    function addPrizeRow() {
+        const nextColor = orangePalette[prizes.length % orangePalette.length];
+        prizes.push({ label: "New Offer", weight: 10, color: nextColor });
+        renderPrizeEditor();
+    }
+
+    function removePrizeRow(index) {
+        if (prizes.length <= 2) {
+            alert("အနည်းဆုံး ဆုမဲအကွက် (၂) ခု ရှိရပါမည်။");
+            return;
+        }
+        prizes.splice(index, 1);
+        renderPrizeEditor();
+    }
+
+    function saveAllSettings() {
+        const rawName = document.getElementById("cfgShopName").value.trim();
+        config = {
+            shopName: rawName || defaultConfig.shopName,
+            durationSec: Math.max(1.5, Math.min(10, parseFloat(document.getElementById("cfgDuration").value) || 3.8)),
+            extraSpins: Math.max(2, Math.min(15, parseInt(document.getElementById("cfgExtraSpins").value, 10) || 6)),
+            dailyLimit: Math.max(0, Math.min(50, parseInt(document.getElementById("cfgDailyLimit").value, 10) || 0)),
+            faceScanEnabled: document.getElementById("cfgFaceScan").checked,
+            requireFace: document.getElementById("cfgRequireFace").checked,
+            soundEnabled: document.getElementById("cfgSound").checked,
+            lockVoucher: document.getElementById("cfgLockVoucher").checked,
+            requireVoucher: document.getElementById("cfgRequireVoucher").checked,
+            autoClear: document.getElementById("cfgAutoClear").checked
+        };
+
+        prizes = prizes.map(p => ({
+            label: (p.label || "").trim() || "Offer",
+            weight: Math.max(1, parseInt(p.weight, 10) || 1),
+            color: p.color || "#FF8C00"
+        }));
+
+        localStorage.setItem("min_spin_config", JSON.stringify(config));
+        localStorage.setItem("min_spin_prizes", JSON.stringify(prizes));
+        applyConfigToUI();
+        drawWheel(currentAngle);
+        showToast("ဆက်တင်အားလုံး သိမ်းဆည်းပြီးပါပြီ");
+    }
+
+    function resetAllDefaults() {
+        if (confirm("ဆက်တင်များအားလုံးကို မူလအတိုင်း ပြန်ထားမှာ သေချာပါသလား?")) {
+            config = { ...defaultConfig };
+            prizes = JSON.parse(JSON.stringify(defaultPrizes));
+            localStorage.setItem("min_spin_config", JSON.stringify(config));
+            localStorage.setItem("min_spin_prizes", JSON.stringify(prizes));
+            populateSettingsForm();
+            renderPrizeEditor();
+            applyConfigToUI();
+            drawWheel(currentAngle);
+            showToast("မူလဆက်တင်သို့ ပြန်ပြောင်းပြီးပါပြီ");
+        }
+    }
+
+    function exportDataJSON() {
+        const payload = { config, prizes, spinHistory, usedVouchers };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "min-spin-backup.json";
+        a.click();
+        URL.revokeObjectURL(url);
+    }
+
+    function importDataJSON(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+            try {
+                const data = JSON.parse(reader.result);
+                if (data.config) config = { ...defaultConfig, ...data.config };
+                if (Array.isArray(data.prizes) && data.prizes.length >= 2) prizes = data.prizes;
+                if (Array.isArray(data.spinHistory)) spinHistory = data.spinHistory;
+                if (Array.isArray(data.usedVouchers)) usedVouchers = data.usedVouchers;
+
+                localStorage.setItem("min_spin_config", JSON.stringify(config));
+                localStorage.setItem("min_spin_prizes", JSON.stringify(prizes));
+                localStorage.setItem("min_spin_history", JSON.stringify(spinHistory));
+                localStorage.setItem("min_spin_vouchers", JSON.stringify(usedVouchers));
+
+                populateSettingsForm();
+                renderPrizeEditor();
+                renderHistory();
+                updateStats();
+                applyConfigToUI();
+                drawWheel(currentAngle);
+                showToast("Backup ပြန်ထည့်ပြီးပါပြီ");
+            } catch {
+                alert("Backup ဖိုင်ပုံစံ မှားယွင်းနေပါသည်။");
+            }
+        };
+        reader.readAsText(file);
+    }
+
+    applyConfigToUI();
+    drawWheel(currentAngle);
+    renderHistory();
+    updateStats();
+</script>
+</body>
+</html>
